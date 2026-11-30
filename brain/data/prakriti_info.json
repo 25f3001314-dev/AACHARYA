@@ -1,0 +1,219 @@
+{
+ "note": "General textbook-level description of the seven prakriti types. Not a diagnosis. Percentages come from the Prakriti Self-Assessment Questionnaire.",
+ "source": {
+  "work": "Charaka Samhita",
+  "locator": "Vimanasthana 8 (Rogabhishagjitiya); questionnaire by team Vaidyas"
+ },
+ "labels": {
+  "vata": {
+   "name": {
+    "hi": "वात",
+    "en": "Vata"
+   },
+   "summary": {
+    "hi": "वात प्रकृति के लोग आम तौर पर दुबले-पतले, फुर्तीले और जल्दी सीखने वाले होते हैं। त्वचा और बाल रूखे हो सकते हैं, नींद हल्की होती है, भूख कभी कम कभी ज़्यादा रहती है, और चिंता तथा कब्ज़ की प्रवृत्ति हो सकती है। ठंड और रूखापन इन्हें जल्दी असर करते हैं।",
+    "en": "People of vata type are usually lean, quick and fast learners. The skin and hair may be dry, sleep is light, appetite varies, and there can be a tendency to worry and constipation. Cold and dryness affect them quickly."
+   },
+   "do": {
+    "hi": [
+     "गरम, ताज़ा, चिकनाईयुक्त भोजन लें, जिसमें मीठा, खट्टा और नमकीन रस हो।",
+     "रोज़ एक ही समय पर खाएँ, सोएँ और उठें।",
+     "तेल की मालिश करें और नींद पूरी लें।",
+     "गुनगुना पानी और गरम पेय पिएँ।"
+    ],
+    "en": [
+     "Eat warm, freshly cooked, slightly unctuous food with sweet, sour and salty tastes.",
+     "Keep fixed times for meals, sleep and waking.",
+     "Do oil massage and get enough sleep.",
+     "Drink warm water and warm drinks."
+    ]
+   },
+   "avoid": {
+    "hi": "ठंडा, रूखा और बासी भोजन, लंबे उपवास, देर रात तक जागना और ज़रूरत से ज़्यादा भाग-दौड़ से बचें।",
+    "en": "Avoid cold, dry and stale food, long fasting, staying up late and too much rushing about."
+   },
+   "tags": [
+    "vata"
+   ]
+  },
+  "pitta": {
+   "name": {
+    "hi": "पित्त",
+    "en": "Pitta"
+   },
+   "summary": {
+    "hi": "पित्त प्रकृति के लोग मध्यम कद-काठी, गरम शरीर, तेज़ भूख-प्यास और तेज़ बुद्धि वाले होते हैं। इन्हें गुस्सा, एसिडिटी, पसीना, त्वचा पर जलन या दाने और बालों का जल्दी सफ़ेद होना हो सकता है। गरमी इन्हें जल्दी असर करती है।",
+    "en": "People of pitta type usually have a medium build, a warm body, strong hunger and thirst and a sharp mind. They may be prone to anger, acidity, sweating, skin burning or rashes and early greying. Heat affects them quickly."
+   },
+   "do": {
+    "hi": [
+     "ठंडी तासीर का भोजन लें जिसमें मीठा, कड़वा और कसैला रस हो, जैसे चावल, दूध, घी और हरी सब्ज़ियाँ।",
+     "समय पर भोजन करें और भूखे न रहें।",
+     "दोपहर की तेज़ धूप से बचें और शांत, ठंडी जगह समय बिताएँ।"
+    ],
+    "en": [
+     "Eat cooling food with sweet, bitter and astringent tastes, such as rice, milk, ghee and green vegetables.",
+     "Eat on time and do not stay hungry.",
+     "Avoid the midday sun and spend time in calm, cool places."
+    ]
+   },
+   "avoid": {
+    "hi": "बहुत तीखा, खट्टा, नमकीन, तला और गरम भोजन, चाय-कॉफ़ी की अति और गुस्से वाली स्थितियों से बचें।",
+    "en": "Avoid very pungent, sour, salty, fried and hot food, too much tea and coffee, and situations that provoke anger."
+   },
+   "tags": [
+    "pitta"
+   ]
+  },
+  "kapha": {
+   "name": {
+    "hi": "कफ",
+    "en": "Kapha"
+   },
+   "summary": {
+    "hi": "कफ प्रकृति के लोग मज़बूत, भारी कद-काठी, चिकनी त्वचा, शांत स्वभाव और धीमे पाचन वाले होते हैं। इनका वज़न जल्दी बढ़ता है, बलगम और जुकाम की प्रवृत्ति रहती है और नींद ज़्यादा आ सकती है। ठंड और नमी इन्हें जल्दी असर करती है।",
+    "en": "People of kapha type usually have a sturdy, heavy build, smooth skin, a calm nature and slow digestion. They gain weight easily, tend to have mucus and colds, and may sleep a lot. Cold and dampness affect them quickly."
+   },
+   "do": {
+    "hi": [
+     "हल्का, गरम और रूखा भोजन लें जिसमें तीखा, कड़वा और कसैला रस हो।",
+     "रोज़ नियमित और ज़ोरदार व्यायाम करें।",
+     "सुबह जल्दी उठें।"
+    ],
+    "en": [
+     "Eat light, warm and dry food with pungent, bitter and astringent tastes.",
+     "Exercise regularly and vigorously every day.",
+     "Wake up early in the morning."
+    ]
+   },
+   "avoid": {
+    "hi": "भारी, मीठा, तैलीय और ठंडा भोजन, दही और ज़्यादा दूध, दिन में सोना और आलस से बचें।",
+    "en": "Avoid heavy, sweet, oily and cold food, curd and too much milk, day-time sleep and inactivity."
+   },
+   "tags": [
+    "kapha"
+   ]
+  },
+  "vata-pitta": {
+   "name": {
+    "hi": "वात-पित्त",
+    "en": "Vata-Pitta"
+   },
+   "summary": {
+    "hi": "आपमें वात और पित्त दोनों के लक्षण मिले हैं: फुर्ती और तेज़ी के साथ गरमी और चिड़चिड़ापन भी हो सकता है। रूखापन और गरमी, दोनों आपको परेशान कर सकते हैं।",
+    "en": "You show features of both vata and pitta: quickness and energy along with heat and irritability. Both dryness and heat can trouble you."
+   },
+   "do": {
+    "hi": [
+     "ताज़ा, मध्यम गरम, थोड़ा चिकनाईयुक्त भोजन लें और मीठा रस प्रमुख रखें।",
+     "नियमित समय पर भोजन और नींद रखें।",
+     "सर्दी में वात का और गरमी-शरद में पित्त का ज़्यादा ध्यान रखें।"
+    ],
+    "en": [
+     "Eat fresh, moderately warm, slightly unctuous food with the sweet taste as the main one.",
+     "Keep regular meal and sleep times.",
+     "Look after vata more in winter and pitta more in summer and autumn."
+    ]
+   },
+   "avoid": {
+    "hi": "बहुत तीखा, खट्टा और तला भोजन, और साथ ही बहुत ठंडा-रूखा भोजन और भूखे रहने से बचें।",
+    "en": "Avoid very pungent, sour and fried food, as well as very cold, dry food and skipping meals."
+   },
+   "tags": [
+    "vata",
+    "pitta"
+   ]
+  },
+  "pitta-kapha": {
+   "name": {
+    "hi": "पित्त-कफ",
+    "en": "Pitta-Kapha"
+   },
+   "summary": {
+    "hi": "आपमें पित्त और कफ दोनों के लक्षण मिले हैं: मज़बूत पाचन और ऊर्जा के साथ भारीपन और वज़न बढ़ने की प्रवृत्ति भी हो सकती है।",
+    "en": "You show features of both pitta and kapha: strong digestion and energy along with a tendency to heaviness and weight gain."
+   },
+   "do": {
+    "hi": [
+     "कड़वा और कसैला रस ज़्यादा लें, जैसे हरी पत्तेदार सब्ज़ियाँ और दालें।",
+     "रोज़ नियमित व्यायाम करें।",
+     "भोजन हल्का रखें और बहुत देर तक भूखे न रहें।"
+    ],
+    "en": [
+     "Include more bitter and astringent tastes, such as leafy greens and pulses.",
+     "Exercise regularly every day.",
+     "Keep meals light and do not stay hungry for very long."
+    ]
+   },
+   "avoid": {
+    "hi": "बहुत तैलीय-मीठा और बहुत तीखा-खट्टा, दोनों तरह के भोजन से और दिन में सोने से बचें।",
+    "en": "Avoid both very oily-sweet food and very pungent-sour food, and day-time sleep."
+   },
+   "tags": [
+    "pitta",
+    "kapha"
+   ]
+  },
+  "vata-kapha": {
+   "name": {
+    "hi": "वात-कफ",
+    "en": "Vata-Kapha"
+   },
+   "summary": {
+    "hi": "आपमें वात और कफ दोनों के लक्षण मिले हैं: ठंड और नमी आपको जल्दी असर करती है, पाचन कभी धीमा और कभी अनियमित हो सकता है।",
+    "en": "You show features of both vata and kapha: cold and dampness affect you quickly, and digestion can be slow or irregular."
+   },
+   "do": {
+    "hi": [
+     "गरम, हल्का, ताज़ा भोजन लें और अदरक, जीरा जैसे हल्के मसाले उपयोग करें।",
+     "नियमित व्यायाम और नियमित दिनचर्या रखें।",
+     "गुनगुना पानी पिएँ।"
+    ],
+    "en": [
+     "Eat warm, light, fresh food and use mild spices such as ginger and cumin.",
+     "Keep a regular routine and exercise regularly.",
+     "Drink warm water."
+    ]
+   },
+   "avoid": {
+    "hi": "ठंडा, बासी और बहुत भारी भोजन, ठंडी हवा और दिन में सोने से बचें।",
+    "en": "Avoid cold, stale and very heavy food, cold wind and day-time sleep."
+   },
+   "tags": [
+    "vata",
+    "kapha"
+   ]
+  },
+  "tridosha": {
+   "name": {
+    "hi": "संतुलित (समदोष)",
+    "en": "Balanced (all three)"
+   },
+   "summary": {
+    "hi": "तीनों दोषों के प्रतिशत लगभग बराबर हैं, यानी संतुलित या समदोष जैसा पैटर्न है। ऐसे में ऋतु के हिसाब से ध्यान रखना सबसे अच्छा रहता है।",
+    "en": "The percentages of all three doshas are close, which indicates a balanced pattern. For you, adjusting to the season works best."
+   },
+   "do": {
+    "hi": [
+     "वसंत में कफ का, शरद में पित्त का और वर्षा में वात का ख़ास ध्यान रखें।",
+     "ताज़ा, संतुलित भोजन लें जिसमें सभी छह रस हों।",
+     "नियमित दिनचर्या रखें।"
+    ],
+    "en": [
+     "Take extra care of kapha in spring, pitta in autumn and vata in the rains.",
+     "Eat fresh, balanced food with all six tastes.",
+     "Keep a regular routine."
+    ]
+   },
+   "avoid": {
+    "hi": "किसी एक रस या एक तरह के भोजन पर ज़्यादा निर्भर रहने और बहुत अनियमित दिनचर्या से बचें।",
+    "en": "Avoid relying on one taste or one kind of food, and a very irregular routine."
+   },
+   "tags": [
+    "vata",
+    "pitta",
+    "kapha"
+   ]
+  }
+ }
+}

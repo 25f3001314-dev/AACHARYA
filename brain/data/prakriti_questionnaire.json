@@ -1,0 +1,569 @@
+{
+ "source": "Prakriti Self-Assessment Questionnaire (team Vaidyas); item text, keyed answers and points transcribed from the PDF",
+ "max": {
+  "kapha": 1440,
+  "pitta": 600,
+  "vata": 960
+ },
+ "sensitive_note_hi": "यह थोड़ा निजी सवाल है। चाहें तो 'छोड़ो' कह दीजिए।",
+ "items": [
+  {
+   "id": "K1",
+   "dosha": "kapha",
+   "keyed": "yes",
+   "points": 120,
+   "en": "Does your skin remain oily throughout the year in comparison to others?",
+   "hi": "क्या दूसरों की तुलना में आपकी त्वचा साल भर तैलीय, यानी चिकनी रहती है?",
+   "sensitive": false
+  },
+  {
+   "id": "K2",
+   "dosha": "kapha",
+   "keyed": "yes",
+   "points": 120,
+   "en": "Are your body hair and skin shiny, even when no oil or moisturiser is used?",
+   "hi": "क्या बिना तेल या क्रीम लगाए भी आपके शरीर के बाल और त्वचा चमकदार रहते हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "K3A",
+   "dosha": "kapha",
+   "keyed": "yes",
+   "points": 40,
+   "en": "Are you considered attractive among your friends?",
+   "hi": "क्या आपके दोस्त आपको आकर्षक मानते हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "K3B",
+   "dosha": "kapha",
+   "keyed": "yes",
+   "points": 40,
+   "en": "Do even mild or trivial injuries on your body make you upset?",
+   "hi": "क्या मामूली चोट लगने पर भी आप परेशान हो जाते हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "K3C",
+   "dosha": "kapha",
+   "keyed": "yes",
+   "points": 40,
+   "en": "Among your family members, is your complexion considered fairer?",
+   "hi": "क्या आपके परिवार में आपका रंग ज़्यादा गोरा माना जाता है?",
+   "sensitive": false
+  },
+  {
+   "id": "K4",
+   "dosha": "kapha",
+   "keyed": "yes",
+   "points": 120,
+   "en": "Do you think you have intense sexual desire?",
+   "hi": "क्या आप मानते हैं कि आपकी कामेच्छा बहुत तीव्र है?",
+   "sensitive": true
+  },
+  {
+   "id": "K5A",
+   "dosha": "kapha",
+   "keyed": "yes",
+   "points": 60,
+   "en": "Have you got well-built muscles?",
+   "hi": "क्या आपकी मांसपेशियाँ अच्छी तरह विकसित हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "K5B",
+   "dosha": "kapha",
+   "keyed": "no",
+   "points": 60,
+   "en": "Do you change your body posture frequently? (You cannot manage yourself in a stable posture for a long duration.)",
+   "hi": "क्या आप बार-बार अपनी मुद्रा बदलते रहते हैं? यानी देर तक एक ही स्थिति में नहीं रह पाते।",
+   "sensitive": false
+  },
+  {
+   "id": "K6",
+   "dosha": "kapha",
+   "keyed": "yes",
+   "points": 120,
+   "en": "Have you got a well-nourished and normally developed body? (You are neither malnourished nor obese.)",
+   "hi": "क्या आपका शरीर सुपोषित और सामान्य रूप से विकसित है? यानी न बहुत दुबले हैं, न मोटे।",
+   "sensitive": false
+  },
+  {
+   "id": "K7A",
+   "dosha": "kapha",
+   "keyed": "yes",
+   "points": 40,
+   "en": "Are you lazy and disinterested in activities like morning walk/jogging, swimming or any type of outdoor games?",
+   "hi": "क्या आपको सुबह की सैर, दौड़, तैराकी या बाहर के खेलों में आलस आता है और रुचि नहीं रहती?",
+   "sensitive": false
+  },
+  {
+   "id": "K7B",
+   "dosha": "kapha",
+   "keyed": "yes",
+   "points": 40,
+   "en": "Are you slow in consuming food? (Even after all have left the dining hall, you are still consuming the same amount of food.)",
+   "hi": "क्या आप खाना बहुत धीरे खाते हैं? यानी सबके उठ जाने के बाद भी आप खाते रहते हैं।",
+   "sensitive": false
+  },
+  {
+   "id": "K7C",
+   "dosha": "kapha",
+   "keyed": "yes",
+   "points": 40,
+   "en": "When you go for a morning walk or to college or office, do you walk slowly in comparison to others?",
+   "hi": "क्या सैर पर या काम पर जाते समय आप दूसरों की तुलना में धीरे चलते हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "K8A",
+   "dosha": "kapha",
+   "keyed": "yes",
+   "points": 40,
+   "en": "If you are assigned any work, do you take some extra time to start it?",
+   "hi": "क्या कोई काम सौंपा जाने पर आप उसे शुरू करने में कुछ ज़्यादा समय लेते हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "K8B",
+   "dosha": "kapha",
+   "keyed": "no",
+   "points": 40,
+   "en": "Do you get irritated easily? (For example, when you do not get breakfast on time in your hostel or when the power goes off while watching a cricket match or your favourite movie on television.)",
+   "hi": "क्या आप जल्दी चिढ़ जाते हैं? जैसे नाश्ता समय पर न मिले, या मैच देखते समय बिजली चली जाए।",
+   "sensitive": false
+  },
+  {
+   "id": "K8C",
+   "dosha": "kapha",
+   "keyed": "yes",
+   "points": 40,
+   "en": "Are you late to develop/suffer from symptoms after exposure to common causative factors? (For example, during seasonal changes, when your friends easily catch flu, you are still healthy among them.)",
+   "hi": "क्या मौसम बदलने पर, जब दूसरे आसानी से बीमार पड़ते हैं, तब भी आप देर से बीमार होते हैं या स्वस्थ रहते हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "K9",
+   "dosha": "kapha",
+   "keyed": "no",
+   "points": 120,
+   "en": "Does your gait (style of walking) change with respect to speed or manner frequently?",
+   "hi": "क्या आपके चलने की गति या ढंग बार-बार बदलता रहता है?",
+   "sensitive": false
+  },
+  {
+   "id": "K10A",
+   "dosha": "kapha",
+   "keyed": "no",
+   "points": 30,
+   "en": "Do you feel hungry more frequently and consume more food in comparison to others?",
+   "hi": "क्या आपको दूसरों से ज़्यादा बार भूख लगती है और आप ज़्यादा खाते हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "K10B",
+   "dosha": "kapha",
+   "keyed": "yes",
+   "points": 30,
+   "en": "Do you tolerate heat easily?",
+   "hi": "क्या आप गर्मी आसानी से सह लेते हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "K10C",
+   "dosha": "kapha",
+   "keyed": "no",
+   "points": 30,
+   "en": "Do you consume liquids in greater quantity and frequency in comparison to others?",
+   "hi": "क्या आप दूसरों से ज़्यादा और बार-बार पानी या दूसरे पेय पीते हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "K10D",
+   "dosha": "kapha",
+   "keyed": "yes",
+   "points": 30,
+   "en": "Do you perspire less in comparison to others?",
+   "hi": "क्या आपको दूसरों से कम पसीना आता है?",
+   "sensitive": false
+  },
+  {
+   "id": "K11",
+   "dosha": "kapha",
+   "keyed": "no",
+   "points": 120,
+   "en": "Are sounds produced frequently in your joints on movement?",
+   "hi": "क्या हिलने-डुलने पर आपके जोड़ों से अक्सर आवाज़ आती है?",
+   "sensitive": false
+  },
+  {
+   "id": "K12A",
+   "dosha": "kapha",
+   "keyed": "yes",
+   "points": 60,
+   "en": "Have you got a good/attractive complexion?",
+   "hi": "क्या आपका रंग-रूप अच्छा और आकर्षक है?",
+   "sensitive": false
+  },
+  {
+   "id": "K12B",
+   "dosha": "kapha",
+   "keyed": "yes",
+   "points": 60,
+   "en": "Have you got a sweet and pleasant voice?",
+   "hi": "क्या आपकी आवाज़ मीठी और सुखद है?",
+   "sensitive": false
+  },
+  {
+   "id": "P1A",
+   "dosha": "pitta",
+   "keyed": "yes",
+   "points": 17,
+   "en": "Are you more comfortable in winter than in summer?",
+   "hi": "क्या आप गर्मी की तुलना में सर्दी में ज़्यादा आराम महसूस करते हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "P1B",
+   "dosha": "pitta",
+   "keyed": "yes",
+   "points": 17,
+   "en": "Among your family members, is your complexion considered fairer?",
+   "hi": "क्या आपके परिवार में आपका रंग ज़्यादा गोरा माना जाता है?",
+   "sensitive": false
+  },
+  {
+   "id": "P1C",
+   "dosha": "pitta",
+   "keyed": "yes",
+   "points": 17,
+   "en": "Does the temperature of your oral cavity remain towards the upper limit of the normal range?",
+   "hi": "क्या आपके मुँह के अंदर का तापमान सामान्य से कुछ ऊपर, यानी गर्म रहता है?",
+   "sensitive": false
+  },
+  {
+   "id": "P1D",
+   "dosha": "pitta",
+   "keyed": "yes",
+   "points": 17,
+   "en": "Do you have excessive black moles, freckles, etc. on your skin? OR Have you noticed new black moles appearing often on your skin?",
+   "hi": "क्या आपकी त्वचा पर बहुत काले तिल या झाइयाँ हैं, या नए काले तिल अक्सर निकलते रहते हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "P1E",
+   "dosha": "pitta",
+   "keyed": "yes",
+   "points": 17,
+   "en": "Do you feel excessive hunger and thirst in comparison to others?",
+   "hi": "क्या आपको दूसरों से बहुत ज़्यादा भूख और प्यास लगती है?",
+   "sensitive": false
+  },
+  {
+   "id": "P1F",
+   "dosha": "pitta",
+   "keyed": "yes",
+   "points": 17,
+   "en": "Have you experienced premature greying, wrinkling of skin and early baldness?",
+   "hi": "क्या आपके बाल जल्दी सफ़ेद हुए, त्वचा पर जल्दी झुर्रियाँ आईं या जल्दी गंजापन आया?",
+   "sensitive": false
+  },
+  {
+   "id": "P1G",
+   "dosha": "pitta",
+   "keyed": "yes",
+   "points": 17,
+   "en": "Do you have soft, scanty, brown hair on your face, body and head?",
+   "hi": "क्या आपके चेहरे, शरीर और सिर के बाल मुलायम, कम और भूरे हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "P2A",
+   "dosha": "pitta",
+   "keyed": "yes",
+   "points": 24,
+   "en": "Do you often involve yourself in risky and heroic activities requiring physical strength?",
+   "hi": "क्या आप अक्सर ताकत वाले जोखिम भरे या बहादुरी के काम करते हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "P2B",
+   "dosha": "pitta",
+   "keyed": "yes",
+   "points": 24,
+   "en": "Do you have the ability to digest large quantities of food easily?",
+   "hi": "क्या आप ज़्यादा मात्रा में खाया हुआ खाना आसानी से पचा लेते हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "P2C",
+   "dosha": "pitta",
+   "keyed": "yes",
+   "points": 24,
+   "en": "Do you take large quantities of food and drink in comparison to others?",
+   "hi": "क्या आप दूसरों से ज़्यादा खाना और पीना लेते हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "P2D",
+   "dosha": "pitta",
+   "keyed": "yes",
+   "points": 24,
+   "en": "Do you get easily irritated by small/negligible problems in day-to-day life?",
+   "hi": "क्या रोज़ की छोटी-छोटी बातों पर आप जल्दी चिढ़ जाते हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "P2E",
+   "dosha": "pitta",
+   "keyed": "yes",
+   "points": 24,
+   "en": "Do you consume food more frequently than others (5–6 times/day)?",
+   "hi": "क्या आप दूसरों से ज़्यादा बार खाते हैं? यानी दिन में पाँच-छह बार।",
+   "sensitive": false
+  },
+  {
+   "id": "P3A",
+   "dosha": "pitta",
+   "keyed": "yes",
+   "points": 60,
+   "en": "Do you have soft and loose muscle bulk, especially around the joints?",
+   "hi": "क्या आपकी मांसपेशियाँ, खासकर जोड़ों के आसपास, मुलायम और ढीली हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "P3B",
+   "dosha": "pitta",
+   "keyed": "yes",
+   "points": 60,
+   "en": "In comparison to others, do you pass urine and stool in large quantities and perspire more?",
+   "hi": "क्या दूसरों की तुलना में आपका मल-मूत्र ज़्यादा मात्रा में होता है और पसीना भी ज़्यादा आता है?",
+   "sensitive": false
+  },
+  {
+   "id": "P4",
+   "dosha": "pitta",
+   "keyed": "yes",
+   "points": 120,
+   "en": "Do your friends complain of a bad smell being emitted from your body and mouth?",
+   "hi": "क्या आपके दोस्त कभी आपके शरीर या मुँह से बदबू आने की शिकायत करते हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "P5",
+   "dosha": "pitta",
+   "keyed": "no",
+   "points": 120,
+   "en": "Do you think you have intense sexual desire?",
+   "hi": "क्या आप मानते हैं कि आपकी कामेच्छा बहुत तीव्र है?",
+   "sensitive": true
+  },
+  {
+   "id": "V1A",
+   "dosha": "vata",
+   "keyed": "yes",
+   "points": 30,
+   "en": "Does your skin remain dry throughout the year in comparison to others?",
+   "hi": "क्या दूसरों की तुलना में आपकी त्वचा साल भर रूखी रहती है?",
+   "sensitive": false
+  },
+  {
+   "id": "V1B",
+   "dosha": "vata",
+   "keyed": "yes",
+   "points": 30,
+   "en": "Is your body undernourished/emaciated?",
+   "hi": "क्या आपका शरीर कमज़ोर या बहुत दुबला है?",
+   "sensitive": false
+  },
+  {
+   "id": "V1C",
+   "dosha": "vata",
+   "keyed": "yes",
+   "points": 30,
+   "en": "Have you got a rough, low, broken or obstructed voice?",
+   "hi": "क्या आपकी आवाज़ रूखी, धीमी, टूटी हुई या अटकती हुई है?",
+   "sensitive": false
+  },
+  {
+   "id": "V1D",
+   "dosha": "vata",
+   "keyed": "yes",
+   "points": 30,
+   "en": "Does your sleep last less than 6 hours per day? OR Can your sleep be disturbed easily?",
+   "hi": "क्या आप छह घंटे से कम सोते हैं, या आपकी नींद आसानी से टूट जाती है?",
+   "sensitive": false
+  },
+  {
+   "id": "V2A",
+   "dosha": "vata",
+   "keyed": "yes",
+   "points": 40,
+   "en": "Do you change your walking speed and style from time to time?",
+   "hi": "क्या आप अपने चलने की गति और ढंग समय-समय पर बदलते रहते हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "V2B",
+   "dosha": "vata",
+   "keyed": "yes",
+   "points": 40,
+   "en": "Do you keep changing your food habits from time to time?",
+   "hi": "क्या आप अपनी खाने की आदतें बार-बार बदलते रहते हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "V2C",
+   "dosha": "vata",
+   "keyed": "yes",
+   "points": 40,
+   "en": "Do you keep changing your walking/jogging habit from time to time?",
+   "hi": "क्या आप अपनी सैर या दौड़ की आदत बार-बार बदलते रहते हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "V3",
+   "dosha": "vata",
+   "keyed": "yes",
+   "points": 120,
+   "en": "Do you keep your joints, eyes, eyebrows, jaw, lips, tongue, head, shoulders, hands and feet frequently moving?",
+   "hi": "क्या आपके जोड़, आँखें, भौंहें, जबड़ा, होंठ, जीभ, सिर, कंधे, हाथ और पैर अक्सर हिलते रहते हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "V4A",
+   "dosha": "vata",
+   "keyed": "yes",
+   "points": 60,
+   "en": "Are you considered talkative among your friends?",
+   "hi": "क्या दोस्तों में आपको ज़्यादा बोलने वाला माना जाता है?",
+   "sensitive": false
+  },
+  {
+   "id": "V4B",
+   "dosha": "vata",
+   "keyed": "yes",
+   "points": 60,
+   "en": "Do you have prominent veins and tendons all over the body?",
+   "hi": "क्या आपके पूरे शरीर में नसें और नाड़ियाँ उभरी हुई दिखती हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "V5A",
+   "dosha": "vata",
+   "keyed": "yes",
+   "points": 15,
+   "en": "Do you generally start the work assigned to you immediately?",
+   "hi": "क्या आप सौंपा गया काम आम तौर पर तुरंत शुरू कर देते हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "V5B",
+   "dosha": "vata",
+   "keyed": "yes",
+   "points": 15,
+   "en": "Do you get irritated easily? (For example, when you do not get breakfast on time in your hostel or when the power goes off while watching a cricket match or your favourite movie on television.)",
+   "hi": "क्या आप जल्दी चिढ़ जाते हैं? जैसे नाश्ता समय पर न मिले, या मैच देखते समय बिजली चली जाए।",
+   "sensitive": false
+  },
+  {
+   "id": "V5C",
+   "dosha": "vata",
+   "keyed": "yes",
+   "points": 15,
+   "en": "Do you get frightened easily?",
+   "hi": "क्या आप जल्दी डर जाते हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "V5D",
+   "dosha": "vata",
+   "keyed": "yes",
+   "points": 15,
+   "en": "Do you make friends easily and also lose them easily?",
+   "hi": "क्या आप दोस्त जल्दी बना लेते हैं और जल्दी खो भी देते हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "V5E",
+   "dosha": "vata",
+   "keyed": "yes",
+   "points": 15,
+   "en": "Do you generally learn things quickly? OR Do you have good grasping power?",
+   "hi": "क्या आप चीज़ें जल्दी सीख लेते हैं? यानी आपकी ग्रहण-शक्ति अच्छी है।",
+   "sensitive": false
+  },
+  {
+   "id": "V5F",
+   "dosha": "vata",
+   "keyed": "yes",
+   "points": 15,
+   "en": "Is your long-term memory weak? (E.g., you can remember only a few names of your friends at your primary school.)",
+   "hi": "क्या आपकी पुरानी यादें कमज़ोर हैं? जैसे प्राथमिक स्कूल के कुछ ही दोस्तों के नाम याद हैं।",
+   "sensitive": false
+  },
+  {
+   "id": "V5G",
+   "dosha": "vata",
+   "keyed": "yes",
+   "points": 15,
+   "en": "Are you more comfortable in summer? OR Do you prefer hot/warm drinks over cold drinks?",
+   "hi": "क्या आप गर्मी में ज़्यादा आराम महसूस करते हैं, या ठंडे की जगह गर्म पेय पसंद करते हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "V5H",
+   "dosha": "vata",
+   "keyed": "yes",
+   "points": 15,
+   "en": "Do you generally develop symptoms immediately after exposure to common causative factors? (You are easily caught by diseases like flu or allergy during seasonal changes.)",
+   "hi": "क्या मौसम बदलते ही आप जल्दी बीमार पड़ जाते हैं, जैसे ज़ुकाम या एलर्जी?",
+   "sensitive": false
+  },
+  {
+   "id": "V6A",
+   "dosha": "vata",
+   "keyed": "yes",
+   "points": 60,
+   "en": "Do you shiver in winter more than your friends?",
+   "hi": "क्या सर्दी में आप दोस्तों से ज़्यादा काँपते हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "V6B",
+   "dosha": "vata",
+   "keyed": "yes",
+   "points": 60,
+   "en": "Do you often feel stiffness in your body after exercise or travelling?",
+   "hi": "क्या कसरत या सफ़र के बाद आपके शरीर में अक्सर अकड़न आ जाती है?",
+   "sensitive": false
+  },
+  {
+   "id": "V7",
+   "dosha": "vata",
+   "keyed": "yes",
+   "points": 120,
+   "en": "Are your nails, teeth, hands, feet and hairs on your body and face rough?",
+   "hi": "क्या आपके नाखून, दाँत, हाथ-पैर और शरीर व चेहरे के बाल रूखे-खुरदरे हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "V8A",
+   "dosha": "vata",
+   "keyed": "yes",
+   "points": 60,
+   "en": "Do you have cracks on the body, especially on the heels?",
+   "hi": "क्या आपके शरीर पर, खासकर एड़ियों में, दरारें पड़ जाती हैं?",
+   "sensitive": false
+  },
+  {
+   "id": "V8B",
+   "dosha": "vata",
+   "keyed": "yes",
+   "points": 60,
+   "en": "Are crackling sounds produced in your joints during movements?",
+   "hi": "क्या हिलने-डुलने पर आपके जोड़ों से चटकने की आवाज़ आती है?",
+   "sensitive": false
+  }
+ ]
+}

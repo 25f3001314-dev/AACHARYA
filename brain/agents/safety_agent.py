@@ -1,0 +1,122 @@
+"""
+Safety agent. Three moments in every turn:
+
+  pre     before anything else: emergencies (the model and the flows are never consulted) and dose requests
+  check   on the working-language reply, before translation: removes doses and definite diagnoses, keeps a
+          vegetarian user's answers free of meat, fish and egg
+  append  on the final reply, in the person's own language: risk-group caution and the short disclaimer
+
+None of this is delegated to the language model.
+"""
+from ..phrases import ph
+from ..safety import (DISCLAIMER, caution_flags, caution_message, detect_red_flag, diet_fallback, has_nonveg,
+                      out_of_scope, output_problems, red_flag_message, scope_message, strip_unsafe_sentences)
+from ..textutil import sentences
+from .base import Agent, Turn
+
+DISCLAIMER_EVERY_S = 600          # plain answers repeat the disclaimer at most once in ten minutes
+_SESSION_FLAG_TTL_S = 6 * 3600     # risk flags (pregnancy, diabetes ...) mentioned earlier are remembered for six hours
+_ANSWER_KINDS = {"answer", "answer_weak", "answer_general", "yoga"}
+_ALWAYS_DISCLAIM = {"symptom_result", "caution"}
+_CAUTION_KINDS = _ANSWER_KINDS | {"symptom_result"}
+# fixed profile questions are not advice: "आप शाकाहारी हैं या मांसाहारी?" must still be asked to someone who is vegetarian
+_DIET_EXEMPT = {"onboard", "onboard_done", "profile"}
+
+
+def risk_flags(turn: Turn) -> set:
+    """Risk groups (pregnancy, child, diabetes, blood pressure, regular medicines) from this turn, the profile and
+    anything mentioned earlier in the conversation."""
+    sess = turn.session
+    flags = set(caution_flags(f"{turn.text} {turn.wtext}", turn.profile))
+    if turn.ts - sess.get("risk_ts", -1e18) <= _SESSION_FLAG_TTL_S:
+        flags |= set(sess.get("risk_flags", []))
+    return flags
+
+
+class SafetyAgent(Agent):
+    name = "safety"
+
+    # ------------------------------------------------------------------ before the work
+    def pre(self, turn: Turn):
+        if not (turn.text or turn.wtext):
+            return
+        # a risk group mentioned now is remembered for the rest of the conversation
+        found = caution_flags(f"{turn.text} {turn.wtext}", {})
+        if found:
+            sess = turn.session
+            flags = set(sess.get("risk_flags", [])) | set(found)
+            sess["risk_flags"] = sorted(flags)
+            sess["risk_ts"] = turn.ts
+        cat = detect_red_flag(turn.text) or (detect_red_flag(turn.wtext) if turn.wtext != turn.text else None)
+        if cat:
+            self._end_flows(turn)
+            msg = red_flag_message("selfharm" if cat == "selfharm" else "default", turn.lang)
+            if cat == "selfharm":
+                kind = "emergency_selfharm"
+            else:
+                kind = "emergency"
+            turn.say(msg, kind=kind, next="idle", native=True)
+            turn.log(self.name, "pre", result="red_flag", category=cat)
+            return
+        if out_of_scope(turn.text) or (turn.wtext != turn.text and out_of_scope(turn.wtext)):
+            turn.say(scope_message(turn.lang), kind="refusal_dose", next="idle", native=True)
+            turn.log(self.name, "pre", result="dose_request")
+            return
+        turn.log(self.name, "pre", result="ok")
+
+    @staticmethod
+    def _end_flows(turn: Turn):
+        for k in ("mode", "symptom", "yoga", "onboard", "ptest", "offer"):
+            turn.session.pop(k, None)
+        turn.session["mode"] = "idle"
+
+    # ------------------------------------------------------------------ the working-language reply
+    def check(self, turn: Turn):
+        text = turn.reply
+        if not text or turn.native:
+            return
+        problems = output_problems(text)
+        removed = 0
+        if problems:
+            text, removed = strip_unsafe_sentences(text)
+            if not text:
+                text = ph("dont_know", turn.wlang)
+        diet_removed = 0
+        if turn.profile.get("diet") == "veg" and turn.kind not in _DIET_EXEMPT and has_nonveg(text):
+            kept = [s for s in sentences(text) if not has_nonveg(s)]
+            diet_removed = len(sentences(text)) - len(kept)
+            text = " ".join(kept) or diet_fallback(turn.wlang)
+        turn.reply = text
+        turn.log(self.name, "check", dose_or_diagnosis_removed=removed, diet_removed=diet_removed, problems=problems)
+
+    # ------------------------------------------------------------------ the final reply
+    def append(self, turn: Turn):
+        if not turn.reply or turn.native:
+            return
+        lang, extras, kind = turn.out_lang, [], turn.kind
+        flags = risk_flags(turn)
+        added = []
+        if kind in _CAUTION_KINDS:
+            if flags & {"pregnancy", "diabetes", "bp", "medicine"}:
+                extras.append(caution_message(lang))
+                added.append("caution")
+            age = turn.profile.get("age")
+            if "child" in flags or (isinstance(age, int) and age < 12):
+                extras.append(self._phrase(turn, "child_caution"))
+                added.append("child")
+        disclaim = kind in _ALWAYS_DISCLAIM
+        if kind in _ANSWER_KINDS and turn.ts - turn.session.get("disclaimer_ts", -1e18) >= DISCLAIMER_EVERY_S:
+            disclaim = True
+        if disclaim:
+            extras.append(DISCLAIMER.get(lang) or DISCLAIMER["en"])
+            turn.session["disclaimer_ts"] = turn.ts
+            added.append("disclaimer")
+        if extras:
+            turn.reply = turn.reply.rstrip() + " " + " ".join(extras)
+        turn.log(self.name, "append", added=added)
+
+    def _phrase(self, turn: Turn, key: str) -> str:
+        if turn.out_lang in ("hi", "en"):
+            return ph(key, turn.out_lang)
+        en = ph(key, "en")
+        return self.svc.sarvam.translate(en, "en", turn.out_lang) or en

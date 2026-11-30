@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>आचार्य: आयुर्वेद सहायक (डेमो)</title>
+<style>
+  :root { --bg:#fbf7ef; --card:#fff; --ink:#26211a; --muted:#6f655a; --line:#e6ddcd; --accent:#b4531a; --accent2:#2f6f5e; --warn:#a4262c; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,"Noto Sans Devanagari","Noto Sans",sans-serif; }
+  header { padding:14px 16px; border-bottom:1px solid var(--line); background:var(--card); display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:20px; color:var(--accent); }
+  header small { color:var(--muted); }
+  main { max-width:1080px; margin:0 auto; padding:12px; display:grid; gap:12px; grid-template-columns:1fr; }
+  @media (min-width:900px) { main { grid-template-columns: 3fr 2fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; }
+  #log { min-height:240px; max-height:56vh; overflow:auto; display:flex; flex-direction:column; gap:8px; }
+  .msg { padding:9px 12px; border-radius:12px; max-width:92%; white-space:pre-wrap; word-wrap:break-word; }
+  .me { align-self:flex-end; background:#efe6d6; }
+  .bot { align-self:flex-start; background:#e6f1ed; border:1px solid #cfe3dc; }
+  .bot.emergency { background:#fdeaea; border-color:#f0b9bb; }
+  .meta { font-size:12px; color:var(--muted); margin-top:4px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .chip { font-size:12px; padding:2px 8px; border-radius:999px; border:1px solid var(--line); background:#faf6ee; }
+  .chip.nv { border-color:#e4c28b; background:#fff6e5; }
+  form { display:flex; gap:8px; margin-top:10px; }
+  input[type=text] { flex:1; padding:11px 12px; font-size:16px; border:1px solid var(--line); border-radius:10px; }
+  button { padding:10px 14px; font-size:15px; border:0; border-radius:10px; background:var(--accent); color:#fff; cursor:pointer; }
+  button.ghost { background:#efe6d6; color:var(--ink); }
+  button.danger { background:var(--warn); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:8px; }
+  .quick button { background:#efe6d6; color:var(--ink); padding:6px 10px; font-size:14px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  td, th { border-bottom:1px solid var(--line); text-align:left; padding:3px 4px; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  h2 { font-size:15px; margin:0 0 6px; color:var(--accent2); }
+  .kv { font-size:14px; }
+  .note { font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>आचार्य</h1>
+  <small>आयुर्वेद सहायक: स्रोत के साथ जवाब, सुरक्षा पहले</small>
+  <span style="flex:1"></span>
+  <label class="note"><input type="checkbox" id="speak"> बोलकर सुनाएँ</label>
+  <label class="note">भाषा
+    <select id="lang"><option value="">अपने-आप</option><option value="hi">हिन्दी</option><option value="en">English</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option></select>
+  </label>
+</header>
+<main>
+  <section class="card">
+    <div id="log" aria-live="polite"></div>
+    <form id="f">
+      <input id="q" type="text" autocomplete="off" placeholder="अपना सवाल लिखिए, जैसे: सर्दियों में क्या खाना चाहिए?" aria-label="सवाल">
+      <button type="submit">भेजें</button>
+      <button type="button" id="mic" class="ghost" title="बोलकर पूछें">🎤</button>
+    </form>
+    <div class="row quick" id="quick"></div>
+    <p class="note">यह सामान्य जानकारी है, डॉक्टर का विकल्प नहीं। गंभीर लक्षण में तुरंत डॉक्टर को दिखाइए या 112 पर कॉल कीजिए।</p>
+  </section>
+  <aside style="display:grid; gap:12px; align-content:start">
+    <section class="card">
+      <h2>प्रोफ़ाइल</h2>
+      <div id="profile" class="kv">अभी कुछ दर्ज नहीं।</div>
+      <div class="row"><button class="danger" id="del" type="button">मेरी जानकारी मिटाएँ</button><button class="ghost" id="new" type="button">नई बातचीत</button></div>
+    </section>
+    <section class="card">
+      <h2>इस जवाब के पीछे कौन-कौन से एजेंट चले</h2>
+      <table id="trace"><tbody><tr><td class="note">सवाल पूछने पर यहाँ दिखेगा।</td></tr></tbody></table>
+    </section>
+  </aside>
+</main>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+let device = store("aacharya_device") || ("web-" + Math.random().toString(36).slice(2, 10));
+store("aacharya_device", device);
+const api = (p) => new URL(p, location.href).toString();      // works under /<token>/app too
+
+const QUICK = ["नमस्ते", "सर्दियों में क्या खाना चाहिए", "मुझे बुखार है", "कमर दर्द के लिए योग", "मेरी प्रकृति क्या है", "What is dinacharya?"];
+QUICK.forEach((t) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = () => ask(t); $("quick").appendChild(b); });
+
+function add(cls, text, extra) {
+  const d = document.createElement("div");
+  d.className = "msg " + cls;
+  d.textContent = text;
+  if (extra) d.appendChild(extra);
+  $("log").appendChild(d);
+  $("log").scrollTop = $("log").scrollHeight;
+  return d;
+}
+
+function chips(r) {
+  const box = document.createElement("div");
+  const m = document.createElement("div");
+  m.className = "meta";
+  m.textContent = "भाषा: " + r.lang + " · प्रकार: " + r.kind + (r.next === "listen" ? " · आचार्य आपके जवाब का इंतज़ार कर रहा है" : "");
+  box.appendChild(m);
+  if (r.citations && r.citations.length) {
+    const c = document.createElement("div");
+    c.className = "chips";
+    r.citations.forEach((x) => {
+      const s = document.createElement("span");
+      s.className = "chip" + (x.verified ? "" : " nv");
+      s.textContent = (x.work || "") + (x.locator ? ", " + x.locator : "") + " · " + (x.kind || "") + (x.verified ? "" : " · असत्यापित सारांश");
+      s.title = "ID: " + x.id + (x.license ? " · " + x.license : "") + " · मिलान: " + (x.coverage ?? "");
+      c.appendChild(s);
+    });
+    box.appendChild(c);
+  }
+  return box;
+}
+
+function showTrace(trace) {
+  const tb = $("trace").querySelector("tbody");
+  tb.textContent = "";
+  const head = document.createElement("tr");
+  ["एजेंट", "चरण", "ms", "ब्योरा"].forEach((h) => { const th = document.createElement("th"); th.textContent = h; head.appendChild(th); });
+  tb.appendChild(head);
+  (trace || []).forEach((s) => {
+    const tr = document.createElement("tr");
+    const rest = Object.entries(s).filter(([k]) => !["agent", "step", "t_ms", "hits"].includes(k)).map(([k, v]) => k + "=" + (typeof v === "object" ? JSON.stringify(v) : v)).join(" · ");
+    [s.agent, s.step, s.t_ms ?? "", rest].forEach((v) => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
+    tb.appendChild(tr);
+  });
+}
+
+async function showProfile() {
+  try {
+    const p = await (await fetch(api("profile") + "?device_id=" + encodeURIComponent(device))).json();
+    const rows = [];
+    if (p.name) rows.push("नाम: " + p.name);
+    if (p.age) rows.push("उम्र: " + p.age);
+    if (p.diet) rows.push("आहार: " + (p.diet === "veg" ? "शाकाहारी" : "मांसाहारी"));
+    if (p.place) rows.push("स्थान: " + p.place);
+    if (p.prakriti) rows.push("प्रकृति: " + p.prakriti);
+    $("profile").textContent = rows.length ? rows.join(" · ") : "अभी कुछ दर्ज नहीं।";
+  } catch (e) { /* the profile panel is a convenience */ }
+}
+
+async function ask(text) {
+  text = (text || "").trim();
+  if (!text) return;
+  add("me", text);
+  $("q").value = "";
+  const wait = add("bot", "…");
+  try {
+    const res = await fetch(api("chat"), { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, device_id: device, lang: $("lang").value || undefined }) });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const r = await res.json();
+    wait.remove();
+    const el = add("bot" + (r.kind && r.kind.startsWith("emergency") ? " emergency" : ""), r.text, chips(r));
+    showTrace(r.trace);
+    showProfile();
+    if ("speechSynthesis" in window && $("speak")?.checked) {
+      const u = new SpeechSynthesisUtterance(r.text); u.lang = { hi: "hi-IN", en: "en-IN", ta: "ta-IN", te: "te-IN" }[r.lang] || "hi-IN"; speechSynthesis.speak(u);
+    }
+    return el;
+  } catch (e) {
+    wait.textContent = "जवाब नहीं मिला (" + e.message + "). थोड़ी देर बाद फिर कोशिश कीजिए।";
+  }
+}
+
+$("f").onsubmit = (e) => { e.preventDefault(); ask($("q").value); };
+$("del").onclick = async () => {
+  if (!confirm("क्या आप सच में अपनी सारी जानकारी मिटाना चाहते हैं?")) return;
+  await fetch(api("profile") + "?device_id=" + encodeURIComponent(device), { method: "DELETE" });
+  showProfile(); add("bot", "आपकी जानकारी मिटा दी गई।");
+};
+$("new").onclick = () => { device = "web-" + Math.random().toString(36).slice(2, 10); store("aacharya_device", device); $("log").textContent = ""; showProfile(); };
+
+// speaking the question (Chrome and Edge)
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SR) {
+  $("mic").onclick = () => {
+    const r = new SR();
+    r.lang = { hi: "hi-IN", en: "en-IN", ta: "ta-IN", te: "te-IN" }[$("lang").value] || "hi-IN";
+    r.onresult = (ev) => ask(ev.results[0][0].transcript);
+    r.onerror = () => add("bot", "आवाज़ समझ नहीं आई। कृपया लिखकर पूछिए।");
+    r.start();
+  };
+} else { $("mic").style.display = "none"; }
+
+add("bot", "नमस्ते! मैं आचार्य हूँ। आयुर्वेद, दिनचर्या, ऋतुचर्या, आहार और योग पर पूछिए। \"नमस्ते\" कहकर शुरुआत कीजिए।");
+showProfile();
+</script>
+</body>
+</html>

@@ -1,203 +1,202 @@
 """
 Aacharya bridge server.
 
-The keychain records a short voice question and POSTs it here as a WAV file.
-This server does the heavy work the ESP32 cannot:
+The keychain records a short voice question and POSTs it here as a WAV file. This server does the work the ESP32
+cannot, and hands the thinking to the Aacharya brain (the `brain` package: agents, retrieval, safety):
 
-  voice (WAV) -> Sarvam speech-to-text -> safety check -> AyurParam (Hugging Face Space)
-              -> short, simple answer -> Sarvam text-to-speech -> WAV back to the keychain
+    voice (WAV) -> Sarvam speech-to-text -> brain.chat() -> Sarvam text-to-speech -> WAV back to the keychain
 
+If nothing was heard, the brain is told ("on_silence"): it asks again once, then waits politely.
 API keys stay on this server, never on the device.
 
-Run:  uvicorn server:app --host 0.0.0.0 --port 8000
-"""
+Routes (all under /<AACHARYA_TOKEN>/ if that variable is set):
+    GET    /           status
+    POST   /ask        WAV in, WAV out. Headers in: X-Device-Id. Headers out: X-Aacharya-Next (listen|idle),
+                       X-Aacharya-Lang, X-Aacharya-Kind, Text (URL-encoded reply text)
+    GET    /last       the last answer of this device again (the "hear it again" touch)
+    POST   /chat       {"text": "...", "device_id": "...", "lang": "hi"} -> the reply as JSON, with agent trace and
+                       citations (for the web demo and for testing without a keychain)
+    GET    /profile    what is stored for this device
+    DELETE /profile    erase it
+    GET    /app        the web demo page
 
-import array
-import base64
-import io
-import json
+Run (from the repository root):  uvicorn bridge.server:app --host 0.0.0.0 --port 8000
+"""
 import os
 import re
-import wave
+import sys
+import threading
+import time
+import urllib.parse
+from collections import OrderedDict, defaultdict, deque
+from contextlib import asynccontextmanager
 
-import requests
-from fastapi import FastAPI, Request, Response
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
 
-SARVAM_KEY = os.environ.get("SARVAM_API_KEY", "")
-HF_TOKEN = os.environ.get("HF_TOKEN", "")  # optional
-SPACE_API = os.environ.get(
-    "AYURPARAM_API",
-    "https://25f3001314-ayurparam-api.hf.space/gradio_api/call/chat",
-)
-LANG = os.environ.get("AACHARYA_LANG", "hi-IN")
-STT_MODEL = os.environ.get("SARVAM_STT_MODEL", "saaras:v3")
-TTS_MODEL = os.environ.get("SARVAM_TTS_MODEL", "bulbul:v3")
-TTS_SPEAKER = os.environ.get("SARVAM_TTS_SPEAKER", "shubh")
-TTS_PACE = float(os.environ.get("SARVAM_TTS_PACE", "0.85"))  # a little slower for elders
-SAMPLE_RATE = 16000  # the keychain plays 16 kHz, 16-bit, mono
-MAX_SENTENCES = 3
+from fastapi import APIRouter, FastAPI, HTTPException, Request, Response  # noqa: E402
+from fastapi.concurrency import run_in_threadpool  # noqa: E402
+from fastapi.responses import FileResponse, JSONResponse  # noqa: E402
 
-app = FastAPI(title="Aacharya bridge")
-_last_audio = {"wav": b""}
+from brain import __version__  # noqa: E402
+from brain.config import Settings  # noqa: E402
+from brain.orchestrator import Brain  # noqa: E402
 
-# Words that mean "see a doctor now", not "here is a routine".
-RED_FLAGS = [
-    "chest pain", "seene me dard", "seene mein dard", "सीने में दर्द", "छाती में दर्द",
-    "saans nahi", "saans lene me dikkat", "saans lene mein dikkat", "saans phool",
-    "सांस नहीं", "साँस नहीं", "सांस लेने में", "साँस लेने में", "सांस फूल", "साँस फूल",
-    "can't breathe", "breathless", "shortness of breath",
-    "behosh", "बेहोश", "unconscious", "faint",
-    "khoon aa", "khoon beh", "खून आ", "खून बह", "bleeding", "vomiting blood",
-    "lakwa", "लकवा", "stroke", "paralysis",
-    "heart attack", "दिल का दौरा",
-    "tez bukhar", "तेज बुखार", "high fever",
-    "chakkar", "चक्कर",
-    "zeher", "ज़हर", "जहर", "poison",
-]
-
-DOCTOR_REPLY = (
-    "यह लक्षण गंभीर हो सकता है। कृपया तुरंत डॉक्टर को दिखाइए, "
-    "या एम्बुलेंस के लिए एक सौ आठ पर फ़ोन कीजिए।"
-)
-SORRY_REPLY = "माफ़ कीजिए, अभी जवाब नहीं मिल पाया। थोड़ी देर बाद फिर से पूछिए।"
-NOT_HEARD_REPLY = "माफ़ कीजिए, आवाज़ साफ़ नहीं आई। कृपया पास आकर धीरे से फिर बोलिए।"
+_DEVICE_OK = re.compile(r"[^A-Za-z0-9_.:\-]")
+MAX_LAST = 200                      # answers kept for "hear it again"
+RATE_PER_MIN = 40                   # requests a device may make per minute
 
 
-def has_red_flag(text: str) -> bool:
-    t = text.lower()
-    return any(w in t for w in RED_FLAGS)
+def device_id_from(value) -> str:
+    d = _DEVICE_OK.sub("", (value or "")).strip()[:64]
+    return d or "anonymous"
 
 
-def speech_to_text(wav_bytes: bytes) -> str:
-    r = requests.post(
-        "https://api.sarvam.ai/speech-to-text",
-        headers={"api-subscription-key": SARVAM_KEY},
-        files={"file": ("question.wav", wav_bytes, "audio/wav")},
-        data={"model": STT_MODEL, "language_code": LANG, "mode": "transcribe"},
-        timeout=60,
-    )
-    r.raise_for_status()
-    return (r.json().get("transcript") or "").strip()
+class Limiter:
+    def __init__(self, per_minute=RATE_PER_MIN):
+        self.per_minute, self.hits, self.lock = per_minute, defaultdict(deque), threading.Lock()
+
+    def allow(self, key: str) -> bool:
+        now = time.monotonic()
+        with self.lock:
+            q = self.hits[key]
+            while q and now - q[0] > 60:
+                q.popleft()
+            if len(q) >= self.per_minute:
+                return False
+            q.append(now)
+            if len(self.hits) > 5000:                      # forget devices that have been quiet
+                for k in [k for k, v in self.hits.items() if not v or now - v[-1] > 60]:
+                    self.hits.pop(k, None)
+            return True
 
 
-def ask_ayurparam(question: str) -> str:
-    headers = {"Content-Type": "application/json"}
-    if HF_TOKEN:
-        headers["Authorization"] = f"Bearer {HF_TOKEN}"
-    r = requests.post(SPACE_API, headers=headers,
-                      json={"data": [question, []]}, timeout=60)
-    r.raise_for_status()
-    event_id = r.json()["event_id"]
-    get_headers = {"Authorization": headers["Authorization"]} if HF_TOKEN else {}
-    r = requests.get(f"{SPACE_API}/{event_id}", headers=get_headers, timeout=180)
-    r.raise_for_status()
-    for block in re.split(r"\r?\n\r?\n", r.text):
-        lines = block.splitlines()
-        name = next((l[6:].strip() for l in lines if l.startswith("event:")), "")
-        data = next((l[5:].strip() for l in lines if l.startswith("data:")), "")
-        if name == "complete" and data:
-            parsed = json.loads(data)
-            return parsed[0] if isinstance(parsed, list) else str(parsed)
-        if name == "error":
-            raise RuntimeError(f"AyurParam error: {data}")
-    raise RuntimeError("AyurParam returned no answer")
+def create_app(brain=None, settings=None) -> FastAPI:
+    if settings is None and brain is None:
+        settings = Settings()
+        if not os.environ.get("AACHARYA_LLM_DEADLINE"):
+            # The keychain waits at most 60 s for the whole round trip (speech-to-text + model + text-to-speech).
+            settings.llm_deadline = min(settings.llm_deadline, 28.0)
+
+    @asynccontextmanager
+    async def lifespan(_app):
+        await run_in_threadpool(get_brain)                  # load the corpus and build the index now, not on the first question
+        yield
+
+    app = FastAPI(title="Aacharya bridge", version=__version__, lifespan=lifespan)
+    app.state.brain = brain
+    app.state.settings = settings or brain.settings
+    app.state.last = OrderedDict()                          # device -> (wav, headers)
+    app.state.limiter = Limiter()
+    app.state.lock = threading.Lock()
+    router = APIRouter()
+
+    def get_brain() -> Brain:
+        with app.state.lock:
+            if app.state.brain is None:
+                app.state.brain = Brain(app.state.settings)
+            return app.state.brain
+
+    def remember(dev: str, wav: bytes, headers: dict):
+        with app.state.lock:
+            app.state.last[dev] = (wav, headers)
+            app.state.last.move_to_end(dev)
+            while len(app.state.last) > MAX_LAST:
+                app.state.last.popitem(last=False)
+
+    def check_rate(dev: str):
+        if not app.state.limiter.allow(dev):
+            raise HTTPException(429, "too many requests")
+
+    @router.get("/")
+    def status():
+        b = get_brain()
+        return {"ok": True, "name": "Aacharya bridge", **b.status(), "sarvam_key_set": b.sarvam.available}
+
+    @router.post("/ask")
+    async def ask(request: Request):
+        dev = device_id_from(request.headers.get("x-device-id"))
+        check_rate(dev)
+        wav_in = await request.body()
+        if len(wav_in) > app.state.settings.max_audio_bytes:
+            raise HTTPException(413, "audio too long")
+        if not wav_in.startswith(b"RIFF"):
+            raise HTTPException(400, "expected a WAV file")
+        return await run_in_threadpool(_ask, dev, wav_in)
+
+    def _ask(dev: str, wav_in: bytes) -> Response:
+        b = get_brain()
+        if not b.sarvam.available:
+            raise HTTPException(503, "SARVAM_API_KEY is not set on the bridge")
+        text, lang = b.sarvam.stt(wav_in, "unknown")
+        reply = b.chat(dev, text, lang_hint=lang) if text else b.on_silence(dev)
+        wav_out = b.sarvam.tts(reply.text, reply.lang)
+        if not wav_out:
+            raise HTTPException(502, "text-to-speech failed")
+        headers = {"X-Aacharya-Next": reply.next, "X-Aacharya-Lang": reply.lang, "X-Aacharya-Kind": reply.kind,
+                   "Text": urllib.parse.quote(reply.text[:700])}
+        remember(dev, wav_out, headers)
+        print(f"[ask] dev={dev[-4:]} kind={reply.kind} lang={reply.lang} next={reply.next} heard={'yes' if text else 'no'}")
+        return Response(content=wav_out, media_type="audio/wav", headers=headers)
+
+    @router.get("/last")
+    def last(request: Request):
+        dev = device_id_from(request.headers.get("x-device-id"))
+        check_rate(dev)
+        with app.state.lock:
+            item = app.state.last.get(dev)
+        if not item:
+            raise HTTPException(404, "nothing to repeat yet")
+        wav, headers = item
+        return Response(content=wav, media_type="audio/wav", headers={**headers, "X-Aacharya-Next": "idle"})
+
+    @router.post("/chat")
+    async def chat(request: Request):
+        try:
+            data = await request.json()
+        except Exception:
+            raise HTTPException(400, "send JSON")
+        if not isinstance(data, dict):
+            raise HTTPException(400, "send a JSON object")
+        text = str(data.get("text") or "")[:600]
+        dev = device_id_from(data.get("device_id") or request.headers.get("x-device-id"))
+        check_rate(dev)
+        hint = data.get("lang") if data.get("lang") in ("hi", "en", "ta", "te") else None
+        b = get_brain()
+        reply = await run_in_threadpool(b.chat, dev, text, hint)
+        return {"text": reply.text, "lang": reply.lang, "next": reply.next, "kind": reply.kind, "mode": reply.mode,
+                "name": reply.name, "citations": reply.citations, "trace": reply.trace, "user_lang": reply.user_lang,
+                "user_text": reply.user_text}
+
+    @router.get("/profile")
+    def profile(request: Request):
+        dev = device_id_from(request.headers.get("x-device-id") or request.query_params.get("device_id"))
+        return get_brain().get_profile(dev)
+
+    @router.delete("/profile")
+    def delete_profile(request: Request):
+        dev = device_id_from(request.headers.get("x-device-id") or request.query_params.get("device_id"))
+        get_brain().delete_profile(dev)
+        with app.state.lock:
+            app.state.last.pop(dev, None)
+        return {"deleted": True}
+
+    @router.get("/app")
+    def web_app():
+        page = os.path.join(ROOT, "web", "index.html")
+        if not os.path.exists(page):
+            raise HTTPException(404, "web/index.html is missing")
+        return FileResponse(page, media_type="text/html")
+
+    token = (app.state.settings.token or "").strip("/")
+    app.include_router(router, prefix=f"/{token}" if token else "")
+    if token:                                               # the root says only that something is here
+        @app.get("/")
+        def root():
+            return JSONResponse({"ok": True})
+
+    return app
 
 
-def make_simple(answer: str) -> str:
-    """Keep the answer short and easy to listen to."""
-    answer = re.split(r"\s0[A-Za-z]?\s*:|\s0\s", answer)[0]   # leaked training labels
-    answer = re.sub(r"[*#_`>\[\]]", " ", answer)              # markdown symbols
-    answer = re.sub(r"\s+", " ", answer).strip()
-    sentences = re.split(r"(?<=[।.!?])\s+", answer)
-    short = " ".join(sentences[:MAX_SENTENCES]).strip()
-    return short or SORRY_REPLY
-
-
-def text_to_speech(text: str) -> bytes:
-    r = requests.post(
-        "https://api.sarvam.ai/text-to-speech",
-        headers={"api-subscription-key": SARVAM_KEY, "Content-Type": "application/json"},
-        json={
-            "text": text[:2400],
-            "target_language_code": LANG,
-            "model": TTS_MODEL,
-            "speaker": TTS_SPEAKER,
-            "pace": TTS_PACE,
-            "speech_sample_rate": SAMPLE_RATE,
-        },
-        timeout=60,
-    )
-    r.raise_for_status()
-    return b"".join(base64.b64decode(a) for a in r.json()["audios"])
-
-
-def to_device_wav(wav_bytes: bytes) -> bytes:
-    """Convert whatever the TTS returns into plain 16 kHz, 16-bit, mono PCM WAV."""
-    with wave.open(io.BytesIO(wav_bytes)) as w:
-        ch, width, rate = w.getnchannels(), w.getsampwidth(), w.getframerate()
-        frames = w.readframes(w.getnframes())
-    if width != 2:
-        raise RuntimeError(f"Unsupported TTS sample width: {width * 8} bit")
-    samples = array.array("h", frames)
-    if ch == 2:  # stereo -> mono
-        samples = array.array("h", ((samples[i] + samples[i + 1]) // 2
-                                    for i in range(0, len(samples) - 1, 2)))
-    if rate != SAMPLE_RATE and len(samples) > 1:  # linear resample
-        n_out = int(len(samples) * SAMPLE_RATE / rate)
-        step = rate / SAMPLE_RATE
-        out = array.array("h", bytes(2 * n_out))
-        last = len(samples) - 1
-        for i in range(n_out):
-            pos = i * step
-            j = int(pos)
-            if j >= last:
-                out[i] = samples[last]
-            else:
-                f = pos - j
-                out[i] = int(samples[j] * (1 - f) + samples[j + 1] * f)
-        samples = out
-    buf = io.BytesIO()
-    with wave.open(buf, "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(SAMPLE_RATE)
-        w.writeframes(samples.tobytes())
-    return buf.getvalue()
-
-
-def answer_for(question: str) -> str:
-    if not question:
-        return NOT_HEARD_REPLY
-    if has_red_flag(question):
-        return DOCTOR_REPLY
-    try:
-        return make_simple(ask_ayurparam(question))
-    except Exception as e:  # model busy, GPU quota, network
-        print("AyurParam failed:", e)
-        return SORRY_REPLY
-
-
-@app.get("/")
-def health():
-    return {"ok": True, "sarvam_key_set": bool(SARVAM_KEY)}
-
-
-@app.post("/ask")
-async def ask(request: Request):
-    wav_in = await request.body()
-    try:
-        question = speech_to_text(wav_in)
-    except Exception as e:
-        print("Speech-to-text failed:", e)
-        question = ""
-    reply = answer_for(question)
-    print("Q:", question, "| A:", reply)
-    wav_out = to_device_wav(text_to_speech(reply))
-    _last_audio["wav"] = wav_out
-    return Response(content=wav_out, media_type="audio/wav")
-
-
-@app.get("/last")
-def last():
-    """Play the last answer again (for the 'sunein phir se' touch)."""
-    return Response(content=_last_audio["wav"], media_type="audio/wav")
+app = create_app()

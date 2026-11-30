@@ -1,0 +1,263 @@
+"""
+Knowledge agent: retrieval-augmented answers (RAG) in three steps that are kept apart so each can be inspected:
+
+  Retriever  finds the best passages (BM25 + character n-grams, optional dense vectors, boosted by the person's
+             prakriti and the current season) and drops anything a vegetarian should not hear
+  Generator  AyurParam (the fine-tuned model if available) answers from those passages, in the person's language
+  Verifier   rejects the model's answer when it states a dose or a diagnosis, is in the wrong language, or is not
+             supported by the passages; then the passage itself is spoken instead
+
+Confidence tiers
+  strong  the passages cover the question          -> a cited answer
+  weak    partly related                           -> "no direct answer, but related information", cited as related
+  none    nothing found                            -> a general answer if the question is about health, else a polite refusal
+"""
+import re
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as _Timeout
+from typing import List, Optional, Tuple
+
+from ..content import ritu_for
+from ..grounding import grounding_report
+from ..lexicon import canon_for, expand_query_tokens, has_domain_word
+from ..llm import GenRequest, strip_leaks
+from ..phrases import ph
+from ..prompt import join_context, source_budget
+from ..retrieval import Hit, tier_for
+from ..safety import has_nonveg, output_problems, strip_unsafe_sentences
+from ..textutil import extract_answer, sentences, words
+from .base import Agent, Turn
+
+_WORK_HI = {
+    "Charaka Samhita": "चरक संहिता", "Sushruta Samhita": "सुश्रुत संहिता", "Ashtanga Hridaya": "अष्टांग हृदय",
+    "Traditional household practice": "पारंपरिक घरेलू उपाय", "Traditional yoga practice": "पारंपरिक योग अभ्यास",
+    "Ayurvedic prakriti guidance (project summary)": "प्रकृति मार्गदर्शन", "Aacharya safety guidance (project)": "आचार्य सुरक्षा मार्गदर्शन",
+}
+_LOC_HI = {"Sutrasthana": "सूत्रस्थान", "Chikitsasthana": "चिकित्सास्थान", "Vimanasthana": "विमानस्थान", "Sharirasthana": "शारीरस्थान",
+           "Nidanasthana": "निदानस्थान", "Indriyasthana": "इंद्रियस्थान", "Uttarasthana": "उत्तरस्थान", "Kalpasthana": "कल्पस्थान"}
+_CLASSICAL = {"Charaka Samhita", "Sushruta Samhita", "Ashtanga Hridaya"}
+_PERSONAL_TAGS = {"ahara", "dinacharya", "ritucharya", "diet", "nidra", "agni", "digestion"}
+def spoken_source(p, lang: str) -> str:
+    work = _WORK_HI.get(p.work, p.work) if lang == "hi" else p.work
+    if p.work not in _CLASSICAL:
+        return work
+    loc = re.sub(r"\s*\(.*?\)", "", p.locator).strip()
+    if lang == "hi":
+        for en, hi in _LOC_HI.items():
+            loc = loc.replace(en, hi)
+        return f"{work}, {loc} (सार)"
+    return f"{work}, {loc} (summary)"
+
+
+def _letters(text: str) -> Tuple[int, int]:
+    dev = sum(1 for ch in text if "ऀ" <= ch <= "ॿ")
+    lat = sum(1 for ch in text if ch.isascii() and ch.isalpha())
+    return dev, lat
+
+
+def _language_ok(text: str, wl: str) -> bool:
+    dev, lat = _letters(text)
+    if dev + lat < 6:
+        return True
+    return (dev >= lat) if wl == "hi" else (lat >= dev)
+
+
+class LLMGuard:
+    """Calls the language model with a time limit, and stops calling it for a while after it fails (circuit breaker),
+    so a sleeping Hugging Face Space cannot make every answer wait. The caller falls back to the passage itself."""
+
+    def __init__(self, llm, deadline: float = 40.0, cool_down: float = 60.0):
+        self.llm, self.deadline, self.cool_down = llm, deadline, cool_down
+        self.down_until = 0.0
+        self.last_error = ""
+        self._pool = ThreadPoolExecutor(max_workers=4, thread_name_prefix="llm")
+        self._lock = threading.Lock()
+
+    @property
+    def name(self) -> str:
+        return getattr(self.llm, "name", "llm")
+
+    @property
+    def is_model(self) -> bool:
+        return self.name != "extractive"
+
+    def generate(self, req: GenRequest) -> Tuple[str, str]:
+        """(text, status) with status 'ok', 'skipped' (circuit open or no model), 'timeout' or 'error'."""
+        if not self.is_model:
+            return "", "skipped"
+        if time.monotonic() < self.down_until:
+            return "", "skipped"
+        fut = self._pool.submit(self.llm.generate, req)
+        try:
+            return (fut.result(timeout=self.deadline) or ""), "ok"
+        except _Timeout:
+            self._trip("timeout after %.0fs" % self.deadline)
+            return "", "timeout"
+        except Exception as e:  # noqa: BLE001 - network, quota, bad response
+            self._trip(f"{type(e).__name__}: {e}")
+            return "", "error"
+
+    def _trip(self, why: str):
+        with self._lock:
+            self.down_until = time.monotonic() + self.cool_down
+            self.last_error = why
+        print(f"[llm] {why}; using passages directly for {self.cool_down:.0f}s")
+
+
+class KnowledgeAgent(Agent):
+    name = "knowledge"
+
+    # ------------------------------------------------------------------ the three steps
+    def retrieve(self, turn: Turn, flow_hint: Optional[str] = None) -> Tuple[List[Hit], str, dict]:
+        wl, prof = turn.wlang, turn.profile
+        boost = list(self.content.prakriti_parts(prof.get("prakriti", ""))) + [ritu_for(turn.now.date())["key"]]
+        if flow_hint:
+            boost.append(flow_hint)
+        query = self._with_current_season(turn, turn.wtext or turn.text)
+        hits = self.svc.retriever.search(query, k=self.settings.top_k + 3, boost_tags=boost)
+        dropped = 0
+        if prof.get("diet") == "veg":
+            kept = [h for h in hits if "nonveg" not in h.passage.tags and not has_nonveg(h.passage.text_for(wl))]
+            dropped = len(hits) - len(kept)
+            hits = kept
+        hits = hits[: self.settings.top_k]
+        best = hits[0] if hits else None
+        cov = best.coverage if best else 0.0
+        tier = tier_for(best, self.settings.strong_coverage, self.settings.min_coverage)
+        info = {"tier": tier, "coverage": round(cov, 2), "anchored": bool(best and best.anchored), "diet_dropped": dropped,
+                "hits": [{"id": h.passage.id, "score": round(h.score, 3), "coverage": round(h.coverage, 2)} for h in hits]}
+        return hits, tier, info
+
+    # "इस मौसम में क्या खाना चाहिए", "what should I eat right now": the person means the season it is today.
+    _THIS_SEASON = ("इस मौसम", "इस ऋतु", "इस समय", "अभी के मौसम", "आजकल", "इन दिनों", "आज के मौसम", "मौसम के हिसाब", "मौसम के अनुसार", "मौसम के मुताबिक",
+                    "इस सीज़न", "इस सीजन", "this season", "this time of year", "right now", "these days", "at the moment", "current season",
+                    "according to the season", "for this weather", "in this weather")
+
+    def _with_current_season(self, turn: Turn, query: str) -> str:
+        q = (query or "").lower()
+        if not any(p in q for p in self._THIS_SEASON):
+            return query
+        r = ritu_for(turn.now.date())
+        turn.log("retriever", "season_added", ritu=r["key"])
+        return f"{query} {r['hi']} {r['key']} {r['en'].split(' (')[0]}"
+
+    def generate(self, turn: Turn, hits: List[Hit], tier: str) -> Tuple[str, str, List[str]]:
+        wl = turn.wlang
+        used = [h.passage for h in hits] if tier in ("strong", "weak") else []
+        sources = source_budget([p.text_for(wl) for p in used])
+        ctx = join_context(self.content.profile_context(turn.profile, turn.now, wl), sources)
+        req = GenRequest(question=turn.wtext or turn.text, context=ctx, sources=sources, lang=wl, max_new_tokens=160)
+        t0 = time.perf_counter()
+        text, status = self.svc.llm_guard.generate(req)
+        turn.log("generator", "llm", backend=self.svc.llm_guard.name, status=status, ms=int((time.perf_counter() - t0) * 1000),
+                 sources=len(sources))
+        return strip_leaks(text), status, sources
+
+    def verify(self, turn: Turn, text: str, sources: List[str], tier: str) -> Tuple[str, dict]:
+        """Returns (answer or '' if it must be replaced by the passage, report)."""
+        wl = turn.wlang
+        rep = {"checked": bool(text)}
+        if not text or len(text) < 8:
+            rep["reason"] = "empty"
+            return "", rep
+        if not _language_ok(text, wl):
+            rep["reason"] = "wrong_language"
+            return "", rep
+        problems = output_problems(text)
+        if problems:
+            clean, n = strip_unsafe_sentences(text)
+            rep["stripped"] = n
+            rep["problems"] = problems
+            text = clean
+            if len(text) < 8:
+                rep["reason"] = "unsafe"
+                return "", rep
+        if sources:
+            g = grounding_report(text, sources, threshold=self.settings.min_grounding)
+            rep["grounding"] = g["score"]
+            if g["score"] < self.settings.min_grounding:
+                rep["reason"] = "not_grounded"
+                return "", rep
+        sents = sentences(text)
+        if len(sents) > 4:
+            text = " ".join(sents[:4])
+        return text, rep
+
+    # ------------------------------------------------------------------ the whole answer
+    def in_scope(self, turn: Turn) -> bool:
+        both = f"{turn.text} {turn.wtext}"
+        toks = words(both)
+        if has_domain_word(toks) or len(expand_query_tokens(toks)) > len(toks):
+            return True
+        return bool(self.svc.router.flow_hits(both))
+
+    @staticmethod
+    def _extract(passage, wl: str, limit: int = 340) -> str:
+        return extract_answer(passage.text_for(wl), limit=limit, max_sentences=4)
+
+    def answer(self, turn: Turn, flow_hint: Optional[str] = None):
+        wl = turn.wlang
+        hits, tier, info = self.retrieve(turn, flow_hint)
+        turn.log("retriever", "search", mode=self.svc.retriever.mode, **info)
+        if tier == "none" and not self.in_scope(turn):
+            turn.log(self.name, "refuse", reason="out_of_scope")
+            return turn.say(ph("out_of_scope", wl), kind="refusal_scope")
+
+        text, status, sources = self.generate(turn, hits, tier)
+        answer, rep = self.verify(turn, text, sources, tier)
+        turn.log("verifier", "check", tier=tier, **rep)
+        extractive = False
+        if not answer:
+            if hits and tier in ("strong", "weak"):
+                answer, extractive = self._extract(hits[0].passage, wl), True
+            elif tier == "none" and status == "ok" and text and rep.get("reason") in (None, "not_grounded") and not output_problems(text):
+                answer = text                      # general knowledge from the model, no passage to ground it on
+            else:
+                return turn.say(ph("dont_know", wl), kind="answer_general")
+
+        used = [h.passage for h in hits] if tier in ("strong", "weak") else []
+        for h in hits if used else []:
+            c = h.passage.citation()
+            c.update(score=round(h.score, 3), coverage=round(h.coverage, 2))
+            turn.citations.append(c)
+
+        parts = []
+        if tier == "weak":
+            parts.append(ph("weak_prefix", wl))
+        elif tier == "none":
+            parts.append(ph("general_prefix", wl))
+        parts.append(answer)
+        tip = self._prakriti_tip(turn, used, answer)
+        if tip:
+            parts.append(tip)
+        if used:
+            seen, srcs = set(), []
+            for p in used[:2]:
+                s = spoken_source(p, wl)
+                if s not in seen:
+                    seen.add(s)
+                    srcs.append(s)
+            label = ph("source_label" if tier == "strong" else "related_source_label", wl)
+            parts.append(label + " " + "; ".join(srcs) + ("।" if wl == "hi" else "."))
+        kind = {"strong": "answer", "weak": "answer_weak", "none": "answer_general"}[tier]
+        turn.say(" ".join(parts), kind=kind)
+        turn.meta["extractive"] = extractive
+
+    def _prakriti_tip(self, turn: Turn, used, answer: str) -> str:
+        label = turn.profile.get("prakriti")
+        if not label or not used:
+            return ""
+        if not any(set(p.tags) & _PERSONAL_TAGS for p in used):
+            return ""
+        info = self.content.prakriti_labels.get(label)
+        if not info:
+            return ""
+        wl = turn.wlang
+        tips = info["do"][wl]
+        if not tips:
+            return ""
+        tip = tips[sum(map(ord, turn.text or "")) % len(tips)]
+        if tip[:20] in answer:
+            return ""
+        return ph("prakriti_tip", wl, label=self.content.prakriti_name(label, wl)) + " " + tip

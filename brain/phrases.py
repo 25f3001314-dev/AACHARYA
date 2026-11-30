@@ -1,0 +1,169 @@
+"""
+Fixed sentences the assistant speaks (Hindi and English). Tamil and Telugu are produced by translating the English
+text (see agents/language.py), except for the safety messages in safety.py, which are written in all four languages.
+
+Keep sentences short: they are spoken aloud by a small speaker.
+"""
+
+P = {
+    # ------------------------------------------------------------------ general
+    "greet": {"hi": "नमस्ते! बताइए, मैं आपकी क्या मदद करूँ?", "en": "Namaste! How can I help you?"},
+    "greet_first": {
+        "hi": "नमस्ते! मैं आचार्य हूँ, आपका आयुर्वेद सहायक। आपको जानकर मैं सलाह आपके हिसाब से दे सकूँगा। आपका नाम क्या है?",
+        "en": "Namaste! I am Aacharya, your Ayurveda companion. If I know you a little, I can give advice that suits you. What is your name?"},
+    "thanks": {"hi": "आपका स्वागत है। कुछ और पूछना हो तो बताइए।", "en": "You are welcome. Ask me anything else you like."},
+    "ok_care": {"hi": "ठीक है। अपना ध्यान रखिए।", "en": "All right. Take care of yourself."},
+    "bye": {"hi": "ठीक है, ध्यान रखिए। फिर मिलते हैं।", "en": "Take care. See you again."},
+    "help": {
+        "hi": "मैं आयुर्वेद, दिनचर्या, ऋतुचर्या, आहार और योग पर बता सकता हूँ। आप अपनी तकलीफ़ बताएँ तो मैं कुछ सवाल पूछकर संभावित कारण और घरेलू उपाय बताऊँगा। प्रकृति परीक्षण भी कर सकता हूँ। मैं डॉक्टर का विकल्प नहीं हूँ।",
+        "en": "I can help with Ayurveda, daily routine, seasonal routine, food and yoga. If you tell me a problem, I will ask a few questions and suggest possible causes and home remedies. I can also test your prakriti. I am not a substitute for a doctor."},
+    "identity": {
+        "hi": "मैं आचार्य हूँ, आयुर्वेद पर आधारित एक सहायक। मैं आयुर्वेद के स्रोतों से जवाब देता हूँ, पर डॉक्टर का विकल्प नहीं हूँ।",
+        "en": "I am Aacharya, an assistant built on Ayurveda. I answer from Ayurvedic sources, but I am not a substitute for a doctor."},
+    "out_of_scope": {
+        "hi": "यह मेरे दायरे से बाहर है। मैं आयुर्वेद, दिनचर्या, ऋतुचर्या, आहार और योग पर मदद कर सकता हूँ।",
+        "en": "That is outside what I can help with. I can help with Ayurveda, daily routine, seasonal routine, food and yoga."},
+    "how_help": {"hi": "ठीक है। बताइए, मैं आपकी कैसे मदद कर सकता हूँ?", "en": "All right. How can I help you?"},
+    "weather_now": {
+        "hi": "मेरे पास आज के मौसम की जानकारी नहीं है। कैलेंडर के हिसाब से अभी {ritu} ऋतु है। चाहें तो पूछिए कि इस ऋतु में क्या खाना चाहिए।",
+        "en": "I do not have today's weather. By the calendar it is the {ritu} season now. You can ask me what to eat in this season."},
+    "no_speech": {"hi": "मुझे कुछ सुनाई नहीं दिया। कृपया दोबारा बोलिए।", "en": "I did not hear anything. Please say it again."},
+    "error": {"hi": "माफ़ कीजिए, अभी कुछ गड़बड़ हो गई। कृपया दोबारा पूछिए।", "en": "Sorry, something went wrong. Please ask again."},
+    "still_there": {"hi": "क्या आप वहाँ हैं? मैं दोबारा पूछता हूँ।", "en": "Are you there? Let me ask again."},
+    "wait_ok": {"hi": "ठीक है, जब आप तैयार हों तब मुझे फिर बुला लीजिए।", "en": "All right. Call me again whenever you are ready."},
+    "unclear_yesno": {"hi": "कृपया हाँ या नहीं में बताइए।", "en": "Please answer yes or no."},
+    "no_model": {"hi": "अभी मेरा मॉडल उपलब्ध नहीं है, इसलिए स्रोत से सीधा उत्तर दे रहा हूँ।", "en": "My language model is not available right now, so I am answering straight from the source."},
+    "weak_prefix": {"hi": "मेरे स्रोतों में इसका सीधा उत्तर नहीं मिला, पर संबंधित जानकारी यह है:", "en": "I could not find a direct answer in my sources, but here is related information:"},
+    "general_prefix": {"hi": "मेरे पास इसका सीधा स्रोत नहीं है, पर सामान्य जानकारी के अनुसार:", "en": "I do not have a direct source for this, but in general:"},
+    "dont_know": {
+        "hi": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें।",
+        "en": "I do not know this for sure. Please ask your Vaidya or doctor."},
+    "diet_veg_filtered": {
+        "hi": "आपके आहार के हिसाब से मैं इसका उत्तर नहीं दे रहा हूँ। कृपया किसी आयुर्वेद वैद्य से पूछें।",
+        "en": "I am not giving this answer because it does not match your diet. Please ask an Ayurvedic doctor."},
+    "child_caution": {
+        "hi": "बच्चों में कोई भी घरेलू उपाय करने से पहले बाल-रोग विशेषज्ञ से पूछ लें।",
+        "en": "For children, please check with a paediatrician before trying any home remedy."},
+    "source_label": {"hi": "स्रोत:", "en": "Source:"},
+    "related_source_label": {"hi": "संबंधित स्रोत:", "en": "Related source:"},
+    "prakriti_tip": {"hi": "आपकी प्रकृति ({label}) के लिए:", "en": "For your prakriti ({label}):"},
+    "season_tip": {"hi": "इस ऋतु ({ritu}) में:", "en": "In this season ({ritu}):"},
+
+    # ------------------------------------------------------------------ onboarding
+    "onb_name_retry": {"hi": "माफ़ कीजिए, नाम समझ नहीं आया। कृपया सिर्फ़ अपना नाम बताइए।", "en": "Sorry, I did not catch the name. Please say only your name."},
+    "onb_ask_name": {"hi": "आपका नाम क्या है?", "en": "What is your name?"},
+    "onb_ask_age": {"hi": "आपकी उम्र कितनी है?", "en": "How old are you?"},
+    "onb_age_retry": {"hi": "उम्र समझ नहीं आई। कृपया संख्या में बताइए, जैसे पच्चीस।", "en": "I did not get the age. Please say a number, for example twenty-five."},
+    "onb_ask_diet": {"hi": "आप शाकाहारी हैं या मांसाहारी?", "en": "Are you vegetarian or non-vegetarian?"},
+    "onb_diet_retry": {"hi": "कृपया बताइए: शाकाहारी या मांसाहारी?", "en": "Please say: vegetarian or non-vegetarian?"},
+    "onb_ask_place": {"hi": "आप किस शहर या राज्य में रहते हैं?", "en": "Which city or state do you live in?"},
+    "onb_ask_ptest": {
+        "hi": "धन्यवाद! अब क्या आप अपनी प्रकृति, यानी वात, पित्त, कफ का स्वभाव, जाँचना चाहेंगे? इसमें लगभग {n} छोटे सवाल हैं, हाँ या नहीं में जवाब देने हैं। बीच में रुक सकते हैं।",
+        "en": "Thank you! Would you like to find your prakriti, that is your vata, pitta and kapha nature? It has about {n} short questions to answer yes or no. You can stop in between."},
+    "onb_done": {
+        "hi": "ठीक है। आप कभी भी 'प्रकृति परीक्षण' कहकर इसे शुरू कर सकते हैं। अब बताइए, मैं कैसे मदद करूँ?",
+        "en": "All right. You can start it any time by saying 'prakriti test'. Now, how can I help you?"},
+    "onb_offer": {
+        "hi": "अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं?",
+        "en": "If you tell me your name, age and diet, I can make my advice fit you. Can you tell me now?"},
+    "onb_declined": {"hi": "ठीक है। जब चाहें 'सेटअप' कहकर शुरू कर सकते हैं।", "en": "All right. You can say 'setup' whenever you wish to start."},
+    "onb_welcome_back": {"hi": "आपकी जानकारी मेरे पास है।", "en": "I already have your details."},
+
+    # ------------------------------------------------------------------ prakriti test
+    "pt_start": {
+        "hi": "ठीक है, शुरू करते हैं। अपनी आम, लंबे समय की आदतों के हिसाब से जवाब दीजिए, आज की किसी अस्थायी हालत के हिसाब से नहीं। 'हाँ', 'नहीं' या 'छोड़ो' कहिए।",
+        "en": "Let us begin. Answer by your usual, long-standing nature, not by a temporary condition today. Say yes, no, or skip."},
+    "pt_q": {"hi": "सवाल {i}: {q}", "en": "Question {i}: {q}"},
+    "pt_private": {"hi": "यह एक निजी सवाल है, आप चाहें तो 'छोड़ो' कह सकते हैं।", "en": "This is a personal question; you may say skip."},
+    "pt_half": {"hi": "आधा रास्ता पूरा हो गया।", "en": "Halfway there."},
+    "pt_almost": {"hi": "बस कुछ ही सवाल बाकी हैं।", "en": "Only a few questions are left."},
+    "pt_unclear": {"hi": "कृपया हाँ या नहीं में बताइए। चाहें तो 'छोड़ो' कहिए।", "en": "Please answer yes or no. You can also say skip."},
+    "pt_paused": {
+        "hi": "ठीक है, परीक्षण यहीं रोक देता हूँ। जब चाहें 'प्रकृति परीक्षण जारी रखो' कहिए।",
+        "en": "All right, I will pause the test here. Say 'continue the prakriti test' whenever you like."},
+    "pt_resume": {"hi": "ठीक है, जहाँ छोड़ा था वहीं से शुरू करते हैं।", "en": "All right, let us continue from where we stopped."},
+    "pt_resume_offer": {"hi": "आपका प्रकृति परीक्षण अधूरा है। जारी रखें?", "en": "Your prakriti test is unfinished. Shall we continue?"},
+    "pt_incomplete": {
+        "hi": "आपने कई सवाल छोड़ दिए, इसलिए नतीजा पक्का नहीं बन सका। चाहें तो परीक्षण फिर से कर सकते हैं।",
+        "en": "You skipped many questions, so I could not form a reliable result. You can take the test again."},
+    "pt_inconclusive": {
+        "hi": "आपके जवाबों से कोई साफ़ प्रधान दोष नहीं दिखा। चाहें तो परीक्षण फिर से कर सकते हैं।",
+        "en": "Your answers did not show a clear predominant dosha. You can take the test again."},
+    "pt_result_head": {"hi": "आपकी प्रकृति {label} है।", "en": "Your prakriti is {label}."},
+    "pt_scores": {"hi": "अंक प्रतिशत में: वात {v}, पित्त {p}, कफ {k}।", "en": "Scores in percent: vata {v}, pitta {p}, kapha {k}."},
+    "pt_do": {"hi": "आपके लिए सुझाव:", "en": "Suggestions for you:"},
+    "pt_avoid": {"hi": "ध्यान रखें:", "en": "Take care to:"},
+    "pt_note": {
+        "hi": "यह स्वयं-मूल्यांकन प्रश्नावली का संकेत है, कोई चिकित्सकीय निदान नहीं।",
+        "en": "This is an indication from a self-assessment questionnaire, not a medical diagnosis."},
+    "pt_have": {"hi": "आपकी प्रकृति {label} दर्ज है।", "en": "Your prakriti on record is {label}."},
+    "pt_none": {"hi": "अभी आपकी प्रकृति दर्ज नहीं है। क्या आप प्रकृति परीक्षण करना चाहेंगे?", "en": "Your prakriti is not on record yet. Would you like to take the prakriti test?"},
+    "pt_again": {"hi": "आपका परीक्षण पहले हो चुका है। फिर से करना चाहेंगे?", "en": "You have taken the test before. Would you like to take it again?"},
+
+    # ------------------------------------------------------------------ symptom flow
+    "sx_start": {
+        "hi": "आपने {name} बताया। मैं कुछ सवाल पूछता हूँ, कृपया हाँ या नहीं में जवाब दीजिए।",
+        "en": "You mentioned {name}. I will ask a few questions; please answer yes or no."},
+    "sx_rf_head": {"hi": "पहले कुछ ज़रूरी सवाल।", "en": "First, a few important questions."},
+    "sx_rf_tail": {"hi": "इनमें से किसी का भी जवाब हाँ हो तो 'हाँ' कहिए, वरना 'नहीं'।", "en": "If the answer to any of these is yes, say yes; otherwise say no."},
+    "sx_rf_each": {"hi": "ठीक है, मैं एक-एक करके पूछता हूँ।", "en": "All right, I will ask them one by one."},
+    "sx_rf_soon": {
+        "hi": "यह लक्षण गंभीर हो सकता है, इसलिए घरेलू उपाय के बजाय कृपया जल्द से जल्द डॉक्टर को दिखाइए।",
+        "en": "This symptom can be serious, so please see a doctor as soon as possible instead of using home remedies."},
+    "sx_restricted_preg": {
+        "hi": "गर्भावस्था में घरेलू उपाय बिना डॉक्टर की सलाह के न करें। कृपया अपने डॉक्टर से मिलें।",
+        "en": "During pregnancy, please do not use home remedies without a doctor's advice. Please see your doctor."},
+    "sx_restricted_child": {
+        "hi": "बच्चों की तकलीफ़ में घरेलू उपाय से पहले डॉक्टर या बाल-रोग विशेषज्ञ को दिखाना बेहतर है।",
+        "en": "For a child's illness, it is better to see a doctor or paediatrician before any home remedy."},
+    "sx_ask_duration": {"hi": "यह तकलीफ़ कितने दिन से है?", "en": "For how many days have you had this?"},
+    "sx_duration_retry": {"hi": "कृपया दिनों में बताइए, जैसे दो दिन या एक हफ़्ता।", "en": "Please tell me in days, for example two days or one week."},
+    "sx_found": {"hi": "आपके जवाबों से अंदाज़ा है कि संभावित कारण है: {cause}।", "en": "From your answers, a possible cause is: {cause}."},
+    "sx_now": {"hi": "अभी के लिए:", "en": "For now:"},
+    "sx_remedies": {"hi": "घरेलू उपाय:", "en": "Home remedies:"},
+    "sx_avoid": {"hi": "परहेज़:", "en": "Avoid:"},
+    "sx_long": {
+        "hi": "यह तकलीफ़ {d} दिन से है, जो काफ़ी लंबा समय है, इसलिए डॉक्टर से मिलना ज़रूरी है।",
+        "en": "You have had this for {d} days, which is a long time, so seeing a doctor is important."},
+    "sx_dosha_note": {
+        "hi": "आपकी प्रकृति में {dosha} प्रधान है, इसलिए इस पर और ध्यान दीजिए।",
+        "en": "{dosha} is prominent in your prakriti, so please pay extra attention to this."},
+    "sx_also": {"hi": "इसके अलावा {cause} की संभावना भी है।", "en": "It could also be {cause}."},
+    "sx_needs_test": {"hi": "इसकी पुष्टि के लिए जाँच करवाना ज़रूरी है।", "en": "A medical test is needed to confirm this."},
+    "sx_no_clear": {
+        "hi": "आपके जवाबों से मुझे कोई साफ़ कारण नहीं दिखता। फिलहाल आराम करें, गुनगुना पानी पिएँ और हल्का भोजन लें।",
+        "en": "I cannot see a clear cause from your answers. For now, rest, sip warm water and eat light food."},
+    "sx_offer_yoga": {"hi": "क्या आप इसके लिए योग या प्राणायाम जानना चाहेंगे?", "en": "Would you like to know a yoga or pranayama practice for this?"},
+    "sx_offer_more": {"hi": "क्या आप कुछ और पूछना चाहेंगे?", "en": "Would you like to ask something else?"},
+    "sx_paused": {"hi": "ठीक है, यहीं रोक देता हूँ। जब चाहें अपनी तकलीफ़ फिर बताइए।", "en": "All right, I will stop here. Tell me about your problem again whenever you like."},
+    "sx_cancel": {"hi": "ठीक है, यहीं रोकते हैं।", "en": "All right, let us stop here."},
+
+    # ------------------------------------------------------------------ yoga
+    "yg_none": {"hi": "आप किस तकलीफ़ या उद्देश्य के लिए योग जानना चाहते हैं? जैसे नींद, तनाव, कमर दर्द।", "en": "For which problem or purpose would you like a yoga practice? For example sleep, stress or back pain."},
+    "yg_intro": {"hi": "आपके लिए एक अभ्यास:", "en": "A practice for you:"},
+    "yg_time": {"hi": "समय:", "en": "Time:"},
+    "yg_benefit": {"hi": "लाभ:", "en": "Benefit:"},
+    "yg_care": {"hi": "ध्यान रखें:", "en": "Please note:"},
+    "yg_next": {"hi": "एक और अभ्यास बताऊँ?", "en": "Shall I tell you another one?"},
+    "yg_done": {"hi": "ठीक है। रोज़ थोड़ा अभ्यास करें, और तकलीफ़ हो तो रुक जाएँ।", "en": "All right. Practise a little every day, and stop if it hurts."},
+    "yg_caution": {
+        "hi": "चोट, दर्द, गर्भावस्था या किसी बीमारी में योग शुरू करने से पहले डॉक्टर से पूछ लें।",
+        "en": "If you have an injury, pain, pregnancy or any illness, ask your doctor before starting yoga."},
+
+    # ------------------------------------------------------------------ profile
+    "name_is": {"hi": "आपका नाम {name} दर्ज है।", "en": "Your name on record is {name}."},
+    "name_unknown": {"hi": "अभी आपका नाम दर्ज नहीं है। आपका नाम क्या है?", "en": "I do not have your name yet. What is your name?"},
+    "delete_confirm": {"hi": "क्या आप सच में अपनी सारी जानकारी मिटाना चाहते हैं? हाँ या नहीं बताइए।", "en": "Do you really want to erase all your information? Please say yes or no."},
+    "deleted": {"hi": "आपकी सारी जानकारी मिटा दी गई है।", "en": "All your information has been erased."},
+    "delete_cancel": {"hi": "ठीक है, कुछ नहीं मिटाया।", "en": "All right, nothing was erased."},
+    "profile_saved": {"hi": "ठीक है, दर्ज कर लिया।", "en": "Noted."},
+}
+
+_DEFAULT = "hi"
+
+
+def ph(key: str, lang: str = "hi", **kw) -> str:
+    """The sentence for `key` in Hindi or English (Tamil and Telugu use the English text, which is translated later)."""
+    entry = P[key]
+    text = entry["hi"] if lang == "hi" else entry["en"]
+    return text.format(**kw) if kw else text

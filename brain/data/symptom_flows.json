@@ -1,0 +1,3730 @@
+{
+ "note": "Rule-based symptom guidance. Possible causes only, never a diagnosis. Remedies are household and dietary measures with no medicine doses.",
+ "source": {
+  "work": "Traditional household practice (summary written for this project)",
+  "locator": "",
+  "license": "Summary written for this project (MIT)"
+ },
+ "intro": {
+  "hi": "आपकी तकलीफ़ समझने के लिए मैं कुछ सवाल पूछूँगा। हाँ या नहीं में जवाब दीजिए।",
+  "en": "To understand your problem I will ask a few questions. Please answer yes or no."
+ },
+ "flows": [
+  {
+   "id": "cold_cough",
+   "name": {
+    "hi": "सर्दी-खाँसी-जुकाम",
+    "en": "cold and cough"
+   },
+   "triggers": [
+    "जुकाम",
+    "ज़ुकाम",
+    "जुखाम",
+    "खांसी",
+    "खाँसी",
+    "सर्दी लग",
+    "सर्दी हो",
+    "सर्दी-ज",
+    "नाक बह",
+    "नाक बंद",
+    "छींक",
+    "बलगम",
+    "गला खराब",
+    "गले में खराश",
+    "गले में दर्द",
+    "cold",
+    "cough",
+    "sneez",
+    "runny nose",
+    "blocked nose",
+    "phlegm",
+    "sore throat",
+    "nazla",
+    "zukam",
+    "jukam",
+    "khansi",
+    "khasi"
+   ],
+   "red_flags": [
+    {
+     "id": "breath",
+     "q": {
+      "hi": "क्या साँस लेने में तकलीफ़ है, साँस फूल रही है या साँस के साथ सीटी जैसी आवाज़ आती है?",
+      "en": "Do you have trouble breathing, breathlessness or a whistling sound when you breathe?"
+     },
+     "level": "emergency",
+     "category": "breath"
+    },
+    {
+     "id": "blood",
+     "q": {
+      "hi": "क्या खाँसी में खून आया है?",
+      "en": "Have you coughed up blood?"
+     },
+     "level": "soon",
+     "category": "default"
+    }
+   ],
+   "questions": [
+    {
+     "id": "runny",
+     "q": {
+      "hi": "क्या नाक बह रही है या बार-बार छींकें आ रही हैं?",
+      "en": "Is your nose running, or are you sneezing a lot?"
+     },
+     "yes": {
+      "common_cold": 3,
+      "allergic": 2
+     },
+     "no": {}
+    },
+    {
+     "id": "dry",
+     "q": {
+      "hi": "क्या खाँसी सूखी है, यानी बलगम नहीं निकलता?",
+      "en": "Is the cough dry, with no phlegm?"
+     },
+     "yes": {
+      "dry_cough": 4
+     },
+     "no": {
+      "kapha_cough": 1
+     }
+    },
+    {
+     "id": "phlegm",
+     "q": {
+      "hi": "क्या खाँसने पर सफ़ेद या गाढ़ा बलगम निकलता है और छाती भारी लगती है?",
+      "en": "Do you bring up white or thick phlegm, with a heavy chest?"
+     },
+     "yes": {
+      "kapha_cough": 4,
+      "common_cold": 1
+     },
+     "no": {}
+    },
+    {
+     "id": "allergy",
+     "q": {
+      "hi": "क्या धूल, धुएँ या ठंडी हवा से यह बढ़ जाता है, या हर साल इसी मौसम में होता है?",
+      "en": "Does it get worse with dust, smoke or cold air, or does it come every year in the same season?"
+     },
+     "yes": {
+      "allergic": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "throat",
+     "q": {
+      "hi": "क्या गले में खराश या दर्द है, खासकर निगलते समय?",
+      "en": "Do you have a scratchy or sore throat, especially when swallowing?"
+     },
+     "yes": {
+      "throat": 4,
+      "common_cold": 1
+     },
+     "no": {}
+    },
+    {
+     "id": "ache",
+     "q": {
+      "hi": "क्या बदन में दर्द और थकान भी है?",
+      "en": "Do you also have body ache and tiredness?"
+     },
+     "yes": {
+      "common_cold": 2
+     },
+     "no": {}
+    }
+   ],
+   "causes": [
+    {
+     "id": "common_cold",
+     "name": {
+      "hi": "सामान्य सर्दी-जुकाम (प्रतिश्याय)",
+      "en": "common cold (pratishyaya)"
+     },
+     "why": {
+      "hi": "नाक बहना, छींकें और हल्का बदन दर्द सामान्य सर्दी-जुकाम में आम हैं।",
+      "en": "A runny nose, sneezing and mild body ache are typical of a common cold."
+     },
+     "remedies": {
+      "hi": [
+       "अदरक, तुलसी और काली मिर्च का गरम काढ़ा या चाय पिएँ।",
+       "पूरे दिन गुनगुना पानी घूँट-घूँट पिएँ।",
+       "गुनगुने नमक के पानी से गरारे करें।",
+       "गुनगुनी भाप लें; छोटे बच्चों को भाप न दें।",
+       "आराम करें और हल्का, गरम भोजन लें।"
+      ],
+      "en": [
+       "Drink a hot decoction or tea of ginger, tulsi and black pepper.",
+       "Sip warm water through the day.",
+       "Gargle with warm salt water.",
+       "Take warm steam; do not give steam to small children.",
+       "Rest and eat light, warm food."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "ठंडा पानी, आइसक्रीम, ठंडी चीज़ें और रात को दही से बचें।"
+      ],
+      "en": [
+       "Avoid cold water, ice cream, cold things, and curd at night."
+      ]
+     },
+     "yoga": [
+      "bhramari",
+      "belly_breathing"
+     ],
+     "dosha": "kapha",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "allergic",
+     "name": {
+      "hi": "एलर्जी वाला जुकाम",
+      "en": "allergic cold"
+     },
+     "why": {
+      "hi": "धूल या मौसम से बढ़ना और बार-बार छींकें एलर्जी की ओर इशारा करती हैं।",
+      "en": "Getting worse with dust or season and repeated sneezing point towards an allergy."
+     },
+     "remedies": {
+      "hi": [
+       "धूल, धुएँ और तेज़ गंध से बचें; नाक-मुँह ढककर निकलें।",
+       "गुनगुना पानी पिएँ और गुनगुनी भाप लें।",
+       "सुबह-शाम हल्का अनुलोम-विलोम करें, नाक पूरी बंद न हो तब।",
+       "बिस्तर और तकिए के गिलाफ़ बार-बार धोएँ।"
+      ],
+      "en": [
+       "Avoid dust, smoke and strong smells; cover the nose and mouth when going out.",
+       "Drink warm water and take warm steam.",
+       "Do gentle alternate-nostril breathing morning and evening, when the nose is not fully blocked.",
+       "Wash bedding and pillow covers often."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "ठंडी चीज़ें और जिस चीज़ से बढ़ता है, वह बंद रखें।"
+      ],
+      "en": [
+       "Avoid cold things and whatever triggers it."
+      ]
+     },
+     "yoga": [
+      "nadi_shodhana",
+      "bhramari"
+     ],
+     "dosha": "kapha",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "kapha_cough",
+     "name": {
+      "hi": "बलगम वाली खाँसी (कफज कास)",
+      "en": "productive cough with phlegm (kaphaja kasa)"
+     },
+     "why": {
+      "hi": "गाढ़ा बलगम और छाती का भारीपन कफ बढ़ने का संकेत है।",
+      "en": "Thick phlegm and a heavy chest suggest increased kapha."
+     },
+     "remedies": {
+      "hi": [
+       "अदरक का रस और थोड़ा शहद गुनगुने पानी के साथ लें; शहद को गरम न करें।",
+       "तुलसी, अदरक और काली मिर्च का काढ़ा पिएँ।",
+       "गुनगुना पानी पिएँ और गुनगुनी भाप लें।",
+       "हल्का और गरम भोजन लें, जैसे दाल-सूप।"
+      ],
+      "en": [
+       "Take ginger juice with a little honey in lukewarm water; do not heat the honey.",
+       "Drink a decoction of tulsi, ginger and black pepper.",
+       "Drink warm water and take warm steam.",
+       "Eat light, warm food such as dal soup."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "दही, केला, मिठाई, ठंडा पानी और तला भोजन कम करें।"
+      ],
+      "en": [
+       "Cut down curd, banana, sweets, cold water and fried food."
+      ]
+     },
+     "yoga": [
+      "belly_breathing",
+      "bhujangasana"
+     ],
+     "dosha": "kapha",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "dry_cough",
+     "name": {
+      "hi": "सूखी खाँसी (वातज कास)",
+      "en": "dry cough (vataja kasa)"
+     },
+     "why": {
+      "hi": "बलगम के बिना सूखी, खुजली वाली खाँसी रूखेपन यानी वात का संकेत है।",
+      "en": "A dry, tickly cough without phlegm points towards dryness, that is vata."
+     },
+     "remedies": {
+      "hi": [
+       "गुनगुना पानी बार-बार घूँट-घूँट पिएँ।",
+       "थोड़ा शहद गुनगुने पानी या अदरक के रस के साथ लें।",
+       "गुनगुनी भाप लें।",
+       "गले और छाती को ठंडी हवा से बचाएँ।"
+      ],
+      "en": [
+       "Sip warm water often.",
+       "Take a little honey in warm water or with ginger juice.",
+       "Take warm steam.",
+       "Protect the throat and chest from cold air."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "ठंडी, रूखी और बहुत खट्टी चीज़ों से बचें।"
+      ],
+      "en": [
+       "Avoid cold, dry and very sour things."
+      ]
+     },
+     "yoga": [
+      "bhramari",
+      "belly_breathing"
+     ],
+     "dosha": "vata",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "throat",
+     "name": {
+      "hi": "गले की खराश",
+      "en": "sore throat"
+     },
+     "why": {
+      "hi": "निगलते समय खराश या दर्द गले की जलन का संकेत है।",
+      "en": "A scratchy or painful throat when swallowing points to throat irritation."
+     },
+     "remedies": {
+      "hi": [
+       "गुनगुने नमक के पानी से दिन में कई बार गरारे करें।",
+       "गुनगुना पानी और हल्का गरम भोजन लें।",
+       "आवाज़ को आराम दें, ज़्यादा न बोलें।",
+       "ठंडा, तला और बहुत खट्टा-तीखा न खाएँ।"
+      ],
+      "en": [
+       "Gargle with warm salt water several times a day.",
+       "Drink warm water and eat light warm food.",
+       "Rest the voice and avoid talking too much.",
+       "Avoid cold, fried and very sour or spicy food."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "ठंडे पेय, आइसक्रीम और धूम्रपान से बचें।"
+      ],
+      "en": [
+       "Avoid cold drinks, ice cream and smoking."
+      ]
+     },
+     "yoga": [
+      "bhramari"
+     ],
+     "dosha": "pitta",
+     "needs_test": false,
+     "prior": 0
+    }
+   ],
+   "see_doctor_if": {
+    "hi": [
+     "बुखार तीन दिन से ज़्यादा रहे",
+     "साँस फूले या साँस में सीटी की आवाज़ आए",
+     "बलगम में खून या हरा-पीला बदबूदार बलगम हो",
+     "खाँसी दो हफ़्ते से ज़्यादा चले, ख़ासकर वज़न घटने या रात को पसीने के साथ",
+     "मरीज़ छोटा बच्चा, गर्भवती या बुज़ुर्ग हो",
+     "दमा, टीबी, दिल या शुगर की बीमारी हो"
+    ],
+    "en": [
+     "fever lasts more than three days",
+     "breathing becomes hard or you hear a whistling sound",
+     "there is blood in the phlegm, or green-yellow foul phlegm",
+     "the cough lasts more than two weeks, especially with weight loss or night sweats",
+     "the patient is a small child, a pregnant woman or an older person",
+     "if you already have a known condition such as asthma, TB, heart disease or diabetes"
+    ]
+   },
+   "see_short": {
+    "hi": "अगर बुखार तीन दिन से ज़्यादा रहे, साँस फूले, या खाँसी दो हफ़्ते से ज़्यादा चले, तो डॉक्टर को ज़रूर दिखाएँ।",
+    "en": "If the fever lasts more than three days, you become breathless, or the cough lasts more than two weeks, please see a doctor."
+   },
+   "duration_alert_days": 10
+  },
+  {
+   "id": "fever",
+   "name": {
+    "hi": "बुखार",
+    "en": "fever"
+   },
+   "triggers": [
+    "बुखार",
+    "बुख़ार",
+    "ज्वर",
+    "तापमान",
+    "शरीर गरम",
+    "बदन गरम",
+    "fever",
+    "temperature",
+    "bukhar",
+    "bukhaar",
+    "feverish"
+   ],
+   "red_flags": [
+    {
+     "id": "high",
+     "q": {
+      "hi": "क्या बुखार बहुत तेज़ है, यानी 103 डिग्री फ़ारेनहाइट या उससे ऊपर?",
+      "en": "Is the fever very high, 103 degrees Fahrenheit or more?"
+     },
+     "level": "soon",
+     "category": "default"
+    },
+    {
+     "id": "neck",
+     "q": {
+      "hi": "क्या गर्दन अकड़ी हुई है, बहुत तेज़ सिरदर्द है या शरीर पर लाल चकत्ते हैं?",
+      "en": "Do you have a stiff neck, a very bad headache or a rash on the body?"
+     },
+     "level": "emergency",
+     "category": "default"
+    },
+    {
+     "id": "collapse",
+     "q": {
+      "hi": "क्या साँस लेने में तकलीफ़, बेहोशी, उलझन या बहुत ज़्यादा कमज़ोरी है?",
+      "en": "Do you have trouble breathing, fainting, confusion or extreme weakness?"
+     },
+     "level": "emergency",
+     "category": "faint"
+    }
+   ],
+   "questions": [
+    {
+     "id": "chills",
+     "q": {
+      "hi": "क्या ठंड लगकर कँपकँपी आती है और बुखार चढ़ता-उतरता है?",
+      "en": "Do you get chills and shivering, with the fever coming and going?"
+     },
+     "yes": {
+      "needs_test": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "coldsym",
+     "q": {
+      "hi": "क्या जुकाम, खाँसी या गले में दर्द भी है?",
+      "en": "Do you also have a cold, a cough or a sore throat?"
+     },
+     "yes": {
+      "viral": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "gut",
+     "q": {
+      "hi": "क्या दस्त, उल्टी या पेट दर्द भी है?",
+      "en": "Do you also have loose motions, vomiting or stomach pain?"
+     },
+     "yes": {
+      "gut": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "ache",
+     "q": {
+      "hi": "क्या बदन और जोड़ों में बहुत तेज़ दर्द है?",
+      "en": "Do you have very severe body and joint pain?"
+     },
+     "yes": {
+      "needs_test": 3,
+      "viral": 1
+     },
+     "no": {}
+    },
+    {
+     "id": "urine",
+     "q": {
+      "hi": "क्या पेशाब में जलन या बार-बार पेशाब जाना है?",
+      "en": "Do you have burning or frequent urination?"
+     },
+     "yes": {
+      "needs_test": 4
+     },
+     "no": {}
+    }
+   ],
+   "causes": [
+    {
+     "id": "viral",
+     "name": {
+      "hi": "सामान्य मौसमी या वायरल बुखार",
+      "en": "ordinary seasonal or viral fever"
+     },
+     "why": {
+      "hi": "जुकाम-खाँसी के साथ बुखार अक्सर मौसमी वायरल बुखार में होता है।",
+      "en": "Fever with a cold and cough is often an ordinary seasonal viral fever."
+     },
+     "remedies": {
+      "hi": [
+       "आराम करें और ठंडी हवा से बचें।",
+       "गुनगुना पानी, नारियल पानी, ओआरएस या सूप थोड़ा-थोड़ा बार-बार पिएँ।",
+       "हल्का भोजन लें, जैसे मूँग की पतली खिचड़ी या दलिया।",
+       "माथे पर गुनगुने पानी की पट्टी रखें।",
+       "तुलसी-अदरक का हल्का गरम काढ़ा पिएँ, अगर पेट में जलन न हो।"
+      ],
+      "en": [
+       "Rest and avoid cold wind.",
+       "Sip warm water, coconut water, ORS or soup little by little.",
+       "Eat light food such as thin moong khichdi or porridge.",
+       "Place a lukewarm wet cloth on the forehead.",
+       "Drink a mild hot decoction of tulsi and ginger if it does not cause stomach burning."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "भारी, तला और ठंडा भोजन, और बिना डॉक्टर की सलाह के एंटीबायोटिक या दवा न लें।"
+      ],
+      "en": [
+       "Avoid heavy, fried and cold food, and do not take antibiotics or other medicines without a doctor's advice."
+      ]
+     },
+     "yoga": [],
+     "dosha": "pitta",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "gut",
+     "name": {
+      "hi": "पेट के संक्रमण से बुखार",
+      "en": "fever from a stomach infection"
+     },
+     "why": {
+      "hi": "दस्त, उल्टी या पेट दर्द के साथ बुखार पेट के संक्रमण की ओर इशारा करता है।",
+      "en": "Fever with loose motions, vomiting or stomach pain points towards a stomach infection."
+     },
+     "remedies": {
+      "hi": [
+       "ओआरएस या नींबू-नमक-चीनी का पानी थोड़ा-थोड़ा बार-बार पिएँ।",
+       "नारियल पानी और चावल का माँड़ लें।",
+       "हल्का भोजन लें और बाहर का खाना बंद रखें।",
+       "हाथ धोकर ही खाएँ।"
+      ],
+      "en": [
+       "Sip ORS or lemon-salt-sugar water little by little.",
+       "Take coconut water and rice water.",
+       "Eat light food and avoid food from outside.",
+       "Wash your hands before eating."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "तला, मसालेदार और दूध-पनीर से बचें।"
+      ],
+      "en": [
+       "Avoid fried, spicy food and milk products."
+      ]
+     },
+     "yoga": [],
+     "dosha": "pitta",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "needs_test",
+     "name": {
+      "hi": "ऐसा बुखार जिसकी जाँच ज़रूरी है",
+      "en": "a fever that needs a test"
+     },
+     "why": {
+      "hi": "ठंड लगकर चढ़ने-उतरने वाला बुखार, तेज़ बदन दर्द या पेशाब की तकलीफ़ में कारण जाँच से ही पता चलता है, जैसे मलेरिया, डेंगू या पेशाब का संक्रमण।",
+      "en": "Fever that comes with chills and goes up and down, severe body ache or urinary symptoms needs a test to find the cause, such as malaria, dengue or a urinary infection."
+     },
+     "remedies": {
+      "hi": [
+       "आज ही डॉक्टर से मिलकर ज़रूरी जाँच करवाएँ।",
+       "तब तक आराम करें और खूब तरल पिएँ।",
+       "हल्का भोजन लें।"
+      ],
+      "en": [
+       "See a doctor today and get the necessary tests done.",
+       "Until then rest and drink plenty of fluids.",
+       "Eat light food."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "खुद से दर्द या बुखार की दवा लेते रहने से बचें।"
+      ],
+      "en": [
+       "Avoid taking pain or fever medicines on your own again and again."
+      ]
+     },
+     "yoga": [],
+     "dosha": "",
+     "needs_test": true,
+     "prior": 0
+    }
+   ],
+   "see_doctor_if": {
+    "hi": [
+     "बुखार तीन दिन से ज़्यादा रहे या बार-बार चढ़े",
+     "बुखार 103 डिग्री फ़ारेनहाइट से ऊपर जाए",
+     "गर्दन अकड़े, तेज़ सिरदर्द या चकत्ते हों",
+     "साँस फूले, बेहोशी या उलझन हो",
+     "पेशाब बहुत कम हो या बार-बार उल्टी हो",
+     "मरीज़ बच्चा, गर्भवती, बुज़ुर्ग या मधुमेह का रोगी हो"
+    ],
+    "en": [
+     "fever lasts more than three days or keeps returning",
+     "the fever goes above 103 degrees Fahrenheit",
+     "there is a stiff neck, severe headache or rash",
+     "there is breathlessness, fainting or confusion",
+     "urine is very little or vomiting is repeated",
+     "the patient is a child, pregnant, elderly or has diabetes"
+    ]
+   },
+   "see_short": {
+    "hi": "अगर बुखार तीन दिन से ज़्यादा रहे या बहुत तेज़ हो, तो बिना देर किए डॉक्टर को दिखाएँ।",
+    "en": "If the fever lasts more than three days or is very high, please see a doctor without delay."
+   },
+   "duration_alert_days": 3
+  },
+  {
+   "id": "headache",
+   "name": {
+    "hi": "सिरदर्द",
+    "en": "headache"
+   },
+   "triggers": [
+    "सिरदर्द",
+    "सिर दर्द",
+    "सर दर्द",
+    "सरदर्द",
+    "सिर में दर्द",
+    "सर में दर्द",
+    "माइग्रेन",
+    "आधासीसी",
+    "अधकपारी",
+    "headache",
+    "head ache",
+    "migraine",
+    "sir dard",
+    "sar dard",
+    "sardard",
+    "head pain"
+   ],
+   "red_flags": [
+    {
+     "id": "worst",
+     "q": {
+      "hi": "क्या यह अचानक शुरू हुआ अब तक का सबसे तेज़ सिरदर्द है?",
+      "en": "Did this start suddenly and is it the worst headache you have ever had?"
+     },
+     "level": "emergency",
+     "category": "default"
+    },
+    {
+     "id": "neuro",
+     "q": {
+      "hi": "क्या सिरदर्द के साथ कमज़ोरी, बोलने या देखने में दिक्कत, या बेहोशी है?",
+      "en": "Do you have weakness, trouble speaking or seeing, or fainting along with the headache?"
+     },
+     "level": "emergency",
+     "category": "stroke"
+    },
+    {
+     "id": "injury",
+     "q": {
+      "hi": "क्या यह सिर में चोट लगने के बाद शुरू हुआ?",
+      "en": "Did it start after a blow to the head?"
+     },
+     "level": "soon",
+     "category": "default"
+    }
+   ],
+   "questions": [
+    {
+     "id": "band",
+     "q": {
+      "hi": "क्या दर्द माथे या पूरे सिर में कसाव जैसा है, जैसे पट्टी बँधी हो?",
+      "en": "Is the pain a tight band-like pressure on the forehead or the whole head?"
+     },
+     "yes": {
+      "tension": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "throb",
+     "q": {
+      "hi": "क्या दर्द सिर के एक तरफ़ धड़कता हुआ है?",
+      "en": "Is the pain throbbing on one side of the head?"
+     },
+     "yes": {
+      "migraine": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "light",
+     "q": {
+      "hi": "क्या उल्टी जैसा मन होता है, या रोशनी और आवाज़ से तकलीफ़ बढ़ती है?",
+      "en": "Do you feel sick, or does light and noise make it worse?"
+     },
+     "yes": {
+      "migraine": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "burn",
+     "q": {
+      "hi": "क्या सिर या आँखों में जलन और गरमी लगती है, या धूप और तीखे खाने से दर्द बढ़ता है?",
+      "en": "Is there burning or heat in the head or eyes, or does sun and spicy food make it worse?"
+     },
+     "yes": {
+      "pitta": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "sinus",
+     "q": {
+      "hi": "क्या सिर भारी है, नाक बंद है और झुकने पर दर्द बढ़ता है?",
+      "en": "Does the head feel heavy, with a blocked nose and pain that is worse on bending?"
+     },
+     "yes": {
+      "sinus": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "lifestyle",
+     "q": {
+      "hi": "क्या नींद कम हुई है, तनाव है, या स्क्रीन पर बहुत देर काम किया है?",
+      "en": "Have you slept little, felt stressed or worked a long time on a screen?"
+     },
+     "yes": {
+      "tension": 2
+     },
+     "no": {}
+    },
+    {
+     "id": "water",
+     "q": {
+      "hi": "क्या आज पानी कम पिया है या खाना देर से खाया है?",
+      "en": "Have you drunk little water today or eaten late?"
+     },
+     "yes": {
+      "water": 4
+     },
+     "no": {}
+    }
+   ],
+   "causes": [
+    {
+     "id": "tension",
+     "name": {
+      "hi": "तनाव या थकान वाला सिरदर्द",
+      "en": "tension or fatigue headache"
+     },
+     "why": {
+      "hi": "कसाव जैसा दर्द, कम नींद या स्क्रीन पर देर तक काम तनाव वाले सिरदर्द के लक्षण हैं।",
+      "en": "A tight, band-like pain, little sleep or long screen work are signs of a tension headache."
+     },
+     "remedies": {
+      "hi": [
+       "शांत, कम रोशनी वाले कमरे में दस मिनट आराम करें।",
+       "गर्दन और कंधे हल्के ढीले करें और माथे-कनपटी की हल्की मालिश करें।",
+       "गुनगुना पानी पिएँ।",
+       "स्क्रीन से हर बीस मिनट पर आँखों को आराम दें।",
+       "रोज़ एक ही समय पर सोएँ और पूरी नींद लें।"
+      ],
+      "en": [
+       "Rest for ten minutes in a quiet, dimly lit room.",
+       "Loosen the neck and shoulders and gently massage the forehead and temples.",
+       "Drink warm water.",
+       "Rest the eyes from the screen every twenty minutes.",
+       "Sleep at a fixed time and get enough sleep."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "देर रात जागना और खाना छोड़ना बंद करें।"
+      ],
+      "en": [
+       "Avoid staying up late and skipping meals."
+      ]
+     },
+     "yoga": [
+      "neck_rolls",
+      "nadi_shodhana",
+      "bhramari",
+      "shavasana"
+     ],
+     "dosha": "vata",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "migraine",
+     "name": {
+      "hi": "माइग्रेन जैसा सिरदर्द",
+      "en": "migraine-like headache"
+     },
+     "why": {
+      "hi": "एक तरफ़ धड़कता दर्द, उल्टी जैसा मन और रोशनी से तकलीफ़ माइग्रेन जैसे सिरदर्द के लक्षण हैं।",
+      "en": "One-sided throbbing pain, nausea and sensitivity to light are signs of a migraine-like headache."
+     },
+     "remedies": {
+      "hi": [
+       "अँधेरे, शांत कमरे में लेट जाएँ।",
+       "थोड़ा-थोड़ा पानी पिएँ और भोजन न छोड़ें।",
+       "ध्यान दें कि किस चीज़ से बढ़ता है, जैसे तेज़ रोशनी, कम नींद या कुछ खाने की चीज़ें, और उनसे बचें।",
+       "बार-बार होता हो तो डॉक्टर से जाँच करवाएँ।"
+      ],
+      "en": [
+       "Lie down in a dark, quiet room.",
+       "Sip water and do not skip meals.",
+       "Note what triggers it, such as bright light, little sleep or certain foods, and avoid them.",
+       "If it keeps coming back, get it checked by a doctor."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "तेज़ रोशनी, तेज़ गंध और भूखे रहने से बचें।"
+      ],
+      "en": [
+       "Avoid bright light, strong smells and staying hungry."
+      ]
+     },
+     "yoga": [
+      "shavasana"
+     ],
+     "dosha": "pitta",
+     "needs_test": true,
+     "prior": 0
+    },
+    {
+     "id": "pitta",
+     "name": {
+      "hi": "गरमी या पित्त वाला सिरदर्द",
+      "en": "heat or pitta-type headache"
+     },
+     "why": {
+      "hi": "जलन, गरमी और धूप या तीखे खाने से बढ़ना पित्त वाले सिरदर्द का संकेत है।",
+      "en": "Burning, heat and getting worse with sun or spicy food point towards a pitta-type headache."
+     },
+     "remedies": {
+      "hi": [
+       "ठंडी जगह पर आराम करें।",
+       "माथे पर ठंडे पानी की पट्टी रखें।",
+       "सौंफ का ठंडा पानी या नारियल पानी पिएँ।",
+       "धूप में निकलना और खाली पेट रहना बंद करें।"
+      ],
+      "en": [
+       "Rest in a cool place.",
+       "Place a cool wet cloth on the forehead.",
+       "Drink cool fennel water or coconut water.",
+       "Avoid going out in the sun and staying on an empty stomach."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "तीखा, तला, चाय-कॉफ़ी और धूप से बचें।"
+      ],
+      "en": [
+       "Avoid spicy, fried food, tea and coffee, and sun."
+      ]
+     },
+     "yoga": [
+      "sheetali",
+      "shavasana"
+     ],
+     "dosha": "pitta",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "sinus",
+     "name": {
+      "hi": "साइनस या कफ वाला सिरदर्द",
+      "en": "sinus or kapha-type headache"
+     },
+     "why": {
+      "hi": "सिर का भारीपन, बंद नाक और झुकने पर दर्द साइनस जैसे कफ वाले सिरदर्द के लक्षण हैं।",
+      "en": "A heavy head, blocked nose and pain on bending are signs of a sinus-type kapha headache."
+     },
+     "remedies": {
+      "hi": [
+       "गुनगुनी भाप लें।",
+       "गुनगुना पानी और अदरक की चाय पिएँ।",
+       "ठंडी हवा, दही और ठंडी चीज़ों से बचें।",
+       "बार-बार होता हो तो कान-नाक-गले के डॉक्टर से मिलें।"
+      ],
+      "en": [
+       "Take warm steam.",
+       "Drink warm water and ginger tea.",
+       "Avoid cold wind, curd and cold things.",
+       "If it keeps recurring, see an ENT doctor."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "ठंडा पानी, दही और केले से बचें।"
+      ],
+      "en": [
+       "Avoid cold water, curd and banana."
+      ]
+     },
+     "yoga": [
+      "bhramari",
+      "nadi_shodhana"
+     ],
+     "dosha": "kapha",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "water",
+     "name": {
+      "hi": "पानी की कमी या भूख से सिरदर्द",
+      "en": "headache from low water intake or hunger"
+     },
+     "why": {
+      "hi": "कम पानी पीना या देर से खाना सिरदर्द की आम वजह है।",
+      "en": "Drinking little water or eating late is a common cause of headache."
+     },
+     "remedies": {
+      "hi": [
+       "एक गिलास पानी धीरे-धीरे पिएँ।",
+       "हल्का भोजन करें।",
+       "थोड़ी देर आराम करें।"
+      ],
+      "en": [
+       "Drink a glass of water slowly.",
+       "Eat a light meal.",
+       "Rest for a while."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "लंबे समय तक भूखे रहने से बचें।"
+      ],
+      "en": [
+       "Avoid staying hungry for long."
+      ]
+     },
+     "yoga": [
+      "belly_breathing"
+     ],
+     "dosha": "",
+     "needs_test": false,
+     "prior": 0
+    }
+   ],
+   "see_doctor_if": {
+    "hi": [
+     "सिरदर्द रोज़ या बार-बार हो",
+     "रात में नींद से जगा दे",
+     "आँखों के सामने धुंधलापन या उल्टी हो",
+     "पचास साल के बाद पहली बार तेज़ सिरदर्द हो",
+     "बीपी के रोगी में तेज़ सिरदर्द हो",
+     "चोट के बाद दर्द हो"
+    ],
+    "en": [
+     "the headache occurs daily or often",
+     "it wakes you at night",
+     "there is blurred vision or vomiting",
+     "a severe headache appears for the first time after fifty",
+     "a severe headache occurs in a person with high blood pressure",
+     "it follows an injury"
+    ]
+   },
+   "see_short": {
+    "hi": "अगर सिरदर्द रोज़ या बार-बार हो, उल्टी या धुंधलापन हो, तो डॉक्टर को ज़रूर दिखाएँ।",
+    "en": "If the headache is frequent, or comes with vomiting or blurred vision, please see a doctor."
+   },
+   "duration_alert_days": 7
+  },
+  {
+   "id": "acidity_indigestion",
+   "name": {
+    "hi": "एसिडिटी, गैस और अपच",
+    "en": "acidity, gas and indigestion"
+   },
+   "triggers": [
+    "एसिडिटी",
+    "अम्लपित्त",
+    "खट्टी डकार",
+    "सीने में जलन",
+    "सीने मे जलन",
+    "गैस",
+    "पेट फूल",
+    "अफारा",
+    "अपच",
+    "पेट भारी",
+    "भूख नहीं",
+    "भूख कम",
+    "डकार",
+    "बदहजमी",
+    "पेट दर्द",
+    "पेट में दर्द",
+    "acidity",
+    "heartburn",
+    "gas",
+    "bloating",
+    "indigestion",
+    "stomach",
+    "belly",
+    "no appetite",
+    "pet dard",
+    "pet me gas",
+    "pet mein gas"
+   ],
+   "red_flags": [
+    {
+     "id": "bleed",
+     "q": {
+      "hi": "क्या खून की उल्टी हुई है या मल काला है?",
+      "en": "Have you vomited blood, or is the stool black?"
+     },
+     "level": "emergency",
+     "category": "bleeding"
+    },
+    {
+     "id": "cardiac",
+     "q": {
+      "hi": "क्या जलन या दर्द के साथ पसीना, घबराहट, या बाएँ हाथ-जबड़े में दर्द है?",
+      "en": "Along with the burning or pain, do you have sweating, anxiety, or pain in the left arm or jaw?"
+     },
+     "level": "emergency",
+     "category": "chest"
+    },
+    {
+     "id": "severe",
+     "q": {
+      "hi": "क्या पेट में इतना तेज़ दर्द है कि सहा नहीं जाता, या पेट सख़्त हो गया है?",
+      "en": "Is the stomach pain so severe that you cannot bear it, or has the belly become hard?"
+     },
+     "level": "emergency",
+     "category": "belly"
+    },
+    {
+     "id": "swallow",
+     "q": {
+      "hi": "क्या खाना निगलने में दिक्कत है या बिना कारण वज़न तेज़ी से घट रहा है?",
+      "en": "Do you have trouble swallowing, or are you losing weight quickly without a reason?"
+     },
+     "level": "soon",
+     "category": "default"
+    }
+   ],
+   "questions": [
+    {
+     "id": "sour",
+     "q": {
+      "hi": "क्या खट्टी डकारें या सीने-गले में जलन होती है?",
+      "en": "Do you get sour belching or burning in the chest or throat?"
+     },
+     "yes": {
+      "acidity": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "bloat",
+     "q": {
+      "hi": "क्या खाने के बाद पेट भारी और फूला हुआ लगता है और गैस बनती है?",
+      "en": "After eating, does the belly feel heavy and bloated with gas?"
+     },
+     "yes": {
+      "gas": 4,
+      "indigestion": 1
+     },
+     "no": {}
+    },
+    {
+     "id": "appetite",
+     "q": {
+      "hi": "क्या भूख कम लगती है, जीभ पर सफ़ेद परत है या मुँह बेस्वाद रहता है?",
+      "en": "Is your appetite low, with a white coating on the tongue or a bland taste in the mouth?"
+     },
+     "yes": {
+      "indigestion": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "trigger",
+     "q": {
+      "hi": "क्या तीखा, तला, चाय-कॉफ़ी या देर रात खाने से बढ़ता है?",
+      "en": "Does it get worse with spicy or fried food, tea or coffee, or eating late at night?"
+     },
+     "yes": {
+      "acidity": 3
+     },
+     "no": {}
+    },
+    {
+     "id": "empty",
+     "q": {
+      "hi": "क्या खाली पेट रहने पर जलन बढ़ती है?",
+      "en": "Does the burning get worse when the stomach is empty?"
+     },
+     "yes": {
+      "acidity": 3
+     },
+     "no": {}
+    },
+    {
+     "id": "fast",
+     "q": {
+      "hi": "क्या आप जल्दी-जल्दी या अनियमित समय पर खाते हैं?",
+      "en": "Do you eat quickly or at irregular times?"
+     },
+     "yes": {
+      "gas": 2,
+      "indigestion": 2
+     },
+     "no": {}
+    }
+   ],
+   "causes": [
+    {
+     "id": "acidity",
+     "name": {
+      "hi": "एसिडिटी (अम्लपित्त)",
+      "en": "acidity (amlapitta)"
+     },
+     "why": {
+      "hi": "खट्टी डकार, जलन और तीखे-तले या खाली पेट से बढ़ना एसिडिटी के लक्षण हैं।",
+      "en": "Sour belching, burning and getting worse with spicy-fried food or an empty stomach are signs of acidity."
+     },
+     "remedies": {
+      "hi": [
+       "भोजन समय पर करें और बहुत देर भूखे न रहें।",
+       "भोजन के बाद सौंफ चबाएँ या सौंफ का पानी पिएँ।",
+       "नारियल पानी और हल्की छाछ दोपहर में लें।",
+       "रात का खाना हल्का रखें और खाने के दो-तीन घंटे बाद ही सोएँ।",
+       "तीखा, खट्टा और तला कम करें।"
+      ],
+      "en": [
+       "Eat on time and do not stay hungry for long.",
+       "Chew fennel seeds after meals or drink fennel water.",
+       "Take coconut water and light buttermilk at noon.",
+       "Keep dinner light and sleep only two to three hours after eating.",
+       "Cut down spicy, sour and fried food."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "चाय-कॉफ़ी, तला-तीखा, धूम्रपान और शराब से बचें।"
+      ],
+      "en": [
+       "Avoid tea, coffee, spicy-fried food, smoking and alcohol."
+      ]
+     },
+     "yoga": [
+      "sheetali",
+      "shavasana",
+      "vajrasana"
+     ],
+     "dosha": "pitta",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "gas",
+     "name": {
+      "hi": "गैस और पेट फूलना (वात)",
+      "en": "gas and bloating (vata)"
+     },
+     "why": {
+      "hi": "खाने के बाद पेट का फूलना और भारीपन गैस यानी वात बढ़ने का संकेत है।",
+      "en": "Bloating and heaviness after eating suggest gas, that is increased vata."
+     },
+     "remedies": {
+      "hi": [
+       "भोजन के बाद गुनगुना पानी पिएँ।",
+       "जीरा, सौंफ और अजवाइन का हल्का गुनगुना पानी लें; गर्भावस्था में अजवाइन न लें।",
+       "भोजन से पहले अदरक का छोटा टुकड़ा सेंधा नमक के साथ चबाएँ।",
+       "भोजन के बाद दस मिनट टहलें।",
+       "आराम से, चबाकर खाएँ।"
+      ],
+      "en": [
+       "Drink warm water after meals.",
+       "Take mild lukewarm water with cumin, fennel and ajwain; avoid ajwain in pregnancy.",
+       "Chew a small piece of ginger with rock salt before meals.",
+       "Walk for ten minutes after meals.",
+       "Eat calmly and chew well."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "ठंडा, बासी और गैस करने वाली चीज़ें, जैसे राजमा, चना और गोभी, कम करें।"
+      ],
+      "en": [
+       "Cut down cold, stale and gas-forming foods such as rajma, chana and cabbage."
+      ]
+     },
+     "yoga": [
+      "pawanmuktasana",
+      "vajrasana",
+      "walking"
+     ],
+     "dosha": "vata",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "indigestion",
+     "name": {
+      "hi": "अपच या कमज़ोर पाचन (मंदाग्नि)",
+      "en": "indigestion or weak digestion (mandagni)"
+     },
+     "why": {
+      "hi": "कम भूख, जीभ पर सफ़ेद परत और बेस्वाद मुँह कमज़ोर पाचन अग्नि का संकेत हैं।",
+      "en": "Low appetite, a white-coated tongue and a bland taste point to a weak digestive fire."
+     },
+     "remedies": {
+      "hi": [
+       "भूख लगने पर ही खाएँ और पिछला भोजन पचने का इंतज़ार करें।",
+       "भोजन से पहले अदरक का छोटा टुकड़ा सेंधा नमक के साथ चबाएँ।",
+       "गुनगुना पानी पिएँ।",
+       "हल्का भोजन लें, जैसे मूँग की खिचड़ी या दाल-चावल।",
+       "रात का भोजन हल्का और जल्दी करें।"
+      ],
+      "en": [
+       "Eat only when hungry and wait for the last meal to digest.",
+       "Chew a small piece of ginger with rock salt before meals.",
+       "Drink warm water.",
+       "Eat light food such as moong khichdi or dal rice.",
+       "Take a light, early dinner."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "बासी, भारी, ठंडा और बार-बार खाना कम करें।"
+      ],
+      "en": [
+       "Cut down stale, heavy, cold food and frequent snacking."
+      ]
+     },
+     "yoga": [
+      "vajrasana",
+      "walking",
+      "pawanmuktasana"
+     ],
+     "dosha": "kapha",
+     "needs_test": false,
+     "prior": 0
+    }
+   ],
+   "see_doctor_if": {
+    "hi": [
+     "जलन या तकलीफ़ कई हफ़्तों तक रहे",
+     "वज़न घटे या निगलने में दिक्कत हो",
+     "मल काला हो या खून आए",
+     "पचास साल के बाद पहली बार लगातार जलन हो",
+     "पेट के दाएँ हिस्से में तेज़ दर्द हो",
+     "उल्टी बार-बार हो"
+    ],
+    "en": [
+     "the problem lasts for weeks",
+     "you lose weight or have trouble swallowing",
+     "the stool is black or has blood",
+     "persistent burning starts for the first time after fifty",
+     "there is severe pain on the right side of the belly",
+     "vomiting is repeated"
+    ]
+   },
+   "see_short": {
+    "hi": "अगर तकलीफ़ कई हफ़्ते चले, वज़न घटे, या मल काला हो, तो डॉक्टर को ज़रूर दिखाएँ।",
+    "en": "If the problem lasts for weeks, you lose weight or the stool is black, please see a doctor."
+   },
+   "duration_alert_days": 14
+  },
+  {
+   "id": "constipation",
+   "name": {
+    "hi": "कब्ज़",
+    "en": "constipation"
+   },
+   "triggers": [
+    "कब्ज",
+    "कब्ज़",
+    "पेट साफ नहीं",
+    "पेट साफ़ नहीं",
+    "शौच",
+    "मल सख्त",
+    "मल सख़्त",
+    "टट्टी",
+    "constipation",
+    "constipated",
+    "stool",
+    "motion nahi",
+    "kabz",
+    "kabj",
+    "pet saaf"
+   ],
+   "red_flags": [
+    {
+     "id": "blood",
+     "q": {
+      "hi": "क्या मल में खून आता है या मल काला है?",
+      "en": "Is there blood in the stool, or is it black?"
+     },
+     "level": "soon",
+     "category": "default"
+    },
+    {
+     "id": "blocked",
+     "q": {
+      "hi": "क्या पेट में तेज़ दर्द के साथ उल्टी हो रही है और गैस या मल बिल्कुल बंद है?",
+      "en": "Do you have severe stomach pain with vomiting, and no gas or stool at all?"
+     },
+     "level": "emergency",
+     "category": "belly"
+    },
+    {
+     "id": "new",
+     "q": {
+      "hi": "क्या कब्ज़ अचानक नई शुरू हुई है, या बिना कारण वज़न घट रहा है?",
+      "en": "Did the constipation start suddenly, or are you losing weight without a reason?"
+     },
+     "level": "soon",
+     "category": "default"
+    }
+   ],
+   "questions": [
+    {
+     "id": "dry",
+     "q": {
+      "hi": "क्या मल सूखा, कड़ा और छोटी-छोटी गाँठों जैसा है?",
+      "en": "Is the stool dry, hard and in small lumps?"
+     },
+     "yes": {
+      "dry": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "fibre",
+     "q": {
+      "hi": "क्या सब्ज़ी, फल, दाल और मोटे अनाज जैसा रेशे वाला भोजन कम खाते हैं?",
+      "en": "Do you eat little fibre-rich food such as vegetables, fruit, pulses and whole grains?"
+     },
+     "yes": {
+      "fibre": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "habit",
+     "q": {
+      "hi": "क्या शौच की इच्छा को अक्सर टाल देते हैं, या शौच का कोई तय समय नहीं है?",
+      "en": "Do you often put off the urge to go, or have no fixed time for it?"
+     },
+     "yes": {
+      "habit": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "water",
+     "q": {
+      "hi": "क्या आप पानी कम पीते हैं?",
+      "en": "Do you drink little water?"
+     },
+     "yes": {
+      "dry": 3
+     },
+     "no": {}
+    },
+    {
+     "id": "sitting",
+     "q": {
+      "hi": "क्या ज़्यादातर बैठकर काम करते हैं और चलना-फिरना कम है?",
+      "en": "Do you mostly sit for work with little walking?"
+     },
+     "yes": {
+      "fibre": 2,
+      "habit": 2
+     },
+     "no": {}
+    },
+    {
+     "id": "change",
+     "q": {
+      "hi": "क्या हाल में यात्रा, दिनचर्या में बदलाव या तनाव रहा है?",
+      "en": "Have you recently travelled, changed your routine or been stressed?"
+     },
+     "yes": {
+      "habit": 3
+     },
+     "no": {}
+    }
+   ],
+   "causes": [
+    {
+     "id": "dry",
+     "name": {
+      "hi": "रूखापन और पानी की कमी (वात)",
+      "en": "dryness and low water intake (vata)"
+     },
+     "why": {
+      "hi": "सूखा, कड़ा मल और कम पानी पीना रूखेपन यानी वात की ओर इशारा करते हैं।",
+      "en": "Dry, hard stool and low water intake point towards dryness, that is vata."
+     },
+     "remedies": {
+      "hi": [
+       "सुबह उठकर एक-दो गिलास गुनगुना पानी पिएँ।",
+       "भोजन में थोड़ा घी या तेल रखें।",
+       "रात को भीगे हुए मुनक्के या अंजीर खाएँ।",
+       "पूरे दिन पर्याप्त पानी पिएँ।"
+      ],
+      "en": [
+       "Drink one or two glasses of warm water after waking.",
+       "Include a little ghee or oil in your meals.",
+       "Eat soaked raisins or figs at night.",
+       "Drink enough water through the day."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "रूखा, सूखा और बहुत ज़्यादा चाय-कॉफ़ी से बचें।"
+      ],
+      "en": [
+       "Avoid dry, parched food and too much tea and coffee."
+      ]
+     },
+     "yoga": [
+      "pawanmuktasana",
+      "walking",
+      "vajrasana"
+     ],
+     "dosha": "vata",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "fibre",
+     "name": {
+      "hi": "रेशे और सब्ज़ी की कमी",
+      "en": "low fibre and vegetables"
+     },
+     "why": {
+      "hi": "रेशे वाला भोजन कम खाना और कम चलना कब्ज़ की आम वजह है।",
+      "en": "Eating little fibre and moving little is a common cause of constipation."
+     },
+     "remedies": {
+      "hi": [
+       "रोज़ हरी सब्ज़ियाँ, दाल और मोटे अनाज की रोटी लें।",
+       "पपीता, अमरूद या पका केला खाएँ।",
+       "रोज़ टहलें।",
+       "पर्याप्त पानी पिएँ।"
+      ],
+      "en": [
+       "Eat green vegetables, pulses and whole-grain rotis daily.",
+       "Eat papaya, guava or a ripe banana.",
+       "Walk every day.",
+       "Drink enough water."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "मैदा, बिस्कुट और बाहर का भोजन कम करें।"
+      ],
+      "en": [
+       "Cut down refined flour, biscuits and outside food."
+      ]
+     },
+     "yoga": [
+      "walking",
+      "bhujangasana",
+      "pawanmuktasana"
+     ],
+     "dosha": "vata",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "habit",
+     "name": {
+      "hi": "अनियमित आदत या वेग रोकना",
+      "en": "irregular habit or holding the urge"
+     },
+     "why": {
+      "hi": "शौच की इच्छा को टालना या अनियमित दिनचर्या कब्ज़ बढ़ाती है।",
+      "en": "Putting off the urge or an irregular routine worsens constipation."
+     },
+     "remedies": {
+      "hi": [
+       "रोज़ सुबह एक ही समय शौच के लिए बैठने की आदत डालें।",
+       "इच्छा हो तो टालें नहीं।",
+       "सुबह गुनगुना पानी पिएँ और टहलें।",
+       "नियमित समय पर भोजन करें।"
+      ],
+      "en": [
+       "Build a habit of sitting for the toilet at the same time every morning.",
+       "Do not put it off when you feel the urge.",
+       "Drink warm water in the morning and go for a walk.",
+       "Eat at regular times."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "जल्दबाज़ी और ज़ोर लगाने से बचें।"
+      ],
+      "en": [
+       "Avoid rushing and straining."
+      ]
+     },
+     "yoga": [
+      "walking",
+      "pawanmuktasana",
+      "cat_cow"
+     ],
+     "dosha": "vata",
+     "needs_test": false,
+     "prior": 0
+    }
+   ],
+   "see_doctor_if": {
+    "hi": [
+     "कब्ज़ दो हफ़्ते से ज़्यादा रहे",
+     "मल में खून आए",
+     "वज़न घटे",
+     "पेट दर्द के साथ उल्टी हो",
+     "पचास साल के बाद अचानक नई कब्ज़ शुरू हो"
+    ],
+    "en": [
+     "constipation lasts more than two weeks",
+     "there is blood in the stool",
+     "you lose weight",
+     "there is stomach pain with vomiting",
+     "constipation suddenly begins for the first time after fifty"
+    ]
+   },
+   "see_short": {
+    "hi": "अगर कब्ज़ दो हफ़्ते से ज़्यादा रहे, मल में खून आए या वज़न घटे, तो डॉक्टर को दिखाएँ।",
+    "en": "If constipation lasts more than two weeks, there is blood in the stool or you lose weight, please see a doctor."
+   },
+   "duration_alert_days": 14
+  },
+  {
+   "id": "loose_motions",
+   "name": {
+    "hi": "दस्त (पतला मल)",
+    "en": "loose motions"
+   },
+   "triggers": [
+    "दस्त",
+    "पतला मल",
+    "पतले दस्त",
+    "लूज़ मोशन",
+    "लूज मोशन",
+    "पेट खराब",
+    "पेचिश",
+    "डायरिया",
+    "diarrhea",
+    "diarrhoea",
+    "loose motion",
+    "loose motions",
+    "loose stool",
+    "dast",
+    "loose"
+   ],
+   "red_flags": [
+    {
+     "id": "blood",
+     "q": {
+      "hi": "क्या मल में खून या बलगम है?",
+      "en": "Is there blood or mucus in the stool?"
+     },
+     "level": "soon",
+     "category": "default"
+    },
+    {
+     "id": "dehyd",
+     "q": {
+      "hi": "क्या बहुत कमज़ोरी, चक्कर, मुँह सूखना या पेशाब बहुत कम होना है?",
+      "en": "Do you have great weakness, dizziness, a dry mouth or very little urine?"
+     },
+     "level": "soon",
+     "category": "default"
+    },
+    {
+     "id": "fever",
+     "q": {
+      "hi": "क्या तेज़ बुखार या बार-बार उल्टी है?",
+      "en": "Do you have a high fever or repeated vomiting?"
+     },
+     "level": "soon",
+     "category": "default"
+    },
+    {
+     "id": "age",
+     "q": {
+      "hi": "क्या यह किसी दो साल से छोटे बच्चे या बहुत बुज़ुर्ग के लिए है?",
+      "en": "Is this for a child under two years or a very old person?"
+     },
+     "level": "soon",
+     "category": "default"
+    }
+   ],
+   "questions": [
+    {
+     "id": "food",
+     "q": {
+      "hi": "क्या हाल में बाहर का, बासी या अलग तरह का खाना खाया है?",
+      "en": "Have you recently eaten outside food, stale food or something unusual?"
+     },
+     "yes": {
+      "food": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "watery",
+     "q": {
+      "hi": "क्या दस्त पानी जैसे हैं और मरोड़ के साथ बार-बार हो रहे हैं?",
+      "en": "Is the stool watery with cramps and frequent?"
+     },
+     "yes": {
+      "food": 3
+     },
+     "no": {}
+    },
+    {
+     "id": "stress",
+     "q": {
+      "hi": "क्या तनाव या घबराहट में अक्सर ऐसा होता है?",
+      "en": "Does this often happen when you are stressed or nervous?"
+     },
+     "yes": {
+      "stress": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "milk",
+     "q": {
+      "hi": "क्या दूध या दूध से बनी चीज़ें खाने के बाद होता है?",
+      "en": "Does it happen after having milk or milk products?"
+     },
+     "yes": {
+      "milk": 4
+     },
+     "no": {}
+    }
+   ],
+   "causes": [
+    {
+     "id": "food",
+     "name": {
+      "hi": "खाने-पीने से हुआ पेट का संक्रमण या अपच",
+      "en": "stomach upset or infection from food or water"
+     },
+     "why": {
+      "hi": "बाहर के या बासी खाने के बाद पानी जैसे दस्त और मरोड़ खाने से हुई गड़बड़ी का संकेत हैं।",
+      "en": "Watery stools with cramps after outside or stale food suggest an upset from food or water."
+     },
+     "remedies": {
+      "hi": [
+       "ओआरएस का घोल पैकेट पर लिखी विधि से, या नींबू-नमक-चीनी का पानी, थोड़ा-थोड़ा बार-बार पिएँ।",
+       "नारियल पानी, चावल का माँड़ और दाल का पानी लें।",
+       "हल्का भोजन लें, जैसे मूँग की खिचड़ी, सादा चावल या केला।",
+       "भुना जीरा डालकर छाछ ले सकते हैं।",
+       "हाथ धोकर खाएँ और उबला हुआ पानी पिएँ।"
+      ],
+      "en": [
+       "Sip ORS made as directed on the packet, or lemon-salt-sugar water, little by little.",
+       "Take coconut water, rice water and dal water.",
+       "Eat light food such as moong khichdi, plain rice or banana.",
+       "You can take buttermilk with roasted cumin.",
+       "Wash hands before eating and drink boiled water."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "तला, मसालेदार, कच्चा सलाद और बाहर का खाना बंद रखें; खुद से एंटीबायोटिक या दस्त रोकने की दवा न लें।"
+      ],
+      "en": [
+       "Avoid fried and spicy food, raw salad and outside food; do not take antibiotics or anti-diarrhoea medicines on your own."
+      ]
+     },
+     "yoga": [],
+     "dosha": "pitta",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "stress",
+     "name": {
+      "hi": "तनाव से पेट की गड़बड़ी",
+      "en": "stress-related stomach upset"
+     },
+     "why": {
+      "hi": "घबराहट या तनाव में होने वाले दस्त पाचन पर तनाव के असर का संकेत हो सकते हैं।",
+      "en": "Loose motions when stressed or nervous can show the effect of stress on digestion."
+     },
+     "remedies": {
+      "hi": [
+       "नियमित समय पर हल्का भोजन करें।",
+       "गुनगुना पानी पिएँ।",
+       "सोने से पहले पेट से गहरी साँस लें।",
+       "चाय-कॉफ़ी कम करें।"
+      ],
+      "en": [
+       "Eat light meals at regular times.",
+       "Drink warm water.",
+       "Do deep belly breathing before bed.",
+       "Cut down tea and coffee."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "बहुत तीखा और तला खाना कम करें।"
+      ],
+      "en": [
+       "Cut down very spicy and fried food."
+      ]
+     },
+     "yoga": [
+      "belly_breathing",
+      "bhramari"
+     ],
+     "dosha": "vata",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "milk",
+     "name": {
+      "hi": "दूध न पचना",
+      "en": "difficulty digesting milk"
+     },
+     "why": {
+      "hi": "दूध लेने के बाद होने वाले दस्त दूध न पचने का संकेत हो सकते हैं।",
+      "en": "Loose motions after taking milk may mean that milk does not suit you."
+     },
+     "remedies": {
+      "hi": [
+       "कुछ दिन दूध और दूध की चीज़ें बंद करके देखें।",
+       "छाछ या दही की जगह हल्की चीज़ें लें।",
+       "ओआरएस या नारियल पानी लें।"
+      ],
+      "en": [
+       "Try stopping milk and milk products for a few days.",
+       "Take light foods instead.",
+       "Take ORS or coconut water."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "जब तक ठीक न हो, दूध और पनीर से बचें।"
+      ],
+      "en": [
+       "Avoid milk and paneer until you are better."
+      ]
+     },
+     "yoga": [],
+     "dosha": "",
+     "needs_test": false,
+     "prior": 0
+    }
+   ],
+   "see_doctor_if": {
+    "hi": [
+     "दस्त दो दिन से ज़्यादा रहें",
+     "मल में खून आए",
+     "तेज़ बुखार हो",
+     "पानी की कमी के लक्षण हों, जैसे कमज़ोरी, मुँह सूखना और कम पेशाब",
+     "मरीज़ बच्चा, बुज़ुर्ग, गर्भवती या मधुमेह का रोगी हो"
+    ],
+    "en": [
+     "loose motions last more than two days",
+     "there is blood in the stool",
+     "there is a high fever",
+     "there are signs of dehydration such as weakness, dry mouth and little urine",
+     "the patient is a child, an older person, pregnant or has diabetes"
+    ]
+   },
+   "see_short": {
+    "hi": "अगर दस्त दो दिन से ज़्यादा रहें, खून आए, या कमज़ोरी और मुँह सूखना हो, तो डॉक्टर को दिखाएँ।",
+    "en": "If loose motions last more than two days, there is blood, or you feel weak with a dry mouth, please see a doctor."
+   },
+   "duration_alert_days": 2
+  },
+  {
+   "id": "insomnia",
+   "name": {
+    "hi": "नींद न आना",
+    "en": "trouble sleeping"
+   },
+   "triggers": [
+    "नींद नहीं",
+    "नींद न आ",
+    "नींद कम",
+    "नींद नही",
+    "अनिद्रा",
+    "रात भर जाग",
+    "नींद टूट",
+    "insomnia",
+    "sleepless",
+    "can't sleep",
+    "cannot sleep",
+    "trouble sleeping",
+    "neend nahi",
+    "neend nahin",
+    "neend kam",
+    "sleep problem"
+   ],
+   "red_flags": [
+    {
+     "id": "mood",
+     "q": {
+      "hi": "क्या कई दिनों से बहुत उदासी या निराशा है, और कभी जीवन खत्म करने का ख़याल आता है?",
+      "en": "Have you felt very low or hopeless for several days, with thoughts of ending your life?"
+     },
+     "level": "emergency",
+     "category": "selfharm"
+    },
+    {
+     "id": "apnea",
+     "q": {
+      "hi": "क्या खर्राटे बहुत तेज़ हैं, नींद में साँस रुकती है, या सुबह बहुत सिरदर्द और थकान रहती है?",
+      "en": "Do you snore loudly, stop breathing in sleep, or wake with a bad headache and tiredness?"
+     },
+     "level": "soon",
+     "category": "default"
+    }
+   ],
+   "questions": [
+    {
+     "id": "worry",
+     "q": {
+      "hi": "क्या सोते समय मन में चिंता या विचार घूमते रहते हैं?",
+      "en": "Do worries or thoughts keep running in your mind at bedtime?"
+     },
+     "yes": {
+      "vata": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "heat",
+     "q": {
+      "hi": "क्या रात को गरमी या जलन लगती है, या गुस्सा और चिड़चिड़ापन रहता है?",
+      "en": "Do you feel hot or burning at night, or feel angry and irritable?"
+     },
+     "yes": {
+      "pitta": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "screen",
+     "q": {
+      "hi": "क्या शाम के बाद चाय-कॉफ़ी लेते हैं, या देर रात तक मोबाइल-टीवी देखते हैं?",
+      "en": "Do you have tea or coffee in the evening, or watch the phone or TV late at night?"
+     },
+     "yes": {
+      "habit": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "timing",
+     "q": {
+      "hi": "क्या सोने-जागने का समय रोज़ बदलता रहता है?",
+      "en": "Does your sleeping and waking time keep changing?"
+     },
+     "yes": {
+      "habit": 3
+     },
+     "no": {}
+    },
+    {
+     "id": "dinner",
+     "q": {
+      "hi": "क्या रात का खाना देर से या भारी करते हैं?",
+      "en": "Do you eat dinner late or heavy?"
+     },
+     "yes": {
+      "habit": 2,
+      "pitta": 1
+     },
+     "no": {}
+    },
+    {
+     "id": "body",
+     "q": {
+      "hi": "क्या दर्द, खुजली या बार-बार पेशाब जाने से नींद टूटती है?",
+      "en": "Is your sleep broken by pain, itching or frequent urination?"
+     },
+     "yes": {
+      "body": 4
+     },
+     "no": {}
+    }
+   ],
+   "causes": [
+    {
+     "id": "vata",
+     "name": {
+      "hi": "चिंता या तनाव से नींद की कमी (वात)",
+      "en": "poor sleep from worry or stress (vata)"
+     },
+     "why": {
+      "hi": "सोते समय विचारों का घूमना चिंता और तनाव से जुड़ी नींद की कमी का संकेत है।",
+      "en": "Thoughts running at bedtime point to sleeplessness linked with worry and stress."
+     },
+     "remedies": {
+      "hi": [
+       "रोज़ एक ही समय पर सोएँ और उठें।",
+       "सोने से पहले पैरों के तलवों की गुनगुने तिल के तेल से हल्की मालिश करें।",
+       "सोने से पहले गुनगुना दूध पिएँ, अगर आपको दूध सूट करता है।",
+       "सोने से पहले पेट से गहरी साँस लें या भ्रामरी करें।",
+       "सोने से एक घंटा पहले मोबाइल-टीवी बंद कर दें।"
+      ],
+      "en": [
+       "Sleep and wake at the same time every day.",
+       "Before bed, gently massage the soles of the feet with lukewarm sesame oil.",
+       "Drink warm milk before bed if milk suits you.",
+       "Do deep belly breathing or bhramari before sleeping.",
+       "Switch off the phone and TV an hour before bed."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "शाम के बाद चाय-कॉफ़ी और देर रात का भारी भोजन बंद करें।"
+      ],
+      "en": [
+       "Stop tea and coffee after the evening, and heavy late dinners."
+      ]
+     },
+     "yoga": [
+      "belly_breathing",
+      "bhramari",
+      "nadi_shodhana",
+      "shavasana"
+     ],
+     "dosha": "vata",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "pitta",
+     "name": {
+      "hi": "गरमी या चिड़चिड़ाहट से नींद की कमी (पित्त)",
+      "en": "poor sleep from heat or irritability (pitta)"
+     },
+     "why": {
+      "hi": "रात की गरमी, जलन और चिड़चिड़ापन पित्त बढ़ने से जुड़ी नींद की कमी का संकेत हैं।",
+      "en": "Night heat, burning and irritability point to sleeplessness linked with increased pitta."
+     },
+     "remedies": {
+      "hi": [
+       "शाम को तीखा, तला और खट्टा न खाएँ।",
+       "कमरा ठंडा और हवादार रखें।",
+       "सोने से पहले हाथ-पैर और चेहरा ठंडे पानी से धोएँ।",
+       "सिर और तलवों पर थोड़ा ठंडा नारियल तेल लगाएँ।",
+       "शांत संगीत या हल्की साँस की क्रिया करें।"
+      ],
+      "en": [
+       "Avoid spicy, fried and sour food in the evening.",
+       "Keep the room cool and ventilated.",
+       "Wash the hands, feet and face with cool water before bed.",
+       "Apply a little cool coconut oil on the head and soles.",
+       "Listen to calm music or do gentle breathing."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "रात को गुस्सा दिलाने वाली बातों और स्क्रीन से बचें।"
+      ],
+      "en": [
+       "Avoid things that provoke anger and screens at night."
+      ]
+     },
+     "yoga": [
+      "sheetali",
+      "shavasana",
+      "belly_breathing"
+     ],
+     "dosha": "pitta",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "habit",
+     "name": {
+      "hi": "आदतें और अनियमित दिनचर्या",
+      "en": "habits and an irregular routine"
+     },
+     "why": {
+      "hi": "शाम की चाय-कॉफ़ी, देर रात स्क्रीन और बदलता सोने का समय नींद बिगाड़ने की आम वजहें हैं।",
+      "en": "Evening tea or coffee, late-night screens and a changing bedtime are common reasons for poor sleep."
+     },
+     "remedies": {
+      "hi": [
+       "रोज़ तय समय पर सोएँ और सुबह एक ही समय उठें।",
+       "शाम चार बजे के बाद चाय-कॉफ़ी न लें।",
+       "रात का खाना हल्का रखें और सोने से दो-तीन घंटे पहले खा लें।",
+       "दिन में कुछ देर धूप में चलें।",
+       "दिन में लंबी नींद से बचें।"
+      ],
+      "en": [
+       "Sleep at a fixed time and wake at a fixed time.",
+       "Do not have tea or coffee after four in the afternoon.",
+       "Keep dinner light and finish two to three hours before bed.",
+       "Spend some time walking in daylight.",
+       "Avoid long naps in the day."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "सोने से पहले स्क्रीन और भारी भोजन से बचें।"
+      ],
+      "en": [
+       "Avoid screens and heavy food before bed."
+      ]
+     },
+     "yoga": [
+      "walking",
+      "belly_breathing",
+      "shavasana"
+     ],
+     "dosha": "",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "body",
+     "name": {
+      "hi": "शरीर की किसी तकलीफ़ से नींद टूटना",
+      "en": "sleep broken by a physical problem"
+     },
+     "why": {
+      "hi": "दर्द, खुजली या बार-बार पेशाब से नींद टूटना किसी शारीरिक वजह का संकेत है, जिसकी जाँच करानी चाहिए।",
+      "en": "Sleep broken by pain, itching or frequent urination suggests a physical cause that should be checked."
+     },
+     "remedies": {
+      "hi": [
+       "डॉक्टर से मिलकर इसकी जाँच करवाएँ।",
+       "तब तक सोने का नियमित समय रखें।",
+       "शाम को ज़्यादा पानी और चाय-कॉफ़ी न लें।"
+      ],
+      "en": [
+       "See a doctor to have it checked.",
+       "Until then keep a regular bedtime.",
+       "Avoid too much water, tea and coffee in the evening."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "खुद से नींद की गोली न लें।"
+      ],
+      "en": [
+       "Do not take sleeping pills on your own."
+      ]
+     },
+     "yoga": [],
+     "dosha": "",
+     "needs_test": true,
+     "prior": 0
+    }
+   ],
+   "see_doctor_if": {
+    "hi": [
+     "नींद की समस्या तीन हफ़्ते से ज़्यादा रहे",
+     "दिन में बहुत थकान या नींद आए",
+     "खर्राटे के साथ साँस रुके",
+     "उदासी या निराशा रहे",
+     "नींद की गोली की आदत लगने लगे"
+    ],
+    "en": [
+     "the sleep problem lasts more than three weeks",
+     "you feel very tired or sleepy in the day",
+     "there are pauses in breathing with snoring",
+     "you feel low or hopeless",
+     "you start depending on sleeping pills"
+    ]
+   },
+   "see_short": {
+    "hi": "अगर नींद की समस्या तीन हफ़्ते से ज़्यादा चले, या उदासी रहे, या खर्राटे के साथ साँस रुके, तो डॉक्टर से मिलें।",
+    "en": "If the sleep problem lasts more than three weeks, or you feel low, or breathing pauses with snoring, please see a doctor."
+   },
+   "duration_alert_days": 21
+  },
+  {
+   "id": "stress",
+   "name": {
+    "hi": "तनाव और चिंता",
+    "en": "stress and anxiety"
+   },
+   "triggers": [
+    "तनाव",
+    "टेंशन",
+    "चिंता",
+    "घबराहट",
+    "बेचैनी",
+    "बेचैन",
+    "डर लगता",
+    "मन नहीं लग",
+    "stress",
+    "stressed",
+    "anxiety",
+    "anxious",
+    "tension",
+    "worried",
+    "worry",
+    "panic",
+    "restless"
+   ],
+   "red_flags": [
+    {
+     "id": "mood",
+     "q": {
+      "hi": "क्या कई दिनों से बहुत उदासी या निराशा है, और कभी जीवन खत्म करने का ख़याल आता है?",
+      "en": "Have you felt very low or hopeless for several days, with thoughts of ending your life?"
+     },
+     "level": "emergency",
+     "category": "selfharm"
+    },
+    {
+     "id": "heart",
+     "q": {
+      "hi": "क्या घबराहट के साथ सीने में दर्द, ज़्यादा पसीना या साँस फूलना है?",
+      "en": "Along with the anxiety, do you have chest pain, heavy sweating or breathlessness?"
+     },
+     "level": "emergency",
+     "category": "chest"
+    }
+   ],
+   "questions": [
+    {
+     "id": "worry",
+     "q": {
+      "hi": "क्या मन में बार-बार डर या चिंता के विचार घूमते हैं और बेचैनी रहती है?",
+      "en": "Do fears or worries keep running in your mind, leaving you restless?"
+     },
+     "yes": {
+      "vata": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "anger",
+     "q": {
+      "hi": "क्या चिड़चिड़ापन, गुस्सा या बहस की प्रवृत्ति बढ़ गई है?",
+      "en": "Have irritability, anger or a tendency to argue increased?"
+     },
+     "yes": {
+      "pitta": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "low",
+     "q": {
+      "hi": "क्या उदासी, सुस्ती और किसी काम में मन न लगना रहता है?",
+      "en": "Do you feel sad and sluggish, with no interest in doing anything?"
+     },
+     "yes": {
+      "kapha": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "sleep",
+     "q": {
+      "hi": "क्या नींद ठीक से नहीं आती?",
+      "en": "Is your sleep poor?"
+     },
+     "yes": {
+      "vata": 2
+     },
+     "no": {}
+    },
+    {
+     "id": "load",
+     "q": {
+      "hi": "क्या काम या पढ़ाई का दबाव बहुत है और आराम का समय कम है?",
+      "en": "Is there a lot of pressure from work or study, with little time to rest?"
+     },
+     "yes": {
+      "pitta": 2,
+      "vata": 1
+     },
+     "no": {}
+    }
+   ],
+   "causes": [
+    {
+     "id": "vata",
+     "name": {
+      "hi": "चिंता और बेचैनी (वात-प्रधान)",
+      "en": "worry and restlessness (vata type)"
+     },
+     "why": {
+      "hi": "बार-बार चिंता के विचार और बेचैनी वात बढ़ने से जुड़ी चिंता का संकेत हैं।",
+      "en": "Repeated worrying thoughts and restlessness point to anxiety linked with increased vata."
+     },
+     "remedies": {
+      "hi": [
+       "नियमित समय पर भोजन, नींद और काम की दिनचर्या रखें।",
+       "गरम, ताज़ा और पौष्टिक भोजन लें।",
+       "रोज़ हल्की तेल मालिश करें।",
+       "दिन में कई बार पेट से गहरी साँस लें।",
+       "अपनी चिंता किसी भरोसेमंद व्यक्ति से साझा करें।"
+      ],
+      "en": [
+       "Keep a regular routine for meals, sleep and work.",
+       "Eat warm, fresh and nourishing food.",
+       "Do a light oil massage daily.",
+       "Take deep belly breaths several times a day.",
+       "Share your worries with someone you trust."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "बहुत चाय-कॉफ़ी, भूखे रहना और देर रात जागना बंद करें।"
+      ],
+      "en": [
+       "Cut down tea and coffee, skipping meals and staying up late."
+      ]
+     },
+     "yoga": [
+      "belly_breathing",
+      "nadi_shodhana",
+      "bhramari",
+      "shavasana"
+     ],
+     "dosha": "vata",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "pitta",
+     "name": {
+      "hi": "चिड़चिड़ापन और गुस्सा (पित्त-प्रधान)",
+      "en": "irritability and anger (pitta type)"
+     },
+     "why": {
+      "hi": "बढ़ा हुआ गुस्सा और चिड़चिड़ापन पित्त बढ़ने से जुड़े तनाव का संकेत हैं।",
+      "en": "Increased anger and irritability point to stress linked with increased pitta."
+     },
+     "remedies": {
+      "hi": [
+       "तीखा, तला, चाय-कॉफ़ी और धूप कम करें।",
+       "शाम को ठंडी, खुली जगह में टहलें।",
+       "ठंडा पानी और नारियल पानी पिएँ।",
+       "गुस्सा आने पर पहले दस गहरी साँस लें, फिर जवाब दें।",
+       "काम के बीच छोटे-छोटे आराम लें।"
+      ],
+      "en": [
+       "Cut down spicy, fried food, tea and coffee, and sun.",
+       "Walk in a cool, open place in the evening.",
+       "Drink cool water and coconut water.",
+       "When angry, take ten deep breaths before replying.",
+       "Take short breaks between work."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "खाली पेट रहना और बहस वाली स्थितियाँ टालें।"
+      ],
+      "en": [
+       "Avoid staying on an empty stomach and situations of argument."
+      ]
+     },
+     "yoga": [
+      "sheetali",
+      "nadi_shodhana",
+      "bhramari",
+      "shavasana"
+     ],
+     "dosha": "pitta",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "kapha",
+     "name": {
+      "hi": "सुस्ती और उदासी (कफ-प्रधान)",
+      "en": "sluggishness and low mood (kapha type)"
+     },
+     "why": {
+      "hi": "सुस्ती, उदासी और रुचि की कमी कफ बढ़ने से जुड़ी भारीपन वाली अवस्था का संकेत हैं।",
+      "en": "Sluggishness, low mood and loss of interest point to a heavy state linked with increased kapha."
+     },
+     "remedies": {
+      "hi": [
+       "सुबह जल्दी उठकर तेज़ चाल से टहलें और धूप लें।",
+       "हल्का और गरम भोजन लें; भारी और मीठा कम करें।",
+       "दिन में सोने से बचें।",
+       "दोस्तों-परिवार से मिलें और दिन में कुछ रुचि का काम करें।",
+       "रोज़ नियमित व्यायाम करें।"
+      ],
+      "en": [
+       "Wake early, walk briskly and get some sun.",
+       "Eat light, warm food; cut down heavy and sweet food.",
+       "Avoid sleeping in the day.",
+       "Meet friends and family and do something you enjoy each day.",
+       "Exercise regularly every day."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "बहुत सोना, भारी और ठंडा भोजन और अकेले रहना कम करें।"
+      ],
+      "en": [
+       "Cut down oversleeping, heavy cold food and staying alone."
+      ]
+     },
+     "yoga": [
+      "walking",
+      "cat_cow",
+      "bhujangasana",
+      "nadi_shodhana"
+     ],
+     "dosha": "kapha",
+     "needs_test": false,
+     "prior": 0
+    }
+   ],
+   "see_doctor_if": {
+    "hi": [
+     "उदासी या चिंता दो हफ़्ते से ज़्यादा रहे",
+     "रोज़ के काम, पढ़ाई या नींद पर असर पड़े",
+     "बार-बार घबराहट के दौरे पड़ें",
+     "जीवन खत्म करने के विचार आएँ। ऐसे में टेली-मानस 14416 पर तुरंत मुफ़्त मदद मिल सकती है"
+    ],
+    "en": [
+     "sadness or worry lasts more than two weeks",
+     "it affects daily work, study or sleep",
+     "you have repeated panic attacks",
+     "you have thoughts of ending your life; in that case Tele-MANAS on 14416 offers free help right away"
+    ]
+   },
+   "see_short": {
+    "hi": "अगर उदासी या चिंता दो हफ़्ते से ज़्यादा रहे या रोज़ के काम पर असर पड़े, तो डॉक्टर या काउंसलर से मिलें। टेली-मानस 14416 पर मुफ़्त मदद मिल सकती है।",
+    "en": "If sadness or worry lasts more than two weeks or affects daily work, please meet a doctor or counsellor. Tele-MANAS on 14416 offers free help."
+   },
+   "duration_alert_days": 14
+  },
+  {
+   "id": "back_pain",
+   "name": {
+    "hi": "कमर और पीठ दर्द",
+    "en": "back pain"
+   },
+   "triggers": [
+    "कमर",
+    "पीठ दर्द",
+    "पीठ में दर्द",
+    "रीढ़",
+    "कटिशूल",
+    "back pain",
+    "backache",
+    "lower back",
+    "spine",
+    "kamar dard",
+    "kamar me dard",
+    "kamar mein dard",
+    "peeth dard",
+    "kamar"
+   ],
+   "red_flags": [
+    {
+     "id": "injury",
+     "q": {
+      "hi": "क्या दर्द चोट या गिरने के बाद शुरू हुआ?",
+      "en": "Did the pain start after an injury or a fall?"
+     },
+     "level": "soon",
+     "category": "default"
+    },
+    {
+     "id": "nerve",
+     "q": {
+      "hi": "क्या पैरों में सुन्नपन या कमज़ोरी है, या पेशाब-शौच पर नियंत्रण नहीं रहता?",
+      "en": "Do you have numbness or weakness in the legs, or loss of control of urine or stool?"
+     },
+     "level": "emergency",
+     "category": "default"
+    },
+    {
+     "id": "fever",
+     "q": {
+      "hi": "क्या कमर दर्द के साथ बुखार है, रात में दर्द बहुत बढ़ जाता है, या बिना कारण वज़न घट रहा है?",
+      "en": "Is there fever with the back pain, pain that is much worse at night, or weight loss without a reason?"
+     },
+     "level": "soon",
+     "category": "default"
+    }
+   ],
+   "questions": [
+    {
+     "id": "strain",
+     "q": {
+      "hi": "क्या दर्द लंबे समय तक बैठने, झुकने या भारी सामान उठाने के बाद शुरू हुआ?",
+      "en": "Did the pain start after long sitting, bending or lifting something heavy?"
+     },
+     "yes": {
+      "strain": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "leg",
+     "q": {
+      "hi": "क्या दर्द कमर से नीचे एक पैर तक जाता है?",
+      "en": "Does the pain travel from the back down one leg?"
+     },
+     "yes": {
+      "nerve": 5
+     },
+     "no": {}
+    },
+    {
+     "id": "stiff",
+     "q": {
+      "hi": "क्या सुबह उठने पर अकड़न रहती है जो चलने-फिरने से कम होती है?",
+      "en": "Do you feel stiff in the morning, easing with movement?"
+     },
+     "yes": {
+      "vata": 3
+     },
+     "no": {}
+    },
+    {
+     "id": "cold",
+     "q": {
+      "hi": "क्या ठंड या ठंडी हवा में दर्द बढ़ता है और सेंक से आराम मिलता है?",
+      "en": "Is the pain worse in cold or cold wind, and relieved by warm compress?"
+     },
+     "yes": {
+      "vata": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "posture",
+     "q": {
+      "hi": "क्या ज़्यादातर बैठकर या झुककर काम करते हैं?",
+      "en": "Do you mostly work sitting or bent over?"
+     },
+     "yes": {
+      "strain": 3
+     },
+     "no": {}
+    },
+    {
+     "id": "urine",
+     "q": {
+      "hi": "क्या दर्द के साथ पेशाब में जलन है, या पसलियों के नीचे बगल में दर्द है?",
+      "en": "Is there burning urine with the pain, or pain in the flank below the ribs?"
+     },
+     "yes": {
+      "urinary": 5
+     },
+     "no": {}
+    }
+   ],
+   "causes": [
+    {
+     "id": "strain",
+     "name": {
+      "hi": "मांसपेशियों में खिंचाव या ग़लत मुद्रा",
+      "en": "muscle strain or poor posture"
+     },
+     "why": {
+      "hi": "देर तक बैठने, झुकने या भारी सामान उठाने के बाद शुरू हुआ दर्द मांसपेशियों के खिंचाव का संकेत है।",
+      "en": "Pain that starts after long sitting, bending or heavy lifting points to a muscle strain."
+     },
+     "remedies": {
+      "hi": [
+       "गुनगुना सेंक दस-पंद्रह मिनट करें।",
+       "गुनगुने तिल या सरसों के तेल की हल्की मालिश करें, दर्द वाली जगह पर ज़ोर न डालें।",
+       "कुर्सी पर सीधे बैठें और हर आधे घंटे में उठकर चलें।",
+       "भारी सामान घुटने मोड़कर उठाएँ।",
+       "पूरा आराम न करें, हल्का चलते रहें।"
+      ],
+      "en": [
+       "Apply a warm compress for ten to fifteen minutes.",
+       "Gently massage with lukewarm sesame or mustard oil, without pressing hard on the painful spot.",
+       "Sit upright and get up and walk every half hour.",
+       "Lift heavy things by bending the knees.",
+       "Do not stay in bed completely; keep walking gently."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "झटके से झुकना, भारी वज़न उठाना और बहुत नरम गद्दे से बचें।"
+      ],
+      "en": [
+       "Avoid sudden bending, heavy lifting and a very soft mattress."
+      ]
+     },
+     "yoga": [
+      "cat_cow",
+      "tadasana",
+      "walking",
+      "bhujangasana"
+     ],
+     "dosha": "vata",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "nerve",
+     "name": {
+      "hi": "नस दबने जैसा दर्द",
+      "en": "nerve-type pain"
+     },
+     "why": {
+      "hi": "कमर से नीचे पैर तक जाने वाला दर्द नस पर दबाव का संकेत हो सकता है, जिसकी जाँच करवानी चाहिए।",
+      "en": "Pain going from the back down the leg can mean pressure on a nerve and should be checked."
+     },
+     "remedies": {
+      "hi": [
+       "डॉक्टर या वैद्य से जाँच करवाएँ।",
+       "तब तक हल्का चलें और ज़्यादा देर एक ही मुद्रा में न बैठें।",
+       "झुकना, भारी सामान उठाना और झटके वाले काम न करें।",
+       "लेटते समय घुटनों के नीचे तकिया रखें।"
+      ],
+      "en": [
+       "Have it checked by a doctor or a vaidya.",
+       "Until then walk gently and do not stay in one posture for long.",
+       "Avoid bending, lifting heavy things and jerky work.",
+       "Place a pillow under the knees when lying down."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "आगे झुकने वाले आसन और भारी व्यायाम न करें।"
+      ],
+      "en": [
+       "Do not do forward-bending poses or heavy exercise."
+      ]
+     },
+     "yoga": [
+      "walking",
+      "shavasana"
+     ],
+     "dosha": "vata",
+     "needs_test": true,
+     "prior": 0
+    },
+    {
+     "id": "vata",
+     "name": {
+      "hi": "वात या अकड़न वाला दर्द",
+      "en": "vata-type stiffness"
+     },
+     "why": {
+      "hi": "सुबह की अकड़न और ठंड में बढ़ना, सेंक से आराम मिलना वात वाले दर्द का संकेत हैं।",
+      "en": "Morning stiffness, being worse in the cold and relief with a warm compress point to vata-type pain."
+     },
+     "remedies": {
+      "hi": [
+       "गुनगुना सेंक करें और कमर को ठंडी हवा से बचाएँ।",
+       "गुनगुने तिल के तेल से हल्की मालिश करें।",
+       "गरम, ताज़ा भोजन लें और गुनगुना पानी पिएँ।",
+       "रोज़ हल्की सैर और कमर के हल्के व्यायाम करें।"
+      ],
+      "en": [
+       "Apply a warm compress and protect the back from cold air.",
+       "Gently massage with lukewarm sesame oil.",
+       "Eat warm, fresh food and drink warm water.",
+       "Do a gentle walk and light back exercises daily."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "ठंडी हवा, ठंडा पानी और लंबे समय तक एक ही जगह बैठने से बचें।"
+      ],
+      "en": [
+       "Avoid cold wind, cold water and sitting in one place for a long time."
+      ]
+     },
+     "yoga": [
+      "cat_cow",
+      "tadasana",
+      "walking",
+      "sukshma_vyayama"
+     ],
+     "dosha": "vata",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "urinary",
+     "name": {
+      "hi": "मूत्र या गुर्दे से जुड़ा दर्द (जाँच ज़रूरी)",
+      "en": "pain linked to the urinary tract or kidney (needs a check)"
+     },
+     "why": {
+      "hi": "पेशाब की जलन या बगल में पसलियों के नीचे दर्द के साथ कमर दर्द में पेशाब या गुर्दे की जाँच ज़रूरी है।",
+      "en": "Back pain with burning urine or pain in the flank needs a check of the urinary tract or kidneys."
+     },
+     "remedies": {
+      "hi": [
+       "आज ही डॉक्टर से मिलें और पेशाब की जाँच करवाएँ।",
+       "तब तक पर्याप्त पानी पिएँ।"
+      ],
+      "en": [
+       "See a doctor today and get a urine test.",
+       "Until then drink enough water."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "खुद से दर्द की दवाएँ बार-बार न लें।"
+      ],
+      "en": [
+       "Do not keep taking painkillers on your own."
+      ]
+     },
+     "yoga": [],
+     "dosha": "",
+     "needs_test": true,
+     "prior": 0
+    }
+   ],
+   "see_doctor_if": {
+    "hi": [
+     "दर्द एक-दो हफ़्ते में न घटे",
+     "पैरों में झनझनाहट, सुन्नपन या कमज़ोरी हो",
+     "रात में दर्द बढ़े या बुखार हो",
+     "पेशाब की तकलीफ़ हो",
+     "पचास साल के बाद नया दर्द शुरू हो"
+    ],
+    "en": [
+     "the pain does not improve in one or two weeks",
+     "there is tingling, numbness or weakness in the legs",
+     "the pain increases at night or there is fever",
+     "there are urinary problems",
+     "a new pain starts after fifty"
+    ]
+   },
+   "see_short": {
+    "hi": "अगर दर्द एक-दो हफ़्ते में न घटे, या पैरों में सुन्नपन या कमज़ोरी हो, तो डॉक्टर को दिखाएँ।",
+    "en": "If the pain does not improve in a week or two, or you have numbness or weakness in the legs, please see a doctor."
+   },
+   "duration_alert_days": 14
+  },
+  {
+   "id": "joint_pain",
+   "name": {
+    "hi": "जोड़ों और घुटनों का दर्द",
+    "en": "joint and knee pain"
+   },
+   "triggers": [
+    "जोड़ों",
+    "जोड़ दर्द",
+    "जोड़ो",
+    "घुटने",
+    "घुटनों",
+    "गठिया",
+    "संधिवात",
+    "आमवात",
+    "joint pain",
+    "knee pain",
+    "arthritis",
+    "joints",
+    "knees",
+    "jodon",
+    "ghutne",
+    "ghutnon",
+    "gathiya"
+   ],
+   "red_flags": [
+    {
+     "id": "hot",
+     "q": {
+      "hi": "क्या कोई जोड़ अचानक बहुत लाल, गरम और सूजा हुआ है और बुखार भी है?",
+      "en": "Has a joint suddenly become very red, hot and swollen, with fever?"
+     },
+     "level": "soon",
+     "category": "default"
+    },
+    {
+     "id": "injury",
+     "q": {
+      "hi": "क्या चोट लगने के बाद जोड़ में सूजन है, या आप पैर पर वज़न नहीं डाल पा रहे?",
+      "en": "Is the joint swollen after an injury, or can you not put weight on the leg?"
+     },
+     "level": "soon",
+     "category": "default"
+    }
+   ],
+   "questions": [
+    {
+     "id": "wear",
+     "q": {
+      "hi": "क्या दर्द सीढ़ी चढ़ने-उतरने या देर तक चलने पर बढ़ता और आराम से घटता है?",
+      "en": "Is the pain worse on climbing stairs or walking long, and better with rest?"
+     },
+     "yes": {
+      "wear": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "morning",
+     "q": {
+      "hi": "क्या सुबह जोड़ों में आधे घंटे से ज़्यादा अकड़न रहती है और कई जोड़ों में एक साथ दर्द है?",
+      "en": "Is there stiffness for more than half an hour in the morning, with pain in several joints together?"
+     },
+     "yes": {
+      "ama": 5
+     },
+     "no": {}
+    },
+    {
+     "id": "crack",
+     "q": {
+      "hi": "क्या जोड़ों में चटकने की आवाज़ आती है और ठंड या मौसम बदलने पर दर्द बदलता है?",
+      "en": "Do the joints crack, with pain changing with cold or weather?"
+     },
+     "yes": {
+      "vata": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "swell",
+     "q": {
+      "hi": "क्या जोड़ों में सूजन और भारीपन है और गरम सेंक से ज़्यादा आराम नहीं मिलता?",
+      "en": "Is there swelling and heaviness in the joints that a warm compress does not relieve much?"
+     },
+     "yes": {
+      "ama": 3
+     },
+     "no": {}
+    },
+    {
+     "id": "weight",
+     "q": {
+      "hi": "क्या आपका वज़न ज़्यादा है?",
+      "en": "Are you overweight?"
+     },
+     "yes": {
+      "wear": 2
+     },
+     "no": {}
+    }
+   ],
+   "causes": [
+    {
+     "id": "wear",
+     "name": {
+      "hi": "घिसावट जैसा जोड़ दर्द (घुटनों का वातज दर्द)",
+      "en": "wear-type joint pain (vata-type knee pain)"
+     },
+     "why": {
+      "hi": "सीढ़ी चढ़ने और चलने पर बढ़ना और आराम से घटना जोड़ों की घिसावट जैसे दर्द का संकेत है।",
+      "en": "Pain that increases with stairs and walking and eases with rest suggests a wear-type joint pain."
+     },
+     "remedies": {
+      "hi": [
+       "गुनगुने तिल के तेल से हल्की मालिश करें और गुनगुना सेंक दें।",
+       "वज़न काबू में रखें।",
+       "रोज़ हल्की सैर और कुर्सी पर बैठकर जोड़ों के हल्के व्यायाम करें।",
+       "सीढ़ियाँ ज़्यादा चढ़ने और पालथी मारकर देर बैठने से बचें।",
+       "गरम, ताज़ा भोजन लें और सोंठ वाला गुनगुना पानी पिएँ।"
+      ],
+      "en": [
+       "Gently massage with lukewarm sesame oil and apply a warm compress.",
+       "Keep your weight under control.",
+       "Take a gentle daily walk and do light joint exercises sitting on a chair.",
+       "Avoid too many stairs and sitting cross-legged for long.",
+       "Eat warm, fresh food and drink warm water with dry ginger."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "ठंडी हवा, ए.सी. की सीधी हवा और ठंडी चीज़ों से बचें।"
+      ],
+      "en": [
+       "Avoid cold wind, direct air-conditioning and cold things."
+      ]
+     },
+     "yoga": [
+      "sukshma_vyayama",
+      "walking",
+      "tadasana",
+      "shavasana"
+     ],
+     "dosha": "vata",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "ama",
+     "name": {
+      "hi": "आमवात जैसा दर्द (जाँच ज़रूरी)",
+      "en": "ama-vata-type pain (needs a check)"
+     },
+     "why": {
+      "hi": "सुबह की लंबी अकड़न, कई जोड़ों का दर्द और सूजन-भारीपन आमवात जैसे दर्द का संकेत हैं, जिसकी जाँच ज़रूरी है।",
+      "en": "Long morning stiffness, pain in several joints and swelling-heaviness suggest an ama-vata-type pain, which needs a check."
+     },
+     "remedies": {
+      "hi": [
+       "डॉक्टर या वैद्य से मिलकर जाँच करवाएँ।",
+       "सूजन या भारीपन हो तब तेल मालिश न करें, जब तक वैद्य न कहें।",
+       "हल्का, गरम और ताज़ा भोजन लें और गुनगुना पानी पिएँ।",
+       "ठंडे और भारी भोजन से बचें।"
+      ],
+      "en": [
+       "Meet a doctor or a vaidya and get it checked.",
+       "Do not do oil massage when there is swelling or heaviness, unless a vaidya advises it.",
+       "Eat light, warm and fresh food and drink warm water.",
+       "Avoid cold and heavy food."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "बासी, ठंडा, दही और भारी भोजन से बचें।"
+      ],
+      "en": [
+       "Avoid stale, cold food, curd and heavy food."
+      ]
+     },
+     "yoga": [
+      "walking"
+     ],
+     "dosha": "vata",
+     "needs_test": true,
+     "prior": 0
+    },
+    {
+     "id": "vata",
+     "name": {
+      "hi": "वात या ठंड से बढ़ने वाला दर्द",
+      "en": "vata-type pain worsened by cold"
+     },
+     "why": {
+      "hi": "जोड़ों का चटकना और ठंड या मौसम से दर्द बदलना वात के जोड़ दर्द का संकेत हैं।",
+      "en": "Cracking joints and pain changing with cold or weather point to vata-type joint pain."
+     },
+     "remedies": {
+      "hi": [
+       "गुनगुने तेल की हल्की मालिश और गुनगुना सेंक करें।",
+       "जोड़ों को ठंडी हवा से ढककर रखें।",
+       "गरम, ताज़ा, थोड़ा चिकनाईयुक्त भोजन लें।",
+       "रोज़ हल्का चलें और जोड़ों के हल्के व्यायाम करें।"
+      ],
+      "en": [
+       "Do a light massage with lukewarm oil and a warm compress.",
+       "Keep the joints covered from cold air.",
+       "Eat warm, fresh, slightly unctuous food.",
+       "Walk gently every day and do light joint exercises."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "ठंडा पानी, ठंडी हवा और रूखा भोजन कम करें।"
+      ],
+      "en": [
+       "Cut down cold water, cold air and dry food."
+      ]
+     },
+     "yoga": [
+      "sukshma_vyayama",
+      "walking",
+      "tadasana"
+     ],
+     "dosha": "vata",
+     "needs_test": false,
+     "prior": 0
+    }
+   ],
+   "see_doctor_if": {
+    "hi": [
+     "दर्द दो हफ़्ते से ज़्यादा रहे",
+     "जोड़ लाल, गरम और सूजा हो या बुखार हो",
+     "कई जोड़ों में सुबह की लंबी अकड़न हो",
+     "चलना-फिरना मुश्किल हो जाए",
+     "यूरिक एसिड या गठिया की जाँच की ज़रूरत लगे"
+    ],
+    "en": [
+     "the pain lasts more than two weeks",
+     "the joint is red, hot and swollen or there is fever",
+     "there is long morning stiffness in several joints",
+     "walking becomes difficult",
+     "a uric acid or arthritis test seems needed"
+    ]
+   },
+   "see_short": {
+    "hi": "अगर जोड़ लाल, गरम और सूजा हो, बुखार हो, या दर्द दो हफ़्ते से ज़्यादा रहे, तो डॉक्टर को दिखाएँ।",
+    "en": "If a joint is red, hot and swollen, there is fever, or the pain lasts more than two weeks, please see a doctor."
+   },
+   "duration_alert_days": 14
+  },
+  {
+   "id": "fatigue",
+   "name": {
+    "hi": "थकान और कमज़ोरी",
+    "en": "tiredness and weakness"
+   },
+   "triggers": [
+    "थकान",
+    "थका",
+    "कमज़ोरी",
+    "कमजोरी",
+    "सुस्ती",
+    "ताकत नहीं",
+    "ताक़त नहीं",
+    "कमज़ोर",
+    "weakness",
+    "tired",
+    "fatigue",
+    "low energy",
+    "no energy",
+    "tiredness",
+    "thakan",
+    "kamzori",
+    "kamjori"
+   ],
+   "red_flags": [
+    {
+     "id": "heart",
+     "q": {
+      "hi": "क्या थकान के साथ साँस फूलना, सीने में दर्द या धड़कन बहुत तेज़ होना है?",
+      "en": "Along with the tiredness, do you have breathlessness, chest pain or a very fast heartbeat?"
+     },
+     "level": "emergency",
+     "category": "chest"
+    },
+    {
+     "id": "loss",
+     "q": {
+      "hi": "क्या बिना कारण वज़न तेज़ी से घट रहा है या रात को बहुत पसीना आता है?",
+      "en": "Are you losing weight quickly without a reason, or sweating heavily at night?"
+     },
+     "level": "soon",
+     "category": "default"
+    },
+    {
+     "id": "pale",
+     "q": {
+      "hi": "क्या चेहरा या आँखें पीली दिखती हैं, या खड़े होने पर चक्कर आता है?",
+      "en": "Do the face or eyes look pale, or do you get dizzy on standing?"
+     },
+     "level": "soon",
+     "category": "default"
+    }
+   ],
+   "questions": [
+    {
+     "id": "sleep",
+     "q": {
+      "hi": "क्या नींद कम या खराब रहती है?",
+      "en": "Is your sleep little or poor?"
+     },
+     "yes": {
+      "sleep_stress": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "stress",
+     "q": {
+      "hi": "क्या काम या तनाव ज़्यादा है और आराम कम?",
+      "en": "Is there a lot of work or stress and little rest?"
+     },
+     "yes": {
+      "sleep_stress": 3
+     },
+     "no": {}
+    },
+    {
+     "id": "diet",
+     "q": {
+      "hi": "क्या भूख कम है या खाना अनियमित है?",
+      "en": "Is your appetite low or your eating irregular?"
+     },
+     "yes": {
+      "nutrition": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "hair",
+     "q": {
+      "hi": "क्या चेहरा पीला लगता है या बाल बहुत झड़ते हैं?",
+      "en": "Does the face look pale, or is there a lot of hair fall?"
+     },
+     "yes": {
+      "nutrition": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "illness",
+     "q": {
+      "hi": "क्या हाल की किसी बीमारी, जैसे बुखार या पेट की तकलीफ़ के बाद से कमज़ोरी है?",
+      "en": "Has the weakness been there since a recent illness such as fever or a stomach problem?"
+     },
+     "yes": {
+      "post_illness": 5
+     },
+     "no": {}
+    },
+    {
+     "id": "water",
+     "q": {
+      "hi": "क्या पानी कम पीते हैं या धूप-गरमी में बहुत काम करते हैं?",
+      "en": "Do you drink little water or work a lot in sun and heat?"
+     },
+     "yes": {
+      "nutrition": 1,
+      "sleep_stress": 1
+     },
+     "no": {}
+    }
+   ],
+   "causes": [
+    {
+     "id": "sleep_stress",
+     "name": {
+      "hi": "कम नींद और तनाव से थकान",
+      "en": "tiredness from poor sleep and stress"
+     },
+     "why": {
+      "hi": "कम नींद, तनाव और आराम की कमी थकान की सबसे आम वजहें हैं।",
+      "en": "Poor sleep, stress and lack of rest are the commonest reasons for tiredness."
+     },
+     "remedies": {
+      "hi": [
+       "रोज़ सात-आठ घंटे की नींद लें और एक ही समय पर सोएँ।",
+       "दिन में थोड़ी देर टहलें और धूप लें।",
+       "पानी पर्याप्त पिएँ।",
+       "पेट से गहरी साँस या हल्का प्राणायाम करें।",
+       "काम के बीच छोटे-छोटे आराम लें।"
+      ],
+      "en": [
+       "Sleep seven to eight hours at a fixed time.",
+       "Walk a little in the daytime and get some sun.",
+       "Drink enough water.",
+       "Do deep belly breathing or gentle pranayama.",
+       "Take short breaks between work."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "रात की जगार और ज़्यादा चाय-कॉफ़ी से बचें।"
+      ],
+      "en": [
+       "Avoid late nights and too much tea and coffee."
+      ]
+     },
+     "yoga": [
+      "belly_breathing",
+      "nadi_shodhana",
+      "walking",
+      "shavasana"
+     ],
+     "dosha": "vata",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "nutrition",
+     "name": {
+      "hi": "पोषण की कमी या खून की कमी जैसी स्थिति (जाँच ज़रूरी)",
+      "en": "poor nutrition or a possible blood deficiency (needs a check)"
+     },
+     "why": {
+      "hi": "कम भूख, अनियमित खाना, पीलापन या बालों का झड़ना पोषण या खून की कमी की ओर इशारा करते हैं।",
+      "en": "Low appetite, irregular meals, paleness or hair fall point towards poor nutrition or a blood deficiency."
+     },
+     "remedies": {
+      "hi": [
+       "नियमित समय पर ताज़ा, गरम, पौष्टिक भोजन लें।",
+       "दाल, हरी पत्तेदार सब्ज़ियाँ, तिल, गुड़, खजूर और भीगे बादाम शामिल करें; मधुमेह में गुड़-खजूर कम करें।",
+       "हीमोग्लोबिन, थायरॉयड और शुगर की जाँच करवाएँ।",
+       "खुद से आयरन या विटामिन की गोलियाँ शुरू न करें।"
+      ],
+      "en": [
+       "Eat fresh, warm, nourishing food at regular times.",
+       "Include dal, leafy greens, sesame, jaggery, dates and soaked almonds; cut jaggery and dates if you have diabetes.",
+       "Get haemoglobin, thyroid and sugar tests done.",
+       "Do not start iron or vitamin tablets on your own."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "भूखे रहना, बहुत ज़्यादा चाय और जंक फ़ूड से बचें।"
+      ],
+      "en": [
+       "Avoid skipping meals, too much tea and junk food."
+      ]
+     },
+     "yoga": [
+      "walking",
+      "belly_breathing"
+     ],
+     "dosha": "",
+     "needs_test": true,
+     "prior": 0
+    },
+    {
+     "id": "post_illness",
+     "name": {
+      "hi": "बीमारी के बाद की कमज़ोरी",
+      "en": "weakness after an illness"
+     },
+     "why": {
+      "hi": "हाल की बीमारी के बाद की कमज़ोरी में शरीर को धीरे-धीरे ताक़त वापस पाने में समय लगता है।",
+      "en": "After a recent illness the body takes time to regain strength."
+     },
+     "remedies": {
+      "hi": [
+       "हल्का, आसानी से पचने वाला, गरम भोजन लें, जैसे खिचड़ी, दलिया और सूप।",
+       "धीरे-धीरे भोजन की मात्रा बढ़ाएँ।",
+       "पर्याप्त आराम करें और थोड़ा-थोड़ा टहलें।",
+       "पर्याप्त तरल पिएँ।"
+      ],
+      "en": [
+       "Eat light, easily digested, warm food such as khichdi, porridge and soup.",
+       "Increase the quantity gradually.",
+       "Rest well and walk a little at a time.",
+       "Drink enough fluids."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "भारी, तला और ठंडा भोजन तथा अचानक ज़्यादा मेहनत से बचें।"
+      ],
+      "en": [
+       "Avoid heavy, fried and cold food and sudden hard exertion."
+      ]
+     },
+     "yoga": [
+      "walking",
+      "belly_breathing",
+      "shavasana"
+     ],
+     "dosha": "",
+     "needs_test": false,
+     "prior": 0
+    }
+   ],
+   "see_doctor_if": {
+    "hi": [
+     "थकान दो हफ़्ते से ज़्यादा रहे",
+     "चेहरा पीला हो या चक्कर आएँ",
+     "बिना कारण वज़न घटे",
+     "बहुत प्यास और बार-बार पेशाब लगे",
+     "थायरॉयड, हीमोग्लोबिन या शुगर की जाँच की ज़रूरत लगे"
+    ],
+    "en": [
+     "tiredness lasts more than two weeks",
+     "you look pale or feel dizzy",
+     "you lose weight without a reason",
+     "you feel very thirsty and pass urine often",
+     "thyroid, haemoglobin or sugar tests seem needed"
+    ]
+   },
+   "see_short": {
+    "hi": "अगर थकान दो हफ़्ते से ज़्यादा रहे, चेहरा पीला हो या वज़न घटे, तो डॉक्टर से जाँच करवाएँ।",
+    "en": "If tiredness lasts more than two weeks, you look pale or you lose weight, please get checked by a doctor."
+   },
+   "duration_alert_days": 14
+  },
+  {
+   "id": "skin",
+   "name": {
+    "hi": "त्वचा की खुजली और दाने",
+    "en": "skin itching and rashes"
+   },
+   "triggers": [
+    "खुजली",
+    "त्वचा",
+    "दाने",
+    "चकत्ते",
+    "फोड़े",
+    "फुंसी",
+    "एक्ज़ीमा",
+    "दाद",
+    "खाज",
+    "skin",
+    "itching",
+    "itch",
+    "rash",
+    "pimples",
+    "eczema",
+    "ringworm",
+    "khujli",
+    "khujali",
+    "daane"
+   ],
+   "red_flags": [
+    {
+     "id": "swelling",
+     "q": {
+      "hi": "क्या चेहरे, होंठ या गले में सूजन आई है, या साँस लेने में दिक्कत है?",
+      "en": "Is there swelling of the face, lips or throat, or trouble breathing?"
+     },
+     "level": "emergency",
+     "category": "allergy"
+    },
+    {
+     "id": "fever",
+     "q": {
+      "hi": "क्या दाने तेज़ी से फैल रहे हैं और बुखार भी है?",
+      "en": "Are the rashes spreading fast, with fever?"
+     },
+     "level": "soon",
+     "category": "default"
+    },
+    {
+     "id": "pus",
+     "q": {
+      "hi": "क्या त्वचा पर मवाद, छाले या बहुत दर्दनाक लाल हिस्सा है?",
+      "en": "Is there pus, blisters or a very painful red area on the skin?"
+     },
+     "level": "soon",
+     "category": "default"
+    }
+   ],
+   "questions": [
+    {
+     "id": "dry",
+     "q": {
+      "hi": "क्या त्वचा रूखी, पपड़ीदार और खिंची हुई है, ख़ासकर सर्दी में?",
+      "en": "Is the skin dry, flaky and tight, especially in winter?"
+     },
+     "yes": {
+      "dry": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "burn",
+     "q": {
+      "hi": "क्या खुजली के साथ जलन और लाली है, जो गरमी में बढ़ती है?",
+      "en": "Is the itching with burning and redness, worse in the heat?"
+     },
+     "yes": {
+      "heat": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "wet",
+     "q": {
+      "hi": "क्या खुजली वाली जगह नम या चिपचिपी है, या गोल घेरे बनाकर फैलती है?",
+      "en": "Is the itchy area damp or sticky, or spreading in round patches?"
+     },
+     "yes": {
+      "fungal": 5
+     },
+     "no": {}
+    },
+    {
+     "id": "new",
+     "q": {
+      "hi": "क्या यह किसी नए साबुन, कपड़े, खाने या दवा के बाद शुरू हुई?",
+      "en": "Did it start after a new soap, cloth, food or medicine?"
+     },
+     "yes": {
+      "allergic": 5
+     },
+     "no": {}
+    },
+    {
+     "id": "sweat",
+     "q": {
+      "hi": "क्या यह बगल, जाँघ या पसीने वाली जगहों में होती है?",
+      "en": "Is it in the armpits, groin or other sweaty areas?"
+     },
+     "yes": {
+      "fungal": 3
+     },
+     "no": {}
+    }
+   ],
+   "causes": [
+    {
+     "id": "dry",
+     "name": {
+      "hi": "रूखी त्वचा (वात)",
+      "en": "dry skin (vata)"
+     },
+     "why": {
+      "hi": "रूखी, पपड़ीदार और खिंची त्वचा रूखेपन यानी वात की ओर इशारा करती है।",
+      "en": "Dry, flaky and tight skin points to dryness, that is vata."
+     },
+     "remedies": {
+      "hi": [
+       "नहाने से पहले या बाद में थोड़ा तिल या नारियल का तेल लगाएँ।",
+       "बहुत गरम पानी से न नहाएँ; गुनगुना पानी लें।",
+       "पर्याप्त पानी पिएँ।",
+       "भोजन में थोड़ा घी रखें।"
+      ],
+      "en": [
+       "Apply a little sesame or coconut oil before or after bathing.",
+       "Do not bathe in very hot water; use lukewarm water.",
+       "Drink enough water.",
+       "Include a little ghee in meals."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "तेज़ साबुन और बहुत गरम पानी से बचें।"
+      ],
+      "en": [
+       "Avoid harsh soap and very hot water."
+      ]
+     },
+     "yoga": [
+      "belly_breathing"
+     ],
+     "dosha": "vata",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "heat",
+     "name": {
+      "hi": "जलन और गरमी वाली खुजली (पित्त)",
+      "en": "burning, heat-type itching (pitta)"
+     },
+     "why": {
+      "hi": "जलन, लाली और गरमी में बढ़ना पित्त वाली त्वचा की खुजली का संकेत है।",
+      "en": "Burning, redness and getting worse in heat are signs of pitta-type skin itching."
+     },
+     "remedies": {
+      "hi": [
+       "ठंडे पानी से नहाएँ और ढीले, सूती कपड़े पहनें।",
+       "प्रभावित जगह पर थोड़ा नारियल तेल या ताज़ा एलोवेरा जेल लगाएँ; पहले छोटी जगह पर जाँच लें।",
+       "तीखा, तला और खट्टा कम करें।",
+       "नीम की पत्तियों के पानी से नहा सकते हैं।",
+       "खुजलाएँ नहीं।"
+      ],
+      "en": [
+       "Bathe in cool water and wear loose cotton clothes.",
+       "Apply a little coconut oil or fresh aloe vera gel on the area; test on a small patch first.",
+       "Cut down spicy, fried and sour food.",
+       "You can bathe with water boiled with neem leaves.",
+       "Do not scratch."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "धूप, पसीना और तीखे-तले भोजन से बचें।"
+      ],
+      "en": [
+       "Avoid sun, sweat and spicy-fried food."
+      ]
+     },
+     "yoga": [
+      "belly_breathing",
+      "nadi_shodhana"
+     ],
+     "dosha": "pitta",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "fungal",
+     "name": {
+      "hi": "फफूँद जैसा संक्रमण (जाँच ज़रूरी)",
+      "en": "fungal-type infection (needs a check)"
+     },
+     "why": {
+      "hi": "नम, चिपचिपी जगह या गोल घेरों में फैलती खुजली फफूँद के संक्रमण जैसी लगती है, जिसकी जाँच ज़रूरी है।",
+      "en": "Itching in damp, sticky areas or spreading in round patches looks like a fungal infection and needs a check."
+     },
+     "remedies": {
+      "hi": [
+       "त्वचा को साफ़ और सूखा रखें; पसीना आए तो कपड़े बदलें।",
+       "तौलिया और कपड़े अलग रखें और रोज़ धोएँ।",
+       "डॉक्टर को दिखाएँ; जाँच के बिना क्रीम या तेल न लगाएँ।",
+       "ढीले, सूती कपड़े पहनें।"
+      ],
+      "en": [
+       "Keep the skin clean and dry; change clothes if you sweat.",
+       "Keep your towel and clothes separate and wash them daily.",
+       "See a doctor; do not apply creams or oils without a check.",
+       "Wear loose cotton clothes."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "साझा तौलिया और गीले कपड़े न पहनें।"
+      ],
+      "en": [
+       "Do not share towels or wear damp clothes."
+      ]
+     },
+     "yoga": [],
+     "dosha": "kapha",
+     "needs_test": true,
+     "prior": 0
+    },
+    {
+     "id": "allergic",
+     "name": {
+      "hi": "एलर्जी",
+      "en": "allergy"
+     },
+     "why": {
+      "hi": "नई चीज़ के बाद शुरू हुई खुजली और दाने एलर्जी का संकेत हो सकते हैं।",
+      "en": "Itching and rashes that began after something new may be an allergy."
+     },
+     "remedies": {
+      "hi": [
+       "संदिग्ध साबुन, कपड़े, खाना या दवा बंद करें।",
+       "प्रभावित जगह ठंडे पानी से धोएँ।",
+       "खुजलाएँ नहीं।",
+       "खुजली बनी रहे तो डॉक्टर को दिखाएँ।"
+      ],
+      "en": [
+       "Stop the suspected soap, cloth, food or medicine.",
+       "Wash the area with cool water.",
+       "Do not scratch.",
+       "If the itching persists, see a doctor."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "जिस चीज़ से शुरू हुआ, उसे दोबारा इस्तेमाल न करें।"
+      ],
+      "en": [
+       "Do not use the thing that started it again."
+      ]
+     },
+     "yoga": [
+      "belly_breathing"
+     ],
+     "dosha": "pitta",
+     "needs_test": false,
+     "prior": 0
+    }
+   ],
+   "see_doctor_if": {
+    "hi": [
+     "दाने या खुजली एक-दो हफ़्ते में न घटे",
+     "दाने फैलते जाएँ",
+     "मवाद, छाले या बुखार हो",
+     "चेहरे या होंठ पर सूजन आए",
+     "बच्चे में हो"
+    ],
+    "en": [
+     "the rash or itching does not improve in a week or two",
+     "the rash keeps spreading",
+     "there is pus, blisters or fever",
+     "the face or lips swell",
+     "it is in a child"
+    ]
+   },
+   "see_short": {
+    "hi": "अगर दाने फैलते जाएँ, मवाद या बुखार हो, या एक-दो हफ़्ते में न घटें, तो डॉक्टर को दिखाएँ।",
+    "en": "If the rash keeps spreading, there is pus or fever, or it does not improve in a week or two, please see a doctor."
+   },
+   "duration_alert_days": 14
+  },
+  {
+   "id": "dizziness",
+   "name": {
+    "hi": "चक्कर आना",
+    "en": "dizziness"
+   },
+   "triggers": [
+    "चक्कर",
+    "सिर घूम",
+    "सर घूम",
+    "चक्कर आ",
+    "dizzy",
+    "dizziness",
+    "vertigo",
+    "giddiness",
+    "lightheaded",
+    "chakkar"
+   ],
+   "red_flags": [
+    {
+     "id": "heart",
+     "q": {
+      "hi": "क्या चक्कर के साथ सीने में दर्द, तेज़ धड़कन, बेहोशी या साँस फूलना है?",
+      "en": "Along with the dizziness, do you have chest pain, a racing heart, fainting or breathlessness?"
+     },
+     "level": "emergency",
+     "category": "chest"
+    },
+    {
+     "id": "stroke",
+     "q": {
+      "hi": "क्या चेहरा टेढ़ा हुआ है, बोलने में लड़खड़ाहट है, हाथ-पैर में कमज़ोरी है या अचानक तेज़ सिरदर्द है?",
+      "en": "Is there a drooping face, slurred speech, weakness in an arm or leg, or a sudden severe headache?"
+     },
+     "level": "emergency",
+     "category": "stroke"
+    },
+    {
+     "id": "injury",
+     "q": {
+      "hi": "क्या यह चोट लगने के बाद शुरू हुआ?",
+      "en": "Did it start after an injury?"
+     },
+     "level": "soon",
+     "category": "default"
+    }
+   ],
+   "questions": [
+    {
+     "id": "stand",
+     "q": {
+      "hi": "क्या खड़े होने या अचानक उठने पर चक्कर आता है?",
+      "en": "Do you feel dizzy on standing up or getting up suddenly?"
+     },
+     "yes": {
+      "postural": 5
+     },
+     "no": {}
+    },
+    {
+     "id": "fluid",
+     "q": {
+      "hi": "क्या खाना या पानी कम लिया है, या पसीना, दस्त या उल्टी हुई है?",
+      "en": "Have you eaten or drunk little, or had sweating, loose motions or vomiting?"
+     },
+     "yes": {
+      "postural": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "turn",
+     "q": {
+      "hi": "क्या सिर घुमाने या करवट बदलने पर कमरा घूमता लगता है?",
+      "en": "Does the room spin when you turn the head or roll over?"
+     },
+     "yes": {
+      "positional": 5
+     },
+     "no": {}
+    },
+    {
+     "id": "weak",
+     "q": {
+      "hi": "क्या चेहरा पीला है और कमज़ोरी-थकान रहती है?",
+      "en": "Do you look pale, with weakness and tiredness?"
+     },
+     "yes": {
+      "weakness": 4
+     },
+     "no": {}
+    },
+    {
+     "id": "meds",
+     "q": {
+      "hi": "क्या आप बीपी या शुगर की दवा लेते हैं?",
+      "en": "Do you take medicines for blood pressure or sugar?"
+     },
+     "yes": {
+      "bp_sugar": 5
+     },
+     "no": {}
+    }
+   ],
+   "causes": [
+    {
+     "id": "postural",
+     "name": {
+      "hi": "पानी की कमी या अचानक उठने से चक्कर",
+      "en": "dizziness from low fluids or getting up suddenly"
+     },
+     "why": {
+      "hi": "उठने पर चक्कर और कम खाना-पानी आम तौर पर शरीर में पानी या नमक की कमी का संकेत हैं।",
+      "en": "Dizziness on standing and little food and water usually suggest low fluids or salt."
+     },
+     "remedies": {
+      "hi": [
+       "तुरंत बैठ जाएँ या लेट जाएँ ताकि गिरें नहीं।",
+       "थोड़ा-थोड़ा पानी, ओआरएस या नींबू-नमक का पानी पिएँ।",
+       "उठते समय धीरे-धीरे उठें।",
+       "खाली पेट न रहें।",
+       "चक्कर के समय सीढ़ी न चढ़ें और गाड़ी न चलाएँ।"
+      ],
+      "en": [
+       "Sit or lie down at once so that you do not fall.",
+       "Sip water, ORS or lemon-salt water.",
+       "Get up slowly.",
+       "Do not stay on an empty stomach.",
+       "Do not climb stairs or drive while dizzy."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "लंबे समय तक भूखे रहने और धूप में रहने से बचें।"
+      ],
+      "en": [
+       "Avoid staying hungry for long and staying in the sun."
+      ]
+     },
+     "yoga": [],
+     "dosha": "pitta",
+     "needs_test": false,
+     "prior": 0
+    },
+    {
+     "id": "positional",
+     "name": {
+      "hi": "सिर की स्थिति से चक्कर (कान से जुड़ा)",
+      "en": "dizziness linked with head position (ear-related)"
+     },
+     "why": {
+      "hi": "सिर घुमाने पर कमरे का घूमना कान के संतुलन तंत्र से जुड़े चक्कर का संकेत हो सकता है, जिसकी जाँच ज़रूरी है।",
+      "en": "A spinning room on turning the head may indicate dizziness linked with the balance organ of the ear, and needs a check."
+     },
+     "remedies": {
+      "hi": [
+       "डॉक्टर या कान-नाक-गले के विशेषज्ञ से मिलें।",
+       "तब तक सिर को अचानक न घुमाएँ और धीरे उठें।",
+       "गिरने से बचने के लिए सहारा लेकर चलें।"
+      ],
+      "en": [
+       "Meet a doctor or an ENT specialist.",
+       "Until then do not turn the head suddenly and get up slowly.",
+       "Walk with support to avoid falling."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "अकेले ऊँचाई पर चढ़ने और गाड़ी चलाने से बचें।"
+      ],
+      "en": [
+       "Avoid climbing heights and driving alone."
+      ]
+     },
+     "yoga": [],
+     "dosha": "vata",
+     "needs_test": true,
+     "prior": 0
+    },
+    {
+     "id": "weakness",
+     "name": {
+      "hi": "कमज़ोरी या खून की कमी जैसी स्थिति (जाँच ज़रूरी)",
+      "en": "weakness or a possible blood deficiency (needs a check)"
+     },
+     "why": {
+      "hi": "पीलापन, कमज़ोरी और थकान के साथ चक्कर खून की कमी जैसी स्थिति की ओर इशारा करते हैं।",
+      "en": "Dizziness with paleness, weakness and tiredness points towards a possible blood deficiency."
+     },
+     "remedies": {
+      "hi": [
+       "हीमोग्लोबिन और शुगर की जाँच करवाएँ।",
+       "नियमित, पौष्टिक, गरम भोजन लें और पर्याप्त पानी पिएँ।",
+       "अचानक न उठें।"
+      ],
+      "en": [
+       "Get haemoglobin and sugar tests done.",
+       "Eat regular, nourishing, warm meals and drink enough water.",
+       "Do not get up suddenly."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "भूखे रहने से बचें।"
+      ],
+      "en": [
+       "Avoid skipping meals."
+      ]
+     },
+     "yoga": [],
+     "dosha": "",
+     "needs_test": true,
+     "prior": 0
+    },
+    {
+     "id": "bp_sugar",
+     "name": {
+      "hi": "बीपी या शुगर से जुड़ा चक्कर (जाँच ज़रूरी)",
+      "en": "dizziness linked with blood pressure or sugar (needs a check)"
+     },
+     "why": {
+      "hi": "बीपी या शुगर की दवा लेते हुए चक्कर आने पर बीपी और शुगर की जाँच ज़रूरी है।",
+      "en": "Dizziness while on blood pressure or sugar medicine needs a check of blood pressure and sugar."
+     },
+     "remedies": {
+      "hi": [
+       "आज ही बीपी और शुगर नपवाएँ।",
+       "अपने डॉक्टर को बताएँ; दवा खुद से न बदलें या बंद करें।",
+       "तब तक सहारे के साथ चलें और धीरे उठें।"
+      ],
+      "en": [
+       "Get your blood pressure and sugar measured today.",
+       "Tell your doctor; do not change or stop medicines on your own.",
+       "Until then walk with support and get up slowly."
+      ]
+     },
+     "avoid": {
+      "hi": [
+       "खुद से दवा बंद करने या बदलने से बचें।"
+      ],
+      "en": [
+       "Do not stop or change medicines on your own."
+      ]
+     },
+     "yoga": [],
+     "dosha": "",
+     "needs_test": true,
+     "prior": 0
+    }
+   ],
+   "see_doctor_if": {
+    "hi": [
+     "चक्कर बार-बार आएँ",
+     "कान में आवाज़ या सुनाई कम हो",
+     "बीपी या शुगर की जाँच ज़रूरी लगे",
+     "बुज़ुर्ग में गिरने का ख़तरा हो",
+     "बेहोशी हो"
+    ],
+    "en": [
+     "dizziness keeps coming back",
+     "there is ringing in the ear or reduced hearing",
+     "a blood pressure or sugar check seems needed",
+     "an older person is at risk of falling",
+     "there is fainting"
+    ]
+   },
+   "see_short": {
+    "hi": "अगर चक्कर बार-बार आएँ, या बेहोशी हो, या आप बीपी-शुगर की दवा लेते हों, तो डॉक्टर को ज़रूर दिखाएँ।",
+    "en": "If dizziness keeps coming back, or there is fainting, or you take blood pressure or sugar medicine, please see a doctor."
+   },
+   "duration_alert_days": 3
+  }
+ ]
+}

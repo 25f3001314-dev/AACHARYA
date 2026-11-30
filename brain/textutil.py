@@ -1,0 +1,91 @@
+"""Small text helpers: language/script detection, tokenising, sentence splitting, input cleaning."""
+import re
+import unicodedata
+
+_DEVANAGARI = re.compile(r"[ऀ-ॿ]")
+_TAMIL = re.compile(r"[஀-௿]")
+_TELUGU = re.compile(r"[ఀ-౿]")
+_LATIN = re.compile(r"[A-Za-z]")
+# \w alone drops Devanagari/Tamil/Telugu vowel signs, so the native ranges are listed explicitly
+_WORD = re.compile(r"[\wऀ-ॿ஀-௿ఀ-౿]+", re.UNICODE)
+_SENT = re.compile(r"[^।.!?]+[।.!?]?")
+_TAGS = re.compile(r"</?\s*(user|assistant|context|actual_response|system)\s*>", re.IGNORECASE)
+
+MAX_QUESTION_CHARS = 500
+
+LANGS = ("hi", "en", "ta", "te")
+CODES = {"hi": "hi-IN", "en": "en-IN", "ta": "ta-IN", "te": "te-IN"}
+LANG_NAMES = {"hi": "हिन्दी", "en": "English", "ta": "தமிழ்", "te": "తెలుగు"}
+
+# Romanised Hindi (Hinglish) function words. Two or more of these means the person is writing Hindi in Latin letters.
+_HINGLISH = {
+    "hai", "hain", "kya", "nahi", "nahin", "mujhe", "mera", "meri", "mere", "aap", "aapko", "main", "mein",
+    "ko", "ka", "ki", "ke", "se", "kaise", "kyun", "kyu", "hoon", "raha", "rahi", "rahe", "karo", "karna",
+    "batao", "bataiye", "chahiye", "kuch", "bahut", "thoda", "dard", "bukhar", "neend", "khansi", "haan",
+    "pet", "sar", "kitna", "kitni", "lena", "khana", "paani", "subah", "raat",
+}
+
+
+def looks_like_hinglish(text: str) -> bool:
+    toks = [t for t in re.findall(r"[a-z]+", (text or "").lower())]
+    return len({t for t in toks if t in _HINGLISH}) >= 2
+
+
+def detect_lang(text: str, default: str = "hi") -> str:
+    """hi / en / ta / te from the script. Latin letters count as Hindi when they look like Hinglish."""
+    t = text or ""
+    counts = {"hi": len(_DEVANAGARI.findall(t)), "ta": len(_TAMIL.findall(t)), "te": len(_TELUGU.findall(t))}
+    lat = len(_LATIN.findall(t))
+    best = max(counts, key=counts.get)
+    if counts[best] > 0 and counts[best] * 2 >= lat:
+        return best
+    if lat:
+        return "hi" if looks_like_hinglish(t) else "en"
+    return default
+
+
+def is_hindi(text: str) -> bool:
+    return detect_lang(text, "en") == "hi"
+
+
+def lang_from_code(code: str, default: str = "hi") -> str:
+    c = (code or "").lower().split("-")[0]
+    return c if c in LANGS else default
+
+
+def clean_user_text(text: str) -> str:
+    """Normalise a question: remove control characters and prompt-format tags, cap the length."""
+    text = unicodedata.normalize("NFC", text or "")
+    text = "".join(ch for ch in text if ch == "\n" or unicodedata.category(ch)[0] != "C")
+    text = _TAGS.sub(" ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text[:MAX_QUESTION_CHARS]
+
+
+def words(text: str):
+    return _WORD.findall((text or "").lower())
+
+
+def sentences(text: str):
+    return [s.strip() for s in _SENT.findall(text or "") if s.strip()]
+
+
+_DOCTOR_SENT = re.compile(r"डॉक्टर|वैद्य|अस्पताल|112|doctor|vaidya|hospital", re.IGNORECASE)
+
+
+def extract_answer(text: str, limit: int = 340, max_sentences: int = 3) -> str:
+    """The first sentences of a passage that fit `limit` characters. A sentence that sends the person to a doctor is
+    never dropped: if the passage has one and it does not fit, it takes the place of the last sentence that does."""
+    sents = sentences(text)
+    out, used = [], 0
+    for s in sents:
+        if out and used + len(s) > limit:
+            break
+        out.append(s)
+        used += len(s)
+        if len(out) >= max_sentences:
+            break
+    doctor = next((s for s in reversed(sents) if _DOCTOR_SENT.search(s)), None)
+    if doctor and doctor not in out and len(out) > 1:
+        out = out[:-1] + [doctor] if len(out) >= max_sentences or used + len(doctor) > limit else out + [doctor]
+    return " ".join(out)

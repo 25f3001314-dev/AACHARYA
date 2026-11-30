@@ -1,0 +1,672 @@
+{
+ "note": "Gentle practices only. Every item lists who should avoid it. Not a substitute for a teacher or a doctor.",
+ "items": [
+  {
+   "id": "belly_breathing",
+   "name": {
+    "hi": "पेट से गहरी साँस (उदर श्वास)",
+    "en": "Deep belly breathing"
+   },
+   "type": "pranayama",
+   "steps": {
+    "hi": [
+     "आराम से बैठें या लेट जाएँ और एक हाथ पेट पर रखें।",
+     "नाक से धीरे-धीरे साँस भरें, ताकि पेट फूले।",
+     "मुँह या नाक से धीरे-धीरे साँस छोड़ें, ताकि पेट पिचके।",
+     "साँस भरने से छोड़ना थोड़ा लंबा रखें।"
+    ],
+    "en": [
+     "Sit comfortably or lie down and place one hand on the belly.",
+     "Breathe in slowly through the nose so that the belly rises.",
+     "Breathe out slowly so that the belly falls.",
+     "Keep the out-breath a little longer than the in-breath."
+    ]
+   },
+   "time": {
+    "hi": "पाँच मिनट",
+    "en": "five minutes"
+   },
+   "good_for": [
+    "stress",
+    "insomnia",
+    "fatigue",
+    "cold_cough",
+    "dizziness",
+    "skin"
+   ],
+   "doshas": [
+    "vata",
+    "pitta",
+    "kapha"
+   ],
+   "benefit": {
+    "hi": "मन शांत होता है और साँस गहरी होती है।",
+    "en": "Calms the mind and deepens the breath."
+   },
+   "avoid_if": {
+    "hi": [
+     "साँस रोकने की ज़रूरत नहीं है। चक्कर या तकलीफ़ हो तो सामान्य साँस पर लौट आएँ।"
+    ],
+    "en": [
+     "There is no need to hold the breath. If you feel dizzy or uncomfortable, return to normal breathing."
+    ]
+   },
+   "work": "Traditional yoga practice (project summary)",
+   "locator": "",
+   "license": "Summary written for this project (MIT)",
+   "verified": false
+  },
+  {
+   "id": "nadi_shodhana",
+   "name": {
+    "hi": "अनुलोम-विलोम (नाड़ी शोधन)",
+    "en": "Alternate-nostril breathing (Anulom Vilom)"
+   },
+   "type": "pranayama",
+   "steps": {
+    "hi": [
+     "सीधे बैठें। दाएँ अँगूठे से दायाँ नथुना बंद करें और बाएँ से धीरे साँस भरें।",
+     "अब अनामिका से बायाँ नथुना बंद करें, दायाँ खोलकर साँस छोड़ें।",
+     "फिर दाएँ से साँस भरें और बाएँ से छोड़ें। यह एक चक्र है।",
+     "पाँच से दस चक्र आराम से करें, साँस रोके बिना।"
+    ],
+    "en": [
+     "Sit upright. Close the right nostril with the right thumb and breathe in slowly through the left.",
+     "Close the left nostril with the ring finger, open the right and breathe out.",
+     "Breathe in through the right and out through the left. That is one round.",
+     "Do five to ten rounds gently, without holding the breath."
+    ]
+   },
+   "time": {
+    "hi": "पाँच मिनट",
+    "en": "five minutes"
+   },
+   "good_for": [
+    "stress",
+    "insomnia",
+    "headache",
+    "cold_cough"
+   ],
+   "doshas": [
+    "vata",
+    "pitta",
+    "kapha"
+   ],
+   "benefit": {
+    "hi": "मन को शांत करता है और साँस के रास्ते साफ़ महसूस कराता है।",
+    "en": "Calms the mind and makes the breath feel clearer."
+   },
+   "avoid_if": {
+    "hi": [
+     "नाक पूरी बंद हो तो न करें। साँस रोकना ज़रूरी नहीं है, ख़ासकर उच्च रक्तचाप, हृदय रोग या गर्भावस्था में न रोकें।",
+     "चक्कर आए तो रुक जाएँ।"
+    ],
+    "en": [
+     "Do not do it with a fully blocked nose. Do not hold the breath, especially with high blood pressure, heart disease or pregnancy.",
+     "Stop if you feel dizzy."
+    ]
+   },
+   "work": "Hatha Yoga Pradipika",
+   "locator": "Chapter 2 (Pranayama)",
+   "license": "Summary written for this project (MIT)",
+   "verified": false
+  },
+  {
+   "id": "bhramari",
+   "name": {
+    "hi": "भ्रामरी प्राणायाम",
+    "en": "Humming-bee breath (Bhramari)"
+   },
+   "type": "pranayama",
+   "steps": {
+    "hi": [
+     "आराम से बैठें, आँखें बंद करें और होंठ बंद रखें।",
+     "नाक से धीरे साँस भरें।",
+     "साँस छोड़ते हुए भँवरे जैसी गुनगुनाहट 'म्म्म' करें।",
+     "पाँच बार दोहराएँ।"
+    ],
+    "en": [
+     "Sit comfortably, close the eyes and keep the lips closed.",
+     "Breathe in slowly through the nose.",
+     "While breathing out, make a soft humming sound like a bee.",
+     "Repeat five times."
+    ]
+   },
+   "time": {
+    "hi": "तीन मिनट",
+    "en": "three minutes"
+   },
+   "good_for": [
+    "stress",
+    "insomnia",
+    "headache",
+    "cold_cough"
+   ],
+   "doshas": [
+    "vata",
+    "pitta"
+   ],
+   "benefit": {
+    "hi": "तनाव और सिर के भारीपन में आराम मिलता है।",
+    "en": "Eases tension and a heavy head."
+   },
+   "avoid_if": {
+    "hi": [
+     "कान में दर्द या संक्रमण हो तो न करें।",
+     "ज़ोर से नहीं, धीमी आवाज़ में करें।"
+    ],
+    "en": [
+     "Do not do it with an ear pain or infection.",
+     "Hum softly, not loudly."
+    ]
+   },
+   "work": "Hatha Yoga Pradipika",
+   "locator": "Chapter 2 (Pranayama)",
+   "license": "Summary written for this project (MIT)",
+   "verified": false
+  },
+  {
+   "id": "sheetali",
+   "name": {
+    "hi": "शीतली प्राणायाम",
+    "en": "Cooling breath (Sheetali)"
+   },
+   "type": "pranayama",
+   "steps": {
+    "hi": [
+     "सीधे बैठें। जीभ को नली की तरह मोड़कर होंठों से थोड़ा बाहर निकालें। जीभ न मुड़े तो दाँत भींचकर होंठ खोलें और साँस लें।",
+     "जीभ से ठंडी साँस भरें, फिर मुँह बंद करके नाक से धीरे छोड़ें।",
+     "पाँच से दस बार करें।"
+    ],
+    "en": [
+     "Sit upright. Curl the tongue into a tube and put it slightly out. If it will not curl, clench the teeth, part the lips and breathe in.",
+     "Breathe in cool air, then close the mouth and breathe out slowly through the nose.",
+     "Repeat five to ten times."
+    ]
+   },
+   "time": {
+    "hi": "तीन मिनट",
+    "en": "three minutes"
+   },
+   "good_for": [
+    "headache",
+    "acidity_indigestion",
+    "stress"
+   ],
+   "doshas": [
+    "pitta"
+   ],
+   "benefit": {
+    "hi": "शरीर और मन को ठंडक और शांति देता है।",
+    "en": "Gives a feeling of coolness and calm."
+   },
+   "avoid_if": {
+    "hi": [
+     "सर्दी-खाँसी, कफ, दमा, बहुत ठंडे मौसम या कम रक्तचाप में न करें।"
+    ],
+    "en": [
+     "Do not do it with a cold, cough, excess phlegm, asthma, very cold weather or low blood pressure."
+    ]
+   },
+   "work": "Hatha Yoga Pradipika",
+   "locator": "Chapter 2 (Pranayama)",
+   "license": "Summary written for this project (MIT)",
+   "verified": false
+  },
+  {
+   "id": "shavasana",
+   "name": {
+    "hi": "शवासन",
+    "en": "Relaxation pose (Shavasana)"
+   },
+   "type": "relax",
+   "steps": {
+    "hi": [
+     "पीठ के बल सीधे लेट जाएँ, हाथ शरीर से थोड़ा दूर और हथेलियाँ ऊपर।",
+     "आँखें बंद करें और पूरे शरीर को ढीला छोड़ दें।",
+     "साँस पर ध्यान रखें और पाँच से दस मिनट शांत लेटे रहें।"
+    ],
+    "en": [
+     "Lie flat on the back with the arms a little away from the body, palms up.",
+     "Close the eyes and let the whole body go loose.",
+     "Keep your attention on the breath and rest quietly for five to ten minutes."
+    ]
+   },
+   "time": {
+    "hi": "पाँच से दस मिनट",
+    "en": "five to ten minutes"
+   },
+   "good_for": [
+    "stress",
+    "insomnia",
+    "fatigue",
+    "headache",
+    "acidity_indigestion"
+   ],
+   "doshas": [
+    "vata",
+    "pitta",
+    "kapha"
+   ],
+   "benefit": {
+    "hi": "थकान और तनाव घटता है, नींद बेहतर होती है।",
+    "en": "Reduces tiredness and tension and helps sleep."
+   },
+   "avoid_if": {
+    "hi": [
+     "गर्भावस्था के आख़िरी महीनों में पीठ के बल न लेटें; बाईं करवट लें।"
+    ],
+    "en": [
+     "In late pregnancy do not lie on the back; lie on the left side."
+    ]
+   },
+   "work": "Hatha Yoga Pradipika",
+   "locator": "Chapter 1 (Asana)",
+   "license": "Summary written for this project (MIT)",
+   "verified": false
+  },
+  {
+   "id": "vajrasana",
+   "name": {
+    "hi": "वज्रासन",
+    "en": "Thunderbolt pose (Vajrasana)"
+   },
+   "type": "asana",
+   "steps": {
+    "hi": [
+     "घुटने मोड़कर एड़ियों पर बैठें, पीठ सीधी रखें और हाथ घुटनों पर।",
+     "भोजन के बाद पाँच से दस मिनट इसी तरह आराम से बैठें।",
+     "साँस सामान्य रखें।"
+    ],
+    "en": [
+     "Kneel and sit back on the heels with the back straight and hands on the knees.",
+     "After a meal, sit like this comfortably for five to ten minutes.",
+     "Keep the breathing normal."
+    ]
+   },
+   "time": {
+    "hi": "पाँच से दस मिनट",
+    "en": "five to ten minutes"
+   },
+   "good_for": [
+    "acidity_indigestion",
+    "constipation"
+   ],
+   "doshas": [
+    "vata",
+    "kapha"
+   ],
+   "benefit": {
+    "hi": "भोजन के बाद पाचन में मदद करता है।",
+    "en": "Helps digestion after meals."
+   },
+   "avoid_if": {
+    "hi": [
+     "घुटने या टखने में दर्द, चोट या सूजन हो तो न करें। दर्द हो तो तुरंत छोड़ दें।"
+    ],
+    "en": [
+     "Do not do it with knee or ankle pain, injury or swelling. Stop at once if it hurts."
+    ]
+   },
+   "work": "Traditional yoga practice (project summary)",
+   "locator": "",
+   "license": "Summary written for this project (MIT)",
+   "verified": false
+  },
+  {
+   "id": "pawanmuktasana",
+   "name": {
+    "hi": "पवनमुक्तासन",
+    "en": "Wind-relieving pose (Pawanmuktasana)"
+   },
+   "type": "asana",
+   "steps": {
+    "hi": [
+     "पीठ के बल लेट जाएँ और एक घुटना मोड़कर छाती की ओर लाएँ।",
+     "दोनों हाथों से घुटना हल्के से पकड़ें और साँस छोड़ते हुए पेट की ओर दबाएँ।",
+     "कुछ साँस रुकें, फिर दूसरा पैर करें।",
+     "हर तरफ़ तीन से पाँच बार दोहराएँ।"
+    ],
+    "en": [
+     "Lie on the back and bring one knee towards the chest.",
+     "Hold the knee gently with both hands and, while breathing out, press it towards the belly.",
+     "Stay for a few breaths, then change legs.",
+     "Repeat three to five times on each side."
+    ]
+   },
+   "time": {
+    "hi": "पाँच मिनट",
+    "en": "five minutes"
+   },
+   "good_for": [
+    "acidity_indigestion",
+    "constipation"
+   ],
+   "doshas": [
+    "vata",
+    "kapha"
+   ],
+   "benefit": {
+    "hi": "गैस और पेट के फूलने में आराम देता है।",
+    "en": "Eases gas and bloating."
+   },
+   "avoid_if": {
+    "hi": [
+     "गर्भावस्था, हर्निया, पेट की हाल की सर्जरी या कमर की गंभीर तकलीफ़ में न करें।"
+    ],
+    "en": [
+     "Do not do it in pregnancy, with a hernia, after recent abdominal surgery or with a serious back problem."
+    ]
+   },
+   "work": "Traditional yoga practice (project summary)",
+   "locator": "",
+   "license": "Summary written for this project (MIT)",
+   "verified": false
+  },
+  {
+   "id": "bhujangasana",
+   "name": {
+    "hi": "भुजंगासन",
+    "en": "Cobra pose (Bhujangasana)"
+   },
+   "type": "asana",
+   "steps": {
+    "hi": [
+     "पेट के बल लेटें, हथेलियाँ कंधों के नीचे रखें।",
+     "साँस भरते हुए सिर और छाती को धीरे-धीरे थोड़ा ऊपर उठाएँ, नाभि ज़मीन पर रहे।",
+     "कुछ साँस रुकें, फिर धीरे से नीचे आएँ।",
+     "तीन से पाँच बार दोहराएँ, बहुत ज़्यादा न मुड़ें।"
+    ],
+    "en": [
+     "Lie on the belly with the palms under the shoulders.",
+     "While breathing in, slowly lift the head and chest a little, keeping the navel on the floor.",
+     "Stay a few breaths, then come down slowly.",
+     "Repeat three to five times, without arching too much."
+    ]
+   },
+   "time": {
+    "hi": "तीन मिनट",
+    "en": "three minutes"
+   },
+   "good_for": [
+    "back_pain",
+    "constipation"
+   ],
+   "doshas": [
+    "kapha",
+    "vata"
+   ],
+   "benefit": {
+    "hi": "पीठ की अकड़न घटती है और छाती खुलती है।",
+    "en": "Eases back stiffness and opens the chest."
+   },
+   "avoid_if": {
+    "hi": [
+     "गर्भावस्था, हर्निया, पेट के अल्सर, हाल की पेट की सर्जरी, कमर की गंभीर चोट या स्लिप डिस्क में न करें।",
+     "कमर में दर्द बढ़े तो रुक जाएँ।"
+    ],
+    "en": [
+     "Do not do it in pregnancy, with a hernia, stomach ulcer, recent abdominal surgery, a serious back injury or a slipped disc.",
+     "Stop if the back pain increases."
+    ]
+   },
+   "work": "Traditional yoga practice (project summary)",
+   "locator": "",
+   "license": "Summary written for this project (MIT)",
+   "verified": false
+  },
+  {
+   "id": "cat_cow",
+   "name": {
+    "hi": "मार्जरी-आसन (बिल्ली-गाय मुद्रा)",
+    "en": "Cat-cow stretch"
+   },
+   "type": "asana",
+   "steps": {
+    "hi": [
+     "हाथों और घुटनों के बल आ जाएँ, हाथ कंधों के नीचे और घुटने कूल्हों के नीचे।",
+     "साँस भरते हुए पीठ को हल्का नीचे झुकाएँ और सिर ऊपर करें।",
+     "साँस छोड़ते हुए पीठ को ऊपर गोल करें और ठुड्डी छाती की ओर लाएँ।",
+     "धीरे-धीरे आठ से दस बार दोहराएँ।"
+    ],
+    "en": [
+     "Come onto hands and knees, with the hands under the shoulders and the knees under the hips.",
+     "While breathing in, let the back sag gently and lift the head.",
+     "While breathing out, round the back upwards and bring the chin towards the chest.",
+     "Repeat slowly eight to ten times."
+    ]
+   },
+   "time": {
+    "hi": "तीन मिनट",
+    "en": "three minutes"
+   },
+   "good_for": [
+    "back_pain",
+    "stress"
+   ],
+   "doshas": [
+    "vata",
+    "kapha"
+   ],
+   "benefit": {
+    "hi": "रीढ़ को हल्का लचीलापन देता है।",
+    "en": "Gives gentle flexibility to the spine."
+   },
+   "avoid_if": {
+    "hi": [
+     "कलाई या घुटने में तेज़ दर्द हो तो न करें। दर्द बढ़े तो रुक जाएँ।"
+    ],
+    "en": [
+     "Do not do it with severe wrist or knee pain. Stop if it hurts."
+    ]
+   },
+   "work": "Traditional yoga practice (project summary)",
+   "locator": "",
+   "license": "Summary written for this project (MIT)",
+   "verified": false
+  },
+  {
+   "id": "tadasana",
+   "name": {
+    "hi": "ताड़ासन",
+    "en": "Mountain pose (Tadasana)"
+   },
+   "type": "asana",
+   "steps": {
+    "hi": [
+     "पैरों को थोड़ा खोलकर सीधे खड़े हों।",
+     "साँस भरते हुए हाथ ऊपर उठाएँ और एड़ियाँ हल्के उठाएँ, शरीर को ऊपर खींचें।",
+     "साँस छोड़ते हुए हाथ नीचे लाएँ।",
+     "पाँच बार दोहराएँ।"
+    ],
+    "en": [
+     "Stand upright with the feet slightly apart.",
+     "While breathing in, raise the arms and lift the heels a little, stretching the body upwards.",
+     "While breathing out, bring the arms down.",
+     "Repeat five times."
+    ]
+   },
+   "time": {
+    "hi": "तीन मिनट",
+    "en": "three minutes"
+   },
+   "good_for": [
+    "back_pain",
+    "joint_pain"
+   ],
+   "doshas": [
+    "vata",
+    "kapha"
+   ],
+   "benefit": {
+    "hi": "मुद्रा सुधारता है और शरीर में हल्कापन आता है।",
+    "en": "Improves posture and gives a feeling of lightness."
+   },
+   "avoid_if": {
+    "hi": [
+     "चक्कर आते हों या संतुलन कमज़ोर हो तो दीवार या कुर्सी का सहारा लें।"
+    ],
+    "en": [
+     "If you get dizzy or your balance is weak, hold a wall or a chair."
+    ]
+   },
+   "work": "Traditional yoga practice (project summary)",
+   "locator": "",
+   "license": "Summary written for this project (MIT)",
+   "verified": false
+  },
+  {
+   "id": "walking",
+   "name": {
+    "hi": "टहलना",
+    "en": "Gentle walking"
+   },
+   "type": "movement",
+   "steps": {
+    "hi": [
+     "आरामदायक जूते पहनकर सीधे चलें और हाथ हल्के हिलाते रहें।",
+     "भोजन के बाद दस से पंद्रह मिनट धीमी चाल से टहलें।",
+     "सुबह या शाम को तीस मिनट अपनी क्षमता के अनुसार तेज़ चलें।"
+    ],
+    "en": [
+     "Wear comfortable shoes, walk upright and swing the arms gently.",
+     "After meals, walk slowly for ten to fifteen minutes.",
+     "In the morning or evening, walk briskly for thirty minutes as your capacity allows."
+    ]
+   },
+   "time": {
+    "hi": "दस से तीस मिनट",
+    "en": "ten to thirty minutes"
+   },
+   "good_for": [
+    "constipation",
+    "acidity_indigestion",
+    "back_pain",
+    "joint_pain",
+    "fatigue",
+    "stress"
+   ],
+   "doshas": [
+    "kapha",
+    "vata",
+    "pitta"
+   ],
+   "benefit": {
+    "hi": "पाचन, जोड़ों और मन के लिए सबसे आसान और सुरक्षित व्यायाम है।",
+    "en": "The easiest and safest exercise for digestion, joints and mood."
+   },
+   "avoid_if": {
+    "hi": [
+     "सीने में दर्द, साँस फूलना या चक्कर आए तो रुककर आराम करें और डॉक्टर को दिखाएँ।"
+    ],
+    "en": [
+     "If you get chest pain, breathlessness or dizziness, stop, rest and see a doctor."
+    ]
+   },
+   "work": "Traditional yoga practice (project summary)",
+   "locator": "",
+   "license": "Summary written for this project (MIT)",
+   "verified": false
+  },
+  {
+   "id": "neck_rolls",
+   "name": {
+    "hi": "गर्दन और कंधे का हल्का व्यायाम",
+    "en": "Gentle neck and shoulder movements"
+   },
+   "type": "movement",
+   "steps": {
+    "hi": [
+     "सीधे बैठें और कंधों को ढीला छोड़ दें।",
+     "साँस भरते हुए कंधे ऊपर उठाएँ और साँस छोड़ते हुए नीचे गिरा दें; पाँच बार।",
+     "गर्दन को धीरे-धीरे दाएँ-बाएँ मोड़ें और ठुड्डी को हल्का आगे-पीछे झुकाएँ।",
+     "गर्दन को गोल घुमाने की ज़रूरत नहीं है।"
+    ],
+    "en": [
+     "Sit upright and let the shoulders relax.",
+     "Lift the shoulders while breathing in and drop them while breathing out, five times.",
+     "Turn the neck slowly to the right and left and nod the chin gently forwards and backwards.",
+     "There is no need to roll the neck in full circles."
+    ]
+   },
+   "time": {
+    "hi": "तीन मिनट",
+    "en": "three minutes"
+   },
+   "good_for": [
+    "headache",
+    "stress",
+    "back_pain"
+   ],
+   "doshas": [
+    "vata"
+   ],
+   "benefit": {
+    "hi": "कंप्यूटर या मोबाइल से आई गर्दन-कंधे की अकड़न और तनाव वाले सिरदर्द में आराम देता है।",
+    "en": "Eases neck and shoulder stiffness from screen work and tension headaches."
+   },
+   "avoid_if": {
+    "hi": [
+     "गर्दन में चोट, चक्कर या हाथ में झनझनाहट हो तो न करें। दर्द बढ़े तो रुक जाएँ।"
+    ],
+    "en": [
+     "Do not do it with a neck injury, dizziness or tingling in the arm. Stop if it hurts."
+    ]
+   },
+   "work": "Traditional yoga practice (project summary)",
+   "locator": "",
+   "license": "Summary written for this project (MIT)",
+   "verified": false
+  },
+  {
+   "id": "sukshma_vyayama",
+   "name": {
+    "hi": "सूक्ष्म व्यायाम (जोड़ों की हल्की कसरत)",
+    "en": "Gentle joint movements (Sukshma Vyayama)"
+   },
+   "type": "movement",
+   "steps": {
+    "hi": [
+     "कुर्सी पर बैठकर पंजों को धीरे-धीरे ऊपर-नीचे और गोल घुमाएँ।",
+     "एक-एक घुटना सीधा करके कुछ क्षण रोकें और नीचे लाएँ।",
+     "कलाइयों और कंधों को हल्के गोल घुमाएँ।",
+     "हर क्रिया पाँच से दस बार धीरे-धीरे करें।"
+    ],
+    "en": [
+     "Sitting on a chair, move the feet slowly up and down and in circles.",
+     "Straighten one knee at a time, hold for a moment and lower it.",
+     "Rotate the wrists and shoulders gently.",
+     "Do each movement five to ten times, slowly."
+    ]
+   },
+   "time": {
+    "hi": "दस मिनट",
+    "en": "ten minutes"
+   },
+   "good_for": [
+    "joint_pain",
+    "back_pain"
+   ],
+   "doshas": [
+    "vata",
+    "kapha"
+   ],
+   "benefit": {
+    "hi": "जोड़ों की अकड़न घटती है और गतिशीलता बनी रहती है।",
+    "en": "Reduces stiffness and keeps the joints moving."
+   },
+   "avoid_if": {
+    "hi": [
+     "सूजे, लाल या गरम जोड़ पर और तेज़ दर्द में न करें। दर्द की हद के भीतर ही करें।"
+    ],
+    "en": [
+     "Do not do it on a swollen, red or hot joint or in sharp pain. Stay within the limit of pain."
+    ]
+   },
+   "work": "Traditional yoga practice (project summary)",
+   "locator": "",
+   "license": "Summary written for this project (MIT)",
+   "verified": false
+  }
+ ]
+}
