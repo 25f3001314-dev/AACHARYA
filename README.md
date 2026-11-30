@@ -97,14 +97,23 @@ Other settings are in `bridge/.env.example` (language, voice, speaking pace, opt
 
 **Check the LiPo plug polarity and the capacitor leg before powering on. Test on USB first, add the battery last.**
 
-## Firmware setup
+## Install on the keychain (easiest way)
+
+1. Open `dist/Aacharya_Installer.html` in **Chrome or Edge on a computer** (it also works offline, everything is inside the file). The file can be shared on WhatsApp.
+2. Plug the keychain in with a USB cable and press **Install karein**. Pick the device in the pop-up.
+3. When it finishes, fill in Wi-Fi name, password and the bridge address, then press **Save**.
+4. The screen shows "Chhuiye aur boliye". Touch and ask.
+
+If the device does not connect, hold the **BOOT** button while plugging the cable in, then try again.
+
+## Firmware setup (Arduino IDE, for developers)
 
 1. Install Arduino IDE and the ESP32 board package **3.x**.
 2. Select board **ESP32S3 Dev Module** and enable **USB CDC On Boot**.
 3. If your board has PSRAM, enable it under **Tools > PSRAM** (5-second recordings need it; without it the keychain records 3 seconds).
 4. Install the library **GFX Library for Arduino** from Library Manager.
 5. Put `pins.h`, `Aacharya.ino` and `config.example.h` in a folder named `Aacharya`.
-6. Copy `config.example.h` to `config.h` and fill in your Wi-Fi name, password and the bridge URL.
+6. Optional: copy `config.example.h` to `config.h` with your Wi-Fi and bridge URL as defaults. Otherwise set them later from the installer page (they are saved on the device).
 7. Upload. The screen shows "Namaste", joins Wi-Fi, then "Chhuiye aur boliye". Touch the pad and ask a question.
 
 ## Project files
@@ -112,7 +121,12 @@ Other settings are in `bridge/.env.example` (language, voice, speaking pace, opt
 ```
 Aacharya.ino          keychain firmware: touch, record, send, play
 pins.h                pin map
-config.example.h      Wi-Fi and bridge URL template (copy to config.h)
+config.example.h      optional default Wi-Fi and bridge URL (copy to config.h)
+dist/
+  Aacharya_Installer.html   one-file installer for Chrome (firmware inside)
+tools/
+  installer_template.html   installer page source
+  make_installer.py         rebuilds the installer from compiled firmware
 bridge/
   server.py           speech-to-text -> safety -> AyurParam -> text-to-speech
   requirements.txt
@@ -126,6 +140,7 @@ bridge/
 - [x] Record voice and send it to the AyurParam backend (written, not yet tested on hardware)
 - [x] Speech to text and text to speech in Hindi and English via Sarvam (written, not yet tested end to end)
 - [x] Basic safety layer: red-flag symptoms get a doctor referral instead of an answer
+- [x] One-file Chrome installer with Wi-Fi setup over USB (firmware compiles; not yet tested on a real board)
 - [ ] Prakriti, season and time-of-day logic
 - [ ] Classical-text retrieval and citations
 

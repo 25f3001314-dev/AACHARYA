@@ -12,8 +12,26 @@
 #include <WiFi.h>
 #include <HTTPClient.h>
 #include <WiFiClientSecure.h>
+#include <Preferences.h>
 #include "pins.h"
-#include "config.h"  // copy config.example.h to config.h and fill in your Wi-Fi and bridge URL
+
+// Wi-Fi name, password and bridge URL are saved on the device itself
+// (set them from the installer page in Chrome). An optional config.h can
+// give defaults for people who build with Arduino IDE.
+#if __has_include("config.h")
+#include "config.h"
+#endif
+#ifndef WIFI_SSID
+#define WIFI_SSID ""
+#endif
+#ifndef WIFI_PASS
+#define WIFI_PASS ""
+#endif
+#ifndef BRIDGE_URL
+#define BRIDGE_URL ""
+#endif
+
+#define FW_VERSION "1.0"
 
 #define SAMPLE_RATE 16000
 #define RECORD_SECONDS 5        // used when PSRAM is available
@@ -32,6 +50,10 @@ size_t recPcmBytes = 0;
 unsigned long lastAnswerAt = 0;
 bool hasLastAnswer = false;
 
+Preferences prefs;
+String cfgSsid, cfgPass, cfgUrl;
+String serialLine;
+
 // ---------- screen ----------
 
 void centerText(const char *text, int y, int size, uint16_t color) {
@@ -44,10 +66,10 @@ void centerText(const char *text, int y, int size, uint16_t color) {
   gfx->print(text);
 }
 
-void screen(const char *big, const char *small = "", uint16_t color = WHITE) {
-  gfx->fillScreen(BLACK);
+void screen(const char *big, const char *small = "", uint16_t color = RGB565_WHITE) {
+  gfx->fillScreen(RGB565_BLACK);
   centerText(big, 95, 3, color);
-  centerText(small, 140, 2, LIGHTGREY);
+  centerText(small, 140, 2, RGB565_LIGHTGREY);
 }
 
 // ---------- sound ----------
@@ -89,19 +111,75 @@ void writeWavHeader(uint8_t *h, uint32_t pcmBytes) {
   memcpy(h + 40, &pcmBytes, 4);
 }
 
+// ---------- settings (saved on the device) ----------
+
+void loadConfig() {
+  prefs.begin("aacharya", true);
+  cfgSsid = prefs.getString("ssid", WIFI_SSID);
+  cfgPass = prefs.getString("pass", WIFI_PASS);
+  cfgUrl = prefs.getString("url", BRIDGE_URL);
+  prefs.end();
+  while (cfgUrl.endsWith("/")) cfgUrl.remove(cfgUrl.length() - 1);
+}
+
+bool isConfigured() { return cfgSsid.length() > 0 && cfgUrl.length() > 0; }
+
+// The installer page talks to the device over USB:
+//   "PING\n"                       -> device replies with its status
+//   "CFG\t<ssid>\t<pass>\t<url>\n" -> device saves settings and restarts
+void handleSerial() {
+  while (Serial.available()) {
+    char c = Serial.read();
+    if (c == '\r') continue;
+    if (c != '\n') {
+      if (serialLine.length() < 300) serialLine += c;
+      continue;
+    }
+    String line = serialLine;
+    serialLine = "";
+    if (line == "PING") {
+      Serial.printf("AACHARYA %s ssid=%s url=%s wifi=%s\n", FW_VERSION, cfgSsid.c_str(),
+                    cfgUrl.c_str(), WiFi.status() == WL_CONNECTED ? "ok" : "no");
+    } else if (line.startsWith("CFG\t")) {
+      int a = line.indexOf('\t', 4);
+      int b = a < 0 ? -1 : line.indexOf('\t', a + 1);
+      if (a < 0 || b < 0) {
+        Serial.println("ERR format");
+        continue;
+      }
+      prefs.begin("aacharya", false);
+      prefs.putString("ssid", line.substring(4, a));
+      prefs.putString("pass", line.substring(a + 1, b));
+      prefs.putString("url", line.substring(b + 1));
+      prefs.end();
+      Serial.println("OK saved");
+      screen("Save ho gaya", "restart...", RGB565_GREEN);
+      delay(800);
+      ESP.restart();
+    }
+  }
+}
+
 // ---------- network ----------
 
 void connectWiFi() {
+  if (!isConfigured()) {
+    screen("Setup karein", "laptop se jodein", RGB565_YELLOW);
+    return;
+  }
   screen("Namaste", "WiFi jod raha hoon");
   WiFi.mode(WIFI_STA);
-  WiFi.begin(WIFI_SSID, WIFI_PASS);
+  WiFi.begin(cfgSsid.c_str(), cfgPass.c_str());
   unsigned long start = millis();
-  while (WiFi.status() != WL_CONNECTED && millis() - start < 20000) delay(300);
+  while (WiFi.status() != WL_CONNECTED && millis() - start < 20000) {
+    handleSerial();
+    delay(300);
+  }
   if (WiFi.status() == WL_CONNECTED) {
     Serial.print("WiFi OK, IP: ");
     Serial.println(WiFi.localIP());
   } else {
-    screen("WiFi nahi", "config.h dekhiye", RED);
+    screen("WiFi nahi", "setup dekhiye", RGB565_RED);
     delay(3000);
   }
 }
@@ -111,7 +189,7 @@ bool requestAndPlay(const char *path, uint8_t *body, size_t bodyLen) {
   if (WiFi.status() != WL_CONNECTED) connectWiFi();
   if (WiFi.status() != WL_CONNECTED) return false;
 
-  String url = String(BRIDGE_URL) + path;
+  String url = cfgUrl + path;
   HTTPClient http;
   WiFiClient plain;
   WiFiClientSecure secure;
@@ -147,7 +225,7 @@ bool requestAndPlay(const char *path, uint8_t *body, size_t bodyLen) {
   }
   if (remaining > 0) remaining -= got;
 
-  screen("Suniye", "jawab chal raha hai", GREEN);
+  screen("Suniye", "jawab chal raha hai", RGB565_GREEN);
   static int16_t chunk[512];
   uint8_t *bytes = (uint8_t *)chunk;
   size_t carry = 0;  // keep samples aligned to 2 bytes
@@ -187,7 +265,7 @@ void askQuestion() {
   for (int s = 0; s < seconds; s++) {
     char num[4];
     snprintf(num, sizeof(num), "%d", seconds - s);
-    screen(num, "Boliye...", YELLOW);
+    screen(num, "Boliye...", RGB565_YELLOW);
     size_t done = 0;
     while (done < perSecond) {
       done += mic.readBytes((char *)pcm + s * perSecond + done, perSecond - done);
@@ -197,14 +275,14 @@ void askQuestion() {
 
   size_t pcmBytes = seconds * perSecond;
   writeWavHeader(recBuf, pcmBytes);
-  screen("Soch raha", "hoon...", CYAN);
+  screen("Soch raha", "hoon...", RGB565_CYAN);
 
   if (requestAndPlay("/ask", recBuf, 44 + pcmBytes)) {
     hasLastAnswer = true;
     lastAnswerAt = millis();
-    screen("Phir sunein?", "chhuiye", WHITE);
+    screen("Phir sunein?", "chhuiye", RGB565_WHITE);
   } else {
-    screen("Network", "dikkat hai", RED);
+    screen("Network", "dikkat hai", RGB565_RED);
     beep(100); delay(100); beep(100);
     delay(2500);
     screen("Chhuiye", "aur boliye");
@@ -212,10 +290,10 @@ void askQuestion() {
 }
 
 void repeatAnswer() {
-  screen("Phir se", "suna raha hoon", GREEN);
-  if (!requestAndPlay("/last", nullptr, 0)) screen("Network", "dikkat hai", RED);
+  screen("Phir se", "suna raha hoon", RGB565_GREEN);
+  if (!requestAndPlay("/last", nullptr, 0)) screen("Network", "dikkat hai", RGB565_RED);
   lastAnswerAt = millis();
-  screen("Phir sunein?", "chhuiye", WHITE);
+  screen("Phir sunein?", "chhuiye", RGB565_WHITE);
 }
 
 void setup() {
@@ -236,15 +314,21 @@ void setup() {
     recBuf = (uint8_t *)malloc(44 + recPcmBytes);
   }
   if (!recBuf) {
-    screen("Memory", "kam hai", RED);
+    screen("Memory", "kam hai", RGB565_RED);
     while (true) delay(1000);
   }
 
+  loadConfig();
   connectWiFi();
-  screen("Chhuiye", "aur boliye");
+  if (isConfigured()) screen("Chhuiye", "aur boliye");
 }
 
 void loop() {
+  handleSerial();
+  if (!isConfigured()) {
+    delay(30);
+    return;
+  }
   if (hasLastAnswer && millis() - lastAnswerAt > REPEAT_WINDOW_MS && lastAnswerAt != 0) {
     lastAnswerAt = 0;
     screen("Chhuiye", "aur boliye");

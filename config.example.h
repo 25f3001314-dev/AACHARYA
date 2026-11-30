@@ -1,5 +1,6 @@
 #pragma once
-// Copy this file to config.h and fill in your details.
+// Optional. The installer page can set these on the device instead.
+// To build them in, copy this file to config.h and fill in your details.
 // config.h is in .gitignore, so your Wi-Fi password never goes to GitHub.
 
 #define WIFI_SSID "your-wifi-name"
