@@ -29,7 +29,7 @@ of the bridge's JSON API.
 
 | Agent | File | Job |
 |---|---|---|
-| Language | `brain/agents/language.py` | Finds the language (Hindi, English, Tamil, Telugu). Tamil and Telugu go through English with Sarvam translate; names are never translated. If translation fails the reply is in English. |
+| Language | `brain/agents/language.py` | Finds the language (Hindi, English, Tamil, Telugu). Tamil and Telugu go through English with Sarvam translate; names are never translated. If translation fails the reply is in English. Typed Hinglish is spell-repaired for routing and retrieval only (`brain/spelling.py`: "aswganda" becomes "ashwagandha", "ayuved" becomes "ayurved"). Only words the system already knows are targets, English text is never touched, and the text as typed is kept. |
 | Safety (pre) | `brain/agents/safety_agent.py`, `brain/safety.py` | Looks at the **words of the person** first: warning signs (112), self-harm (Tele-MANAS 14416), requests for a medicine dose. These end the turn at once, whatever else is going on. |
 | Router | `brain/agents/router.py` | Decides what the person wants: greeting, setup, prakriti test, a complaint, yoga, a general question, delete my data, off-topic. Inside a running flow, only a clear command or a clear new complaint interrupts. |
 | Profile | `brain/agents/profile.py` | Onboarding (name, age, diet, place), the 59-question prakriti test (pause and resume), telling the result, deleting the data. |
@@ -170,7 +170,7 @@ Short answers in the middle of a flow ("haan", "no") keep the flow's language.
 ## 7. How to check the claims
 
 ```
-python3 -m pytest tests -q           # 450 tests, about 30 s, no network
+python3 -m pytest tests -q           # 471 tests, about 30 s, no network
 python3 tools/eval_retrieval.py      # retrieval quality on the tuning set
 python3 tools/eval_retrieval.py --heldout
 python3 training/make_train_jsonl.py --check-only

@@ -62,7 +62,7 @@ Each question lists the passage that should answer it (or none, for off-topic qu
 
 ### 3.3 Software tests
 
-450 automated tests (about 37 s, no network, no GPU) cover: the prakriti test (59 questions), all 13 symptom flows
+471 automated tests (about 37 s, no network, no GPU) cover: the prakriti test (59 questions), all 13 symptom flows
 (including every warning-sign question), the router, name and age parsing, the safety layer (warning signs, self-harm, negation, dose and
 drug filters, in four languages), retrieval and tiers, the knowledge agent with a failing, slow and
 misbehaving model, translation failure, 4 languages, the bridge's HTTP routes, the training data, the notebook's prompt format,
@@ -70,7 +70,8 @@ and that the firmware source and the bridge agree on every header and route. Run
 
 Bugs the tests found and we fixed during this phase include: the model's dose and drug sentences passing the verifier;
 "metformin lena" being mistaken for a warning because it contains "na lena"; "delete my profile" being refused as
-off-topic; ages and diets being accepted as names; emergencies in Tamil and Telugu depending on a translation call; a
+off-topic; a typed Hinglish question with misspellings ("aswganda", "mughe halka bukhar hai") being
+refused or answered "I do not know" (now spell-repaired and routed to the fever flow); ages and diets being accepted as names; emergencies in Tamil and Telugu depending on a translation call; a
 "this season" question returning a generic passage; and "see a doctor" being trimmed away from a remedy answer.
 
 ### 3.4 Speed
@@ -164,7 +165,7 @@ Aacharya.ino  keychain firmware (ESP32-S3), with pins.h and config.example.h
 dist/         one-file Chrome installer for the firmware
 training/     fine-tuning data generator, train.jsonl, Colab notebook
 tools/        evaluation scripts
-tests/        450 tests and the two evaluation sets
+tests/        471 tests and the two evaluation sets
 docs/         ARCHITECTURE.md, REPORT.md, FEATURES.md
 ```
 

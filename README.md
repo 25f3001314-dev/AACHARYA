@@ -5,7 +5,7 @@ about daily routine (dinacharya), seasonal routine (ritucharya), food, yoga and 
 and **says where each answer comes from**. Built on IIT Bombay / BharatGen's open **AyurParam** model for the
 *AyushTech Innovate: National Open Ayurveda AI Challenge*.
 
-> **Status, honestly.** The brain (agents, retrieval, safety, languages) is built and covered by 450 automated tests.
+> **Status, honestly.** The brain (agents, retrieval, safety, languages) is built and covered by 471 automated tests.
 > The keychain firmware **compiles** but has **not yet been run on the real board together with the bridge**.
 > The corpus is 106 chapter-level summaries written for this project, all marked `verified: false`: **not reviewed by a
 > physician**. The "Hey Aacharya" wake word is **not built** (touch-to-talk). The fine-tune has **not been run**.
@@ -65,7 +65,7 @@ set `SARVAM_API_KEY`, and `AACHARYA_TOKEN` so that strangers cannot use your cre
 
 ```
 pip install pytest httpx
-python3 -m pytest tests -q                       # 450 tests, about 40 s, no network
+python3 -m pytest tests -q                       # 471 tests, about 40 s, no network
 python3 tools/eval_retrieval.py                  # tuning set (54 questions)
 python3 tools/eval_retrieval.py --heldout        # held-out set (34 questions, written before tuning)
 ```
@@ -76,8 +76,9 @@ question sets written by the authors; see [docs/REPORT.md](docs/REPORT.md) §3.2
 ## Fine-tuning (optional)
 
 `training/make_train_jsonl.py` generates `training/train.jsonl` (803 examples) from our own corpus, in the exact
-prompt format the system uses. `training/Aacharya_FineTune.ipynb` is a Colab notebook for it (free T4 GPU; add your
-Hugging Face token as the Colab secret `HF_TOKEN`; never paste it into the notebook). **It has not been run to
+prompt format the system uses. `training/Aacharya_FineTune.ipynb` is a Colab notebook for it and `training/Aacharya_FineTune_Kaggle.ipynb` the
+same for Kaggle (free T4 GPU; add your Hugging Face token, if needed, as the secret `HF_TOKEN`; never paste it into
+the notebook). **It has not been run to
 completion, so no improvement is claimed.** The system works without it.
 
 ## The keychain
@@ -170,7 +171,7 @@ Aacharya.ino      keychain firmware (with pins.h, config.example.h)
 dist/             one-file Chrome installer
 training/         fine-tuning data generator, train.jsonl, Colab notebook
 tools/            evaluation script, installer builder
-tests/            450 tests and the two evaluation sets
+tests/            471 tests and the two evaluation sets
 docs/             ARCHITECTURE.md, REPORT.md, FEATURES.md
 ```
 

@@ -9,6 +9,7 @@ Language agent: finds out which language the person is using, brings their words
 import re
 
 from ..phrases import ph
+from ..spelling import repair as repair_spelling
 from ..textutil import LANGS, clean_user_text, detect_lang, words
 from .base import FLOW_MODES, Agent, Turn
 
@@ -34,6 +35,9 @@ class LanguageAgent(Agent):
         turn.lang = lang
         turn.wlang = "hi" if lang == "hi" else "en"
         turn.wtext = turn.text
+        if lang in ("hi", "en"):
+            # typed Hinglish ("aswganda", "ayuved") is repaired for routing and retrieval only; turn.text stays as typed
+            turn.wtext = repair_spelling(turn.text, self._trigger_words())
         failed = False
         if lang in ("ta", "te") and turn.text:
             en = self.svc.sarvam.translate(turn.text, lang, "en")
@@ -42,6 +46,12 @@ class LanguageAgent(Agent):
         sess["lang"] = lang
         turn.log(self.name, "in", lang=lang, wlang=turn.wlang, translated=(lang in ("ta", "te") and not failed),
                  hint=turn.lang_hint or "")
+
+    def _trigger_words(self):
+        if not hasattr(self, "_trigger_cache"):
+            self._trigger_cache = tuple(sorted({t.lower() for f in self.content.flows.values() for t in f.get("triggers", [])
+                                                if t.isascii() and " " not in t and len(t) >= 4}))
+        return self._trigger_cache
 
     def _decide(self, text: str, hint, fallback: str, mid_flow: bool) -> str:
         if not text:

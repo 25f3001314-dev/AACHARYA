@@ -81,13 +81,17 @@ def test_nothing_the_retrieval_tests_use_is_in_the_training_questions(rows):
     assert not (held & {r["question"].strip().lower() for r in rows})
 
 
-def _notebook_code():
-    nb = json.load(open(os.path.join(ROOT, "training", "Aacharya_FineTune.ipynb"), encoding="utf-8"))
+NOTEBOOKS = ["Aacharya_FineTune.ipynb", "Aacharya_FineTune_Kaggle.ipynb"]      # Colab and Kaggle versions
+
+
+def _notebook_code(name=NOTEBOOKS[0]):
+    nb = json.load(open(os.path.join(ROOT, "training", name), encoding="utf-8"))
     return ["".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code"]
 
 
-def test_the_prompt_the_notebook_builds_is_the_prompt_the_server_builds(rows):
-    cells = _notebook_code()
+@pytest.mark.parametrize("name", NOTEBOOKS)
+def test_the_prompt_the_notebook_builds_is_the_prompt_the_server_builds(rows, name):
+    cells = _notebook_code(name)
     settings = next(c for c in cells if "SYSTEM_PROMPT = (" in c)
     ns = {}
     exec(settings[settings.index("SYSTEM_PROMPT = ("): settings.index("REPO_URL")], ns)
@@ -100,11 +104,12 @@ def test_the_prompt_the_notebook_builds_is_the_prompt_the_server_builds(rows):
         assert fns["build_messages"](r)[1] == {"role": "assistant", "content": r["answer"]}
 
 
-def test_the_notebook_code_is_valid_python_and_drops_long_examples_instead_of_cutting_them():
+@pytest.mark.parametrize("name", NOTEBOOKS)
+def test_the_notebook_code_is_valid_python_and_drops_long_examples_instead_of_cutting_them(name):
     import ast
-    for code in _notebook_code():
+    for code in _notebook_code(name):
         ast.parse("\n".join(l for l in code.split("\n") if not l.lstrip().startswith(("!", "%"))))
-    prompt_cell = next(c for c in _notebook_code() if "def encode" in c)
+    prompt_cell = next(c for c in _notebook_code(name) if "def encode" in c)
     assert "return None" in prompt_cell and "[:MAX_LEN]" not in prompt_cell
 
 
@@ -113,3 +118,13 @@ def test_the_committed_train_file_is_what_the_builder_makes():
     assert os.path.exists(path), "run: python3 training/make_train_jsonl.py"
     committed = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
     assert committed == mk.Builder(7).build()
+
+
+def test_the_kaggle_notebook_has_no_colab_or_drive_left_in_it():
+    nb = json.load(open(os.path.join(ROOT, "training", "Aacharya_FineTune_Kaggle.ipynb"), encoding="utf-8"))
+    code = "\n".join(_notebook_code(NOTEBOOKS[1]))
+    for bad in ("google.colab", "/content", "drive.mount", "MyDrive"):
+        assert bad not in code, bad
+    assert "kaggle_secrets" in code and "/kaggle/working" in code
+    assert "CUDA_VISIBLE_DEVICES" in code
+    assert nb["metadata"]["kernelspec"]["name"] == "python3"

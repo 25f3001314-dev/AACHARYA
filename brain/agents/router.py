@@ -13,6 +13,7 @@ from typing import List, Optional, Tuple
 
 from ..lexicon import has_domain_word
 from ..nlu import is_greeting, is_thanks_or_bye, parse_yesno
+from ..spelling import looks_romanised_hindi
 from ..textutil import words
 from .base import Agent, Turn
 
@@ -24,6 +25,7 @@ def _n(text: str) -> str:
 _FIRST_PERSON = {
     "मुझे", "मेरे", "मेरी", "मेरा", "मैं", "मै", "हमें", "हमारे", "हमारी", "मुझको", "हम", "बेटे", "बेटी", "बच्चे", "पापा", "मम्मी", "माँ", "पिताजी",
     "mujhe", "mere", "meri", "mera", "main", "mai", "i", "my", "me", "im", "ive", "myself", "we", "our", "mujhko", "hume", "humein",
+    "mughe", "muje", "mujhey", "mujhay", "mujko", "mjhe", "mjhko",                 # how people type "mujhe"
 }
 _FIRST_PERSON_PHRASES = ("i'm", "i've", "i am", "i have", "i feel", "i get", "हो रहा", "हो रही", "हो रहे", "लग रहा", "लग रही",
                          "आ रहा", "आ रही", "रहता है", "रहती है")
@@ -114,10 +116,37 @@ class Router(Agent):
         out.sort(key=lambda x: (-x[1], -x[2]))
         return out
 
+    def _nearest_to_speaker(self, text: str, hits):
+        """Several symptoms tie ("jukam mein ashwagandha ... mujhe bukhar hai"): the one the person says they have comes
+        right after "mujhe" / "I have", so prefer the tied flow whose trigger word is closest after that."""
+        if len(hits) < 2 or hits[0][1:] != hits[1][1:]:
+            return hits
+        t = _n(text)
+        fp = [m.start() for m in re.finditer(r"[a-z]+|[^\W\d_]+", t) if m.group(0) in _FIRST_PERSON and m.group(0) != "me"]
+        if not fp:
+            return hits
+        start = fp[0]
+        tied = [h for h in hits if h[1:] == hits[0][1:]]
+
+        def gap(h):
+            best = None
+            for trig in self._triggers.get(h[0], []):
+                if not trig:
+                    continue
+                m = re.search((r"(?<![a-z])" if trig.isascii() else "") + re.escape(trig), t[start:])
+                if m and (best is None or m.start() < best):
+                    best = m.start()
+            return best if best is not None else 10 ** 6
+
+        tied.sort(key=gap)
+        return tied + [h for h in hits if h not in tied]
+
     @staticmethod
     def first_person(text: str) -> bool:
         t = _n(text)
         toks = set(words(t))
+        if looks_romanised_hindi(t):
+            toks.discard("me")                 # "jukam me" means "in a cold", not "tell me"
         return bool(toks & _FIRST_PERSON) or any(p in t for p in _FIRST_PERSON_PHRASES)
 
     @staticmethod
@@ -133,6 +162,8 @@ class Router(Agent):
         n_words = len(words(turn.text))
         hits = self.flow_hits(both)
         fp, gq = self.first_person(both), self.general_question(both)
+        if fp:
+            hits = self._nearest_to_speaker(both, hits)
 
         # 1. commands that change the conversation or the stored data. "प्रकृति परीक्षण जारी रखो" contains the words of
         #    both "start the test" and "carry on with the test": when a test is paused, carrying on wins.
@@ -194,7 +225,8 @@ class Router(Agent):
 
     @staticmethod
     def _symptom_verb(t: str) -> bool:
-        return any(p in t for p in ("हो रहा", "हो रही", "लग रहा", "लग रही", "है मुझे", "i have", "i feel", "i've", "i am having", "मुझे"))
+        return any(p in t for p in ("हो रहा", "हो रही", "लग रहा", "लग रही", "है मुझे", "i have", "i feel", "i've", "i am having", "मुझे",
+                                      "mujhe ", "mughe ", "muje ", "mujko ", "mujhko ", "mjhe "))
 
     def interrupt(self, turn: Turn) -> Optional[dict]:
         """In the middle of a flow: is this a clear new request rather than an answer to our question?"""
