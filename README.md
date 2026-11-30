@@ -7,7 +7,7 @@ Ask by voice in Hindi or English. Aacharya suggests diet and lifestyle routines 
 
 Every answer is designed to pass a safety layer. Red-flag symptoms are referred to a doctor, and replies come with classical-text citations.
 
-> **Status: early prototype.** Only the hardware test firmware exists today. The voice pipeline, safety layer and citations are planned (see Roadmap).
+> **Status: early prototype.** The keychain firmware and the bridge server that connects it to AyurParam are written. They have not yet been tested together on real hardware. Classical-text citations are still planned (see Roadmap).
 
 ## What it does (target)
 
@@ -16,6 +16,45 @@ Every answer is designed to pass a safety layer. Red-flag symptoms are referred 
 - Safety layer: red-flag symptoms go to a doctor, not to a routine
 - Classical-text citation with every answer
 - Round display and touch pad on a keychain body
+
+## How the keychain talks to AyurParam
+
+The ESP32 is too small to run AyurParam or do speech recognition itself, so a small **bridge server** does the heavy work and keeps the API keys off the device.
+
+```
+ Keychain (ESP32-S3)                    Bridge server (bridge/server.py)
+ ───────────────────                    ───────────────────────────────
+ touch pad                              1. Sarvam speech-to-text (Hindi/English)
+ record 5 s of voice   ── WAV ──►       2. Safety check: red-flag symptoms
+                                           -> "see a doctor / call 108"
+                                        3. AyurParam (Hugging Face Space)
+                                        4. Keep the answer short (3 sentences)
+ play the answer       ◄── WAV ──       5. Sarvam text-to-speech, slightly slower
+ round display shows status
+```
+
+### Made for elderly users
+
+- **One touch to ask.** Touch the pad, wait for the beep, and speak. A big countdown (5, 4, 3...) shows how long is left.
+- **Short, slow answers.** The bridge cuts the answer to three sentences and speaks a little slower than normal.
+- **Hear it again.** Touch the pad within 8 seconds after an answer to hear it once more.
+- **Safety first.** Questions about chest pain, breathing trouble, fainting, bleeding, stroke or poisoning skip the model and say to see a doctor or call 108.
+- **Simple screen words:** "Chhuiye aur boliye" (touch and speak), "Soch raha hoon" (thinking), "Suniye" (listen).
+
+## Bridge server setup
+
+1. Get a Sarvam API key from [dashboard.sarvam.ai](https://dashboard.sarvam.ai).
+2. On a laptop on the same Wi-Fi as the keychain:
+   ```
+   cd bridge
+   pip install -r requirements.txt
+   export SARVAM_API_KEY=your_key      # Windows: set SARVAM_API_KEY=your_key
+   uvicorn server:app --host 0.0.0.0 --port 8000
+   ```
+3. Open `http://<laptop-ip>:8000/` in a browser. It should show `"ok": true`.
+4. Or deploy `bridge/` on Render as a web service (start command `uvicorn server:app --host 0.0.0.0 --port $PORT`) and set `SARVAM_API_KEY` in its Environment tab.
+
+Other settings are in `bridge/.env.example` (language, voice, speaking pace, optional Hugging Face token).
 
 ## Hardware
 
@@ -62,27 +101,39 @@ Every answer is designed to pass a safety layer. Red-flag symptoms are referred 
 
 1. Install Arduino IDE and the ESP32 board package **3.x**.
 2. Select board **ESP32S3 Dev Module** and enable **USB CDC On Boot**.
-3. Install the library **GFX Library for Arduino** from Library Manager.
-4. Put `pins.h` and `Aacharya.ino` in a folder named `Aacharya`.
-5. Upload. Touch the pad: the display shows the mic level and the speaker beeps.
+3. If your board has PSRAM, enable it under **Tools > PSRAM** (5-second recordings need it; without it the keychain records 3 seconds).
+4. Install the library **GFX Library for Arduino** from Library Manager.
+5. Put `pins.h`, `Aacharya.ino` and `config.example.h` in a folder named `Aacharya`.
+6. Copy `config.example.h` to `config.h` and fill in your Wi-Fi name, password and the bridge URL.
+7. Upload. The screen shows "Namaste", joins Wi-Fi, then "Chhuiye aur boliye". Touch the pad and ask a question.
 
 ## Project files
 
 ```
-Aacharya/
-  pins.h        pin map
-  Aacharya.ino  hardware test (display, touch, mic, speaker)
+Aacharya.ino          keychain firmware: touch, record, send, play
+pins.h                pin map
+config.example.h      Wi-Fi and bridge URL template (copy to config.h)
+bridge/
+  server.py           speech-to-text -> safety -> AyurParam -> text-to-speech
+  requirements.txt
+  .env.example        settings template
 ```
 
 ## Roadmap
 
 - [x] Wiring and pin map
 - [x] Hardware test firmware (untested on all boards)
-- [ ] Record voice and send it to the AyurParam backend
-- [ ] Speech to text and text to speech in Hindi and English
+- [x] Record voice and send it to the AyurParam backend (written, not yet tested on hardware)
+- [x] Speech to text and text to speech in Hindi and English via Sarvam (written, not yet tested end to end)
+- [x] Basic safety layer: red-flag symptoms get a doctor referral instead of an answer
 - [ ] Prakriti, season and time-of-day logic
-- [ ] Safety layer with doctor referral for red-flag symptoms
 - [ ] Classical-text retrieval and citations
+
+## Known limits
+
+- The keychain needs Wi-Fi and a running bridge server.
+- AyurParam runs on a free Hugging Face ZeroGPU Space with a small daily GPU quota. When it runs out, the keychain says "jawab nahi mil paaya" and the user should try later. Setting `HF_TOKEN` on the bridge uses your account's quota instead of the shared one.
+- The red-flag list is keyword-based. It catches common emergencies, not every one.
 
 ## Safety note
 
