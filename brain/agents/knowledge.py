@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor, TimeoutError as _Timeout
 from typing import List, Optional, Tuple
 
 from ..content import ritu_for
-from ..grounding import grounding_report
+from ..grounding import grounding_report, unknown_share, vocabulary
 from ..lexicon import canon_for, expand_query_tokens, has_domain_word
 from ..llm import GenRequest, strip_leaks
 from ..phrases import ph
@@ -61,6 +61,18 @@ def _language_ok(text: str, wl: str) -> bool:
     if dev + lat < 6:
         return True
     return (dev >= lat) if wl == "hi" else (lat >= dev)
+
+
+def drop_echoed_question(text: str, question: str) -> str:
+    """A model that has said its short answer sometimes goes on to repeat the person's question. If the last sentence is a
+    question made (mostly) of the words already in the question, it is dropped."""
+    sents = sentences(text)
+    if len(sents) > 1 and sents[-1].rstrip().endswith("?"):
+        last = set(words(sents[-1]))
+        asked = set(words(question or ""))
+        if last and len(last & asked) / len(last) >= 0.6:
+            return " ".join(sents[:-1])
+    return text
 
 
 class LLMGuard:
@@ -179,10 +191,37 @@ class KnowledgeAgent(Agent):
             if g["score"] < self.settings.min_grounding:
                 rep["reason"] = "not_grounded"
                 return "", rep
+            u = unknown_share(text, sources, self._vocab())
+            rep["unknown"] = round(u, 3)
+            if u > self.settings.max_unknown:
+                rep["reason"] = "garbled"
+                return "", rep
+        text = drop_echoed_question(text, f"{getattr(turn, 'text', '')} {getattr(turn, 'wtext', '')}")
         sents = sentences(text)
         if len(sents) > 4:
             text = " ".join(sents[:4])
         return text, rep
+
+    def _vocab(self):
+        """The words our own texts are made of, built once."""
+        if not hasattr(self, "_vocab_cache"):
+            texts = []
+            for p in self.svc.retriever.passages:
+                texts += [p.text_for("hi"), p.text_for("en")]
+
+            def walk(o):
+                if isinstance(o, str):
+                    texts.append(o)
+                elif isinstance(o, dict):
+                    for v in o.values():
+                        walk(v)
+                elif isinstance(o, (list, tuple)):
+                    for v in o:
+                        walk(v)
+            for attr in ("flows", "yoga", "prakriti_labels"):
+                walk(getattr(self.content, attr, {}))
+            self._vocab_cache = vocabulary(texts)
+        return self._vocab_cache
 
     # ------------------------------------------------------------------ the whole answer
     def in_scope(self, turn: Turn) -> bool:

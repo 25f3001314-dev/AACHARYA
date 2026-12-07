@@ -245,3 +245,14 @@ def test_the_repetition_penalty_is_off_by_default_and_reaches_the_server(monkeyp
     OpenAICompatLLM("http://x/v1", repeat_penalty=s.repeat_penalty).generate(req)
     OpenAICompatLLM("http://x/v1", repeat_penalty=1.2).generate(req)
     assert [b["repeat_penalty"] for b in sent] == [1.0, 1.2]
+
+
+def test_a_model_that_repeats_the_question_after_its_answer_is_trimmed():
+    from brain.agents.knowledge import drop_echoed_question
+
+    q = "वात दोष के गुण क्या हैं?"
+    assert drop_echoed_question("वात रूखा, हल्का और ठंडा होता है। वात दोष के गुण क्या हैं?", q) == "वात रूखा, हल्का और ठंडा होता है।"
+    assert drop_echoed_question("वात रूखा होता है।", q) == "वात रूखा होता है।"
+    only = "वात दोष के गुण क्या हैं?"
+    assert drop_echoed_question(only, q) == only                      # nothing else to say: leave it
+    assert drop_echoed_question("यह ठीक है। क्या आप डॉक्टर से मिले हैं?", q).endswith("मिले हैं?")   # a different question stays

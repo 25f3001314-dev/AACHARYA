@@ -172,7 +172,7 @@ Short answers in the middle of a flow ("haan", "no") keep the flow's language.
 ## 7. How to check the claims
 
 ```
-python3 -m pytest tests -q           # 487 tests, about 30 s, no network
+python3 -m pytest tests -q           # 488 tests, about 30 s, no network
 python3 tools/eval_retrieval.py      # retrieval quality on the tuning set
 python3 tools/eval_retrieval.py --heldout
 python3 training/make_train_jsonl.py --check-only

@@ -62,7 +62,7 @@ Each question lists the passage that should answer it (or none, for off-topic qu
 
 ### 3.3 Software tests
 
-487 automated tests (about 37 s, no network, no GPU) cover: the prakriti test (59 questions), all 13 symptom flows
+488 automated tests (about 37 s, no network, no GPU) cover: the prakriti test (59 questions), all 13 symptom flows
 (including every warning-sign question), the router, name and age parsing, the safety layer (warning signs, self-harm, negation, dose and
 drug filters, in four languages), retrieval and tiers, the knowledge agent with a failing, slow and
 misbehaving model, translation failure, 4 languages, the bridge's HTTP routes, the training data, the notebook's prompt format,
@@ -259,7 +259,7 @@ Aacharya.ino  keychain firmware (ESP32-S3), with pins.h and config.example.h
 dist/         one-file Chrome installer for the firmware
 training/     fine-tuning data generator, train.jsonl, Colab notebook
 tools/        evaluation scripts
-tests/        487 tests and the two evaluation sets
+tests/        488 tests and the two evaluation sets
 docs/         ARCHITECTURE.md, REPORT.md, FEATURES.md
 ```
 
