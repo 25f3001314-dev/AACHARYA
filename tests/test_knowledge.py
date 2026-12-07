@@ -172,3 +172,76 @@ def test_a_vegetarian_never_gets_a_meat_passage_even_when_it_matches_best(talk):
         r = ask(b, q, "kv")
         assert not has_nonveg(r.text), (q, r.text)
         assert all("nonveg" not in c.get("tags", []) for c in r.citations)
+
+
+# ---- a fine-tuned model that copies "almost right" (real answers from the Kaggle run, 30 Nov 2026)
+GARBLED = [
+    "छह रस होते हैं: मधुराम्लकटूतिक्तरसायनवृद्धीशामिष्णुकण्टकारी। ये शरीर के लिए आवश्यक पोषण प्रदान करते हैं।",
+    "जलन और गरामी वाली खुजिली (पित्तातिसार)? घरेलू उपचार: ठंडे water.",
+    "पानी की कमी या भुख से स head ache.घरेलू उपाये: एक गिलोस पानी धेरिसे पियेँ। अगर सूर्या दर्दा रोज़ या बाराबर-बराबर रहे तो डॉक्टर को दिखाएँ।",
+    "चिंता और बेchariya (वात-pradhana). घरेलू उपचार: नियमित टाइम पर भोजन, नींद और कार्य की दिनचर्य रखें।",
+]
+SOURCE = ("छह रस हैं: मधुर (मीठा), अम्ल (खट्टा), लवण (नमकीन), कटु (तीखा), तिक्त (कड़वा) और कषाय (कसैला)। जलन और गरमी वाली खुजली (पित्त)। "
+          "घरेलू उपाय: ठंडे पानी से नहाएँ। पानी की कमी या भूख से सिरदर्द। घरेलू उपाय: एक गिलास पानी धीरे-धीरे पिएँ। "
+          "चिंता और बेचैनी (वात-प्रधान)। घरेलू उपाय: नियमित समय पर भोजन, नींद और काम। अगर रोज़ या बार-बार रहे तो डॉक्टर को दिखाएँ।")
+
+
+class _Turn:
+    wlang = "hi"
+
+
+def _knowledge(b):
+    return b.knowledge
+
+
+import pytest  # noqa: E402
+
+
+@pytest.mark.parametrize("answer", GARBLED)
+def test_a_garbled_copy_of_the_source_is_not_spoken(answer):
+    text, rep = _knowledge(make_brain()).verify(_Turn(), answer, [SOURCE], "strong")
+    assert text == "" and rep["reason"] in ("garbled", "not_grounded", "wrong_language"), rep
+
+
+def test_the_clean_sentences_of_the_sources_themselves_are_never_called_garbled():
+    b = make_brain()
+    k = _knowledge(b)
+    n = 0
+    for p in b.svc.retriever.passages:
+        for lang in ("hi", "en"):
+            t = " ".join(sentences(p.text_for(lang))[:3])
+            wl = "hi" if lang == "hi" else "en"
+            text, rep = k.verify(type("T", (), {"wlang": wl})(), t, [p.text_for(lang)], "strong")
+            assert rep.get("reason") != "garbled", (p.id, lang, rep)
+            n += 1
+    assert n >= 200
+
+
+def test_a_garbled_model_answer_is_replaced_by_the_passage_in_a_real_turn():
+    bad = "छह रस होते हैं: मधुराम्लकटूतिक्तरसायनवृद्धीशामिष्णुकण्टकारी। ये शरीर के लिए आवश्यक पोषण प्रदान करते हैं।"
+    r = ask(make_brain(llm=FakeLLM(answer=lambda req: bad)), "छह रस कौन से होते हैं")
+    assert "मधुराम्लकटू" not in r.text
+    verifier = next(s for s in r.trace if s["agent"] == "verifier")
+    assert verifier.get("reason") in ("garbled", "not_grounded")
+
+
+# The repetition penalty pushes the model off words that are in its prompt, and the sources are in its prompt:
+# it made the tuned model write 114 for 112. It is off by default and the setting reaches the server.
+def test_the_repetition_penalty_is_off_by_default_and_reaches_the_server(monkeypatch):
+    import requests
+    from brain.config import Settings
+    from brain.llm import GenRequest, OpenAICompatLLM
+
+    sent = []
+
+    class _R:
+        def raise_for_status(self): pass
+        def json(self): return {"choices": [{"message": {"content": "ठीक है"}}]}
+
+    monkeypatch.setattr(requests, "post", lambda url, **kw: (sent.append(kw["json"]), _R())[1])
+    s = Settings(data_dir=__import__("conftest").DATA, db_path=":memory:", llm_backend="extractive", sarvam_key="")
+    assert s.repeat_penalty == 1.0 and s.no_repeat_ngram == 0
+    req = GenRequest(question="q", context="", sources=[], lang="hi", max_new_tokens=20)
+    OpenAICompatLLM("http://x/v1", repeat_penalty=s.repeat_penalty).generate(req)
+    OpenAICompatLLM("http://x/v1", repeat_penalty=1.2).generate(req)
+    assert [b["repeat_penalty"] for b in sent] == [1.0, 1.2]

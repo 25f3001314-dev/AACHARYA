@@ -5,10 +5,10 @@ about daily routine (dinacharya), seasonal routine (ritucharya), food, yoga and 
 and **says where each answer comes from**. Built on IIT Bombay / BharatGen's open **AyurParam** model for the
 *AyushTech Innovate: National Open Ayurveda AI Challenge*.
 
-> **Status, honestly.** The brain (agents, retrieval, safety, languages) is built and covered by 471 automated tests.
+> **Status, honestly.** The brain (agents, retrieval, safety, languages) is built and covered by 487 automated tests.
 > The keychain firmware **compiles** but has **not yet been run on the real board together with the bridge**.
 > The corpus is 106 chapter-level summaries written for this project, all marked `verified: false`: **not reviewed by a
-> physician**. The "Hey Aacharya" wake word is **not built** (touch-to-talk). The fine-tune has **not been run**.
+> physician**. The "Hey Aacharya" wake word is **not built** (touch-to-talk). A fine-tune was made and tested on 83 held-out questions (80 right once decoded correctly) but is **not yet deployed**; see the report.
 > Aacharya is not a medical device. See [docs/REPORT.md](docs/REPORT.md) §9.
 
 ## Read these
@@ -65,7 +65,7 @@ set `SARVAM_API_KEY`, and `AACHARYA_TOKEN` so that strangers cannot use your cre
 
 ```
 pip install pytest httpx
-python3 -m pytest tests -q                       # 471 tests, about 40 s, no network
+python3 -m pytest tests -q                       # 487 tests, about 40 s, no network
 python3 tools/eval_retrieval.py                  # tuning set (54 questions)
 python3 tools/eval_retrieval.py --heldout        # held-out set (34 questions, written before tuning)
 ```
@@ -78,8 +78,11 @@ question sets written by the authors; see [docs/REPORT.md](docs/REPORT.md) §3.2
 `training/make_train_jsonl.py` generates `training/train.jsonl` (803 examples) from our own corpus, in the exact
 prompt format the system uses. `training/Aacharya_FineTune.ipynb` is a Colab notebook for it and `training/Aacharya_FineTune_Kaggle.ipynb` the
 same for Kaggle (free T4 GPU; add your Hugging Face token, if needed, as the secret `HF_TOKEN`; never paste it into
-the notebook). **It has not been run to
-completion, so no improvement is claimed.** The system works without it.
+the notebook; AyurParam is a gated model, so your Hugging Face account must have been granted access).
+**Results (held-out 83 questions): with the repetition penalty on, 63 right and garbled Hindi; with it off (same adapter), 80 right, clean Hindi and all four emergency numbers correct. It is promising but not yet deployed** (it still has to be merged and served); the verifier and the rule layers do not depend on it.
+Details and numbers: [docs/REPORT.md](docs/REPORT.md) §7. The adapter's `adapter_config.json` stores the base model as a
+local path; change `base_model_name_or_path` to `bharatgenai/AyurParam` before loading it elsewhere. The system works
+without it.
 
 ## The keychain
 
@@ -171,7 +174,7 @@ Aacharya.ino      keychain firmware (with pins.h, config.example.h)
 dist/             one-file Chrome installer
 training/         fine-tuning data generator, train.jsonl, Colab notebook
 tools/            evaluation script, installer builder
-tests/            471 tests and the two evaluation sets
+tests/            487 tests and the two evaluation sets
 docs/             ARCHITECTURE.md, REPORT.md, FEATURES.md
 ```
 

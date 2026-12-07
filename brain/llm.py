@@ -97,8 +97,9 @@ class SpaceLLM:
 class OpenAICompatLLM:
     name = "ayurparam-gguf"
 
-    def __init__(self, base_url: str, model: str = "aacharya", key: str = "", timeout: int = 120):
+    def __init__(self, base_url: str, model: str = "aacharya", key: str = "", timeout: int = 120, repeat_penalty: float = 1.0):
         self.base, self.model, self.key, self.timeout = base_url.rstrip("/"), model, key, timeout
+        self.repeat_penalty = repeat_penalty
 
     def generate(self, req: GenRequest) -> str:
         import requests
@@ -111,7 +112,7 @@ class OpenAICompatLLM:
             "messages": [{"role": "user", "content": req.message}],
             "max_tokens": req.max_new_tokens,
             "temperature": 0.2,
-            "repeat_penalty": 1.15,       # llama.cpp name; servers that do not know it ignore it
+            "repeat_penalty": self.repeat_penalty,   # llama.cpp name; sent explicitly because some servers default to 1.1
             "stream": False,
         }
         r = requests.post(f"{self.base}/chat/completions", headers=headers, json=body, timeout=self.timeout)
@@ -122,8 +123,9 @@ class OpenAICompatLLM:
 class TransformersLLM:
     name = "ayurparam-local"
 
-    def __init__(self, model_name: str, hf_token: str = ""):
+    def __init__(self, model_name: str, hf_token: str = "", repeat_penalty: float = 1.0, no_repeat_ngram: int = 0):
         import torch
+        self.repeat_penalty, self.no_repeat_ngram = repeat_penalty, no_repeat_ngram
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
         self.torch = torch
@@ -139,8 +141,8 @@ class TransformersLLM:
         ids = self.tok(prompt, return_tensors="pt", add_special_tokens=False).to(self.model.device)
         ids.pop("token_type_ids", None)
         with self.torch.no_grad():
-            out = self.model.generate(**ids, max_new_tokens=req.max_new_tokens, do_sample=False, repetition_penalty=1.15,
-                                      no_repeat_ngram_size=4, eos_token_id=[3, 256005], use_cache=False)
+            out = self.model.generate(**ids, max_new_tokens=req.max_new_tokens, do_sample=False, repetition_penalty=self.repeat_penalty,
+                                      no_repeat_ngram_size=self.no_repeat_ngram, eos_token_id=[3, 256005], use_cache=False)
         raw = self.tok.decode(out[0][ids["input_ids"].shape[1]:], skip_special_tokens=False)
         return strip_leaks(extract_response(raw))
 
@@ -153,9 +155,10 @@ def make_llm(settings):
     if mode == "openai":
         if not settings.llm_url:
             raise ValueError("AACHARYA_LLM=openai needs AACHARYA_LLM_URL")
-        return OpenAICompatLLM(settings.llm_url, settings.llm_model, settings.llm_key, settings.llm_timeout)
+        return OpenAICompatLLM(settings.llm_url, settings.llm_model, settings.llm_key, settings.llm_timeout,
+                               settings.repeat_penalty)
     if mode == "space":
         return SpaceLLM(settings.space_api, settings.hf_token, settings.llm_timeout)
     if mode == "transformers":
-        return TransformersLLM(settings.model_name, settings.hf_token)
+        return TransformersLLM(settings.model_name, settings.hf_token, settings.repeat_penalty, settings.no_repeat_ngram)
     return ExtractiveLLM()

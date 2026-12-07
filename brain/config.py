@@ -29,6 +29,10 @@ class Settings:
         self.model_name = env("AYURPARAM_MODEL", "bharatgenai/AyurParam")
         self.hf_token = env("HF_TOKEN", "")
         self.llm_timeout = int(env("AACHARYA_LLM_TIMEOUT", "120"))
+        # Repetition penalties push the model away from words already in its prompt, and the sources are in its prompt:
+        # with 1.15-1.2 the tuned model wrote 114 for 112 and garbled copied Hindi (see docs/REPORT.md). Off by default.
+        self.repeat_penalty = float(env("AACHARYA_REPEAT_PENALTY", "1.0"))
+        self.no_repeat_ngram = int(env("AACHARYA_NO_REPEAT_NGRAM", "0"))
         self.llm_deadline = float(env("AACHARYA_LLM_DEADLINE", "40"))     # seconds a person waits for the model before the passage is spoken instead
         self.llm_cooldown = float(env("AACHARYA_LLM_COOLDOWN", "60"))     # after a model failure, do not call it again for this long
 
@@ -51,6 +55,7 @@ class Settings:
         self.min_coverage = float(env("AACHARYA_MIN_COVERAGE", "0.20"))      # below this: no usable source
         self.strong_coverage = float(env("AACHARYA_STRONG_COVERAGE", "0.34"))  # above this: confident, cited answer
         self.min_grounding = float(env("AACHARYA_MIN_GROUNDING", "0.30"))
+        self.max_unknown = float(env("AACHARYA_MAX_UNKNOWN", "0.25"))      # share of words not found in sources or our own text before an answer is called garbled
         self.dense_model = env("AACHARYA_DENSE_MODEL", "")
 
         # Which classical-source passages may be spoken: "all" or "reviewed" (only passages marked reviewed)

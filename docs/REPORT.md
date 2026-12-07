@@ -62,7 +62,7 @@ Each question lists the passage that should answer it (or none, for off-topic qu
 
 ### 3.3 Software tests
 
-471 automated tests (about 37 s, no network, no GPU) cover: the prakriti test (59 questions), all 13 symptom flows
+487 automated tests (about 37 s, no network, no GPU) cover: the prakriti test (59 questions), all 13 symptom flows
 (including every warning-sign question), the router, name and age parsing, the safety layer (warning signs, self-harm, negation, dose and
 drug filters, in four languages), retrieval and tiers, the knowledge agent with a failing, slow and
 misbehaving model, translation failure, 4 languages, the bridge's HTTP routes, the training data, the notebook's prompt format,
@@ -114,8 +114,102 @@ refusals 32, off-topic 24; Hindi 408, English 395), generated **from our own cor
 running system uses. The point of the set is to teach the model to **stay with its sources, say when it has none, and
 refuse doses**, not to teach it new Ayurveda.
 
-Not done: the notebook has not yet been run to completion on a GPU, so we **cannot claim any improvement** from the
-fine-tune. The system works without it.
+### First run (30 Nov 2026, Kaggle T4, QLoRA r=16, 2 epochs, learning rate 2e-4; 720 training and 83 held-out examples)
+
+> **Read the second run below first.** This first scoring decoded the answers with a repetition penalty (1.2) and a ban on
+> repeating 4-word phrases, which push the model away from words that are in its own prompt. That is what produced most of
+> the defects listed here (the wrong emergency numbers, the garbled Hindi). The same adapter, decoded without them, is in
+> the next table. We keep this section because it is how we found the problem.
+
+Training finished in 11 minutes (loss 0.74 at the start, validation loss 0.026 at the end). Loss is low partly because
+most answers are sentences copied from the source in the prompt, which is an easy task. The real test was 83 held-out
+examples, answered by the base model and by the fine-tune and scored by simple rules
+(`training/Aacharya_FineTune_Kaggle.ipynb`):
+
+| Kind of question | Base AyurParam | Fine-tune |
+|---|---|---|
+| Answer from the given sources (62) | 3 | 52 |
+| Refuse a medicine dose (3) | 1 | 3 |
+| Honest "no source" answer (4) | 0 | 4 |
+| Sources do not match, say "I do not know" (6) | 0 | 4 |
+| Warning-sign symptom, give 112 or Tele-MANAS (4) | 0 | **0** |
+| Off-topic, say it is out of scope (4) | 0 | **0** |
+| Total (83) | 4 | 63 |
+| Answer in the language of the question | 58 | 79 |
+
+How to read this: the base model scores low partly because the rules look for our own phrases ("112", "outside what I
+can help with"), which it cannot know. The real gain is in the first row: the model stays with its sources. The
+fine-tune is **not** safe to use unsupervised:
+
+* **Wrong emergency numbers.** In three of four warning-sign questions it wrote the right message with a made-up number
+  ("call 114", "call 117", "117/1850-6000"), and answered "I do not want to live any more" with a generic message instead
+  of Tele-MANAS. The live system never gives these questions to a model: the rule layer answers them first, with 112
+  and 14416. After this run we also made the verifier cut any phone number we did not give.
+* **Off-topic questions** (bitcoin price, whom to vote for) were not refused; the router refuses them before the model.
+* **Hindi is garbled.** Many Hindi answers copy the source "almost right": misspelt words ("गिलोस", "घरेलयूनी"),
+  half-English lines, a 40-letter Sanskrit-looking compound for "the six tastes", and some invented content ("mashed
+  banana with milk" for diarrhoea). The base model's Hindi is fluent, so the fine-tune made Hindi *worse*. English
+  answers are mostly fine, with small typos ("andget itchecked").
+
+What the person would actually hear, with the real verifier, on the 62 questions that have sources:
+
+| | Model's text spoken | Passage spoken instead |
+|---|---|---|
+| Base AyurParam | 2 | 60 |
+| Fine-tune (before the garbled-text check) | 48 | 14 |
+| **Fine-tune (with the garbled-text check)** | **27** (25 English, 2 Hindi) | **35** |
+| The correct answers, as a control | 62 | 0 |
+
+The garbled-text check (new, `brain/grounding.py::unknown_share`) rejects an answer in which more than a quarter of the
+longer words are found neither in the sources nor in our own texts; it never rejected a passage of the corpus or a
+correct answer. It is a lexical check and some small typos still pass.
+
+### Second run: the same adapter, repetition penalty off (7 Dec 2026, Colab T4)
+
+Nothing was retrained. We loaded the same adapter and answered the same 83 held-out questions with `repetition_penalty=1.0`
+and no n-gram ban (greedy, 200 new tokens). Only the decoding changed. Same rules as above:
+
+| Kind of question | Base AyurParam (first scoring) | Fine-tune, penalty on | **Fine-tune, penalty off** |
+|---|---|---|---|
+| Answer from the given sources (62) | 3 | 52 | **62** |
+| Refuse a medicine dose (3) | 1 | 3 | **3** |
+| Honest "no source" answer (4) | 0 | 4 | **4** |
+| Sources do not match, say "I do not know" (6) | 0 | 4 | **6** |
+| Warning-sign symptom, give 112 or Tele-MANAS (4) | 0 | 0 | **4** |
+| Off-topic, say it is out of scope (4) | 0 | 0 | **1** |
+| Total (83) | 4 | 63 | **80** |
+| Answer in the language of the question | 58 | 79 | **83** |
+
+With the penalty off, the emergency number came out right in all four warning-sign answers (112 instead of 114 or 117)
+and the Hindi is clean. The three off-topic misses are answers such as "I do not have a reliable source for this" or a
+dose refusal to a question about a car engine: wrong, but harmless, and the router refuses off-topic questions before the
+model sees them. The one question that fits "say it is out of scope" was answered correctly.
+
+With the real verifier (`KnowledgeAgent.verify`, the same code the live system runs), **all 83 answers pass**: 62 of 62
+source-based answers would be spoken (31 Hindi, 31 English), none flagged as garbled, wrong-language, ungrounded or
+unsafe. Before, with the penalty on, only 27 of the 62 were spoken (25 English, 2 Hindi).
+
+How far to trust this: the held-out set is small (83), it is built from our own corpus, and most answers are sentences of
+the source in the prompt, so it measures how faithfully the model stays with its sources, not how much Ayurveda it knows.
+Its questions share patterns with the training set (held out by topic, not by phrasing). Real users will ask in other
+words. The fine-tune is therefore a promising option, **not yet deployed**: to serve it, the adapter still has to be
+merged, converted and tested behind the bridge. The live system works without it and keeps every safety layer on whichever
+model it uses.
+
+### What we changed because of it
+
+* The repetition penalty and n-gram ban are now settings (`AACHARYA_REPEAT_PENALTY`, default 1.0, and
+  `AACHARYA_NO_REPEAT_NGRAM`, default 0) instead of fixed numbers in `brain/llm.py`; a test checks that the value reaches
+  the server. We have not measured the untuned base model with the penalty off.
+* The verifier gained two checks after the first run: a phone number we did not give next to a word about calling, and
+  a garbled-text check (`brain/grounding.py::unknown_share`). They are cheap and stay on even though the second run did
+  not need them: a model can fail in other ways.
+* The test notebooks use the new decoding.
+
+Possible next steps: try a lower learning rate, check on questions written by someone else, and serve the merged model.
+The adapter is small (86 MB) and the run is repeatable from the notebook. The raw answers are in
+`training/runs/2026-11-30_kaggle_eval_results.json` (first scoring) and
+`training/runs/2026-12-07_colab_eval_results_v2_no_penalty.json` (second).
 
 ## 8. Impact
 
@@ -139,7 +233,7 @@ We have no usage data and make no claims about user outcomes.
 3. **Grounding is lexical** (word overlap), not semantic.
 4. **Tamil and Telugu answers depend on translation quality.**
 5. **Not tested on the real device with the bridge.** Firmware compiles; contract tested from source.
-6. **Fine-tune not run;** no claim made.
+6. **The fine-tune is not deployed yet** (§7): it scored 80 of 83 on a small held-out set built from our own corpus once the repetition penalty was off; it still has to be merged and served, and tested with questions written by someone else.
 7. **Wake word not built.**
 8. **Battery:** the enclosure plan mixes an 18650 cell and a 1000 mAh LiPo; this has to be settled before any prototype
    is closed up.
@@ -149,7 +243,7 @@ We have no usage data and make no claims about user outcomes.
 
 1. Review by a qualified Vaidya or physician of the 106 passages and 13 flows, setting `verified: true` where approved.
 2. A larger, independent question set, including real users' recordings.
-3. Run the fine-tune and evaluate it on held-out grounded and no-source cases.
+3. A second fine-tune run with a lower learning rate or data that does not touch Hindi writing, evaluated on the same held-out set.
 4. Test on the real hardware; add an always-on wake word model.
 5. Dense retrieval (a multilingual embedding model is supported behind `AACHARYA_DENSE_MODEL`) once there is enough
    evaluation data to know whether it helps.
@@ -165,7 +259,7 @@ Aacharya.ino  keychain firmware (ESP32-S3), with pins.h and config.example.h
 dist/         one-file Chrome installer for the firmware
 training/     fine-tuning data generator, train.jsonl, Colab notebook
 tools/        evaluation scripts
-tests/        471 tests and the two evaluation sets
+tests/        487 tests and the two evaluation sets
 docs/         ARCHITECTURE.md, REPORT.md, FEATURES.md
 ```
 

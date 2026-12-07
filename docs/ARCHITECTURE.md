@@ -110,6 +110,8 @@ question, from the sources, never to give a dose, and to say plainly when it doe
 | a **named drug** (metformin, insulin, paracetamol, antibiotics…) unless the sentence is a warning ("do not take… without a doctor") | that sentence is cut |
 | a **definite diagnosis** ("you have diabetes") unless conditional | that sentence is cut |
 | grounding score below 0.30 (share of the answer's content words found in the sources) | the passage is spoken instead |
+| **garbled text**: more than 25% of the longer words are in neither the sources nor our own texts (misspelt Hindi, glued words, invented compounds) | the passage is spoken instead |
+| a **phone number we did not give** next to a word about calling (only 112, 108, 102, 100, 101, 1098, 14416 are allowed) | that sentence is cut |
 | more than 4 sentences | cut to 4 |
 
 When the passage is spoken instead of the model's text it is trimmed to full sentences, and **a sentence that sends the
@@ -165,12 +167,12 @@ Short answers in the middle of a flow ("haan", "no") keep the flow's language.
 * **Wake word "Hey Aacharya" is not built.** The keychain uses touch-to-talk; it needs an always-on keyword model.
 * **The firmware has been compiled, not yet run together with the hardware and the bridge.** The contract between
   them is tested from the source (`tests/test_firmware_contract.py`).
-* **The fine-tune has not been run on a GPU yet**; the training data and notebook are ready (`training/`).
+* **The fine-tune is not deployed yet.** Decoded without a repetition penalty it answered 80 of 83 held-out questions correctly (first scoring, with the penalty: 63, garbled Hindi), but it still has to be merged, converted and served, and the test set is small and built from our own corpus. The system speaks the verified passage, or the model's answer once the verifier accepts it. See `docs/REPORT.md` §7.
 
 ## 7. How to check the claims
 
 ```
-python3 -m pytest tests -q           # 471 tests, about 30 s, no network
+python3 -m pytest tests -q           # 487 tests, about 30 s, no network
 python3 tools/eval_retrieval.py      # retrieval quality on the tuning set
 python3 tools/eval_retrieval.py --heldout
 python3 training/make_train_jsonl.py --check-only
