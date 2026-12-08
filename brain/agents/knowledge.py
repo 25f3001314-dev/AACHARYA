@@ -25,7 +25,7 @@ from ..llm import GenRequest, strip_leaks
 from ..phrases import ph
 from ..prompt import join_context, source_budget
 from ..retrieval import Hit, tier_for
-from ..safety import has_nonveg, output_problems, strip_unsafe_sentences
+from ..safety import detect_red_flag, has_nonveg, out_of_scope, output_problems, strip_unsafe_sentences
 from ..textutil import extract_answer, sentences, words
 from .base import Agent, Turn
 
@@ -164,7 +164,14 @@ class KnowledgeAgent(Agent):
         text, status = self.svc.llm_guard.generate(req)
         turn.log("generator", "llm", backend=self.svc.llm_guard.name, status=status, ms=int((time.perf_counter() - t0) * 1000),
                  sources=len(sources))
-        return strip_leaks(text), status, sources
+        text = strip_leaks(text)
+        enh = self.svc.enhancer
+        if status != "ok" and sources and self.svc.llm_guard.is_model and enh and enh.active("fallback"):
+            alt = strip_leaks(enh.fallback_answer(turn, sources, self.content.profile_context(turn.profile, turn.now, wl)))
+            if alt:
+                turn.meta["generator"] = "gemini-fallback"
+                text, status = alt, "ok"
+        return text, status, sources
 
     def verify(self, turn: Turn, text: str, sources: List[str], tier: str) -> Tuple[str, dict]:
         """Returns (answer or '' if it must be replaced by the passage, report)."""
@@ -239,6 +246,9 @@ class KnowledgeAgent(Agent):
         wl = turn.wlang
         hits, tier, info = self.retrieve(turn, flow_hint)
         turn.log("retriever", "search", mode=self.svc.retriever.mode, **info)
+        hits, tier = self._understood(turn, flow_hint, hits, tier)
+        if turn.done:                                   # Gemini recognised small talk (what can you do, thanks) that the word lists missed
+            return
         if tier == "none" and not self.in_scope(turn):
             turn.log(self.name, "refuse", reason="out_of_scope")
             return turn.say(ph("out_of_scope", wl), kind="refusal_scope")
@@ -254,6 +264,11 @@ class KnowledgeAgent(Agent):
                 answer = text                      # general knowledge from the model, no passage to ground it on
             else:
                 return turn.say(ph("dont_know", wl), kind="answer_general")
+
+        enh = self.svc.enhancer
+        if answer and enh and enh.active("polish") and turn.meta.get("generator") != "gemini-fallback":
+            answer, prep = enh.polish(turn, answer, sources)
+            turn.log("gemini", "polish", **prep)
 
         used = [h.passage for h in hits] if tier in ("strong", "weak") else []
         for h in hits if used else []:
@@ -282,6 +297,34 @@ class KnowledgeAgent(Agent):
         kind = {"strong": "answer", "weak": "answer_weak", "none": "answer_general"}[tier]
         turn.say(" ".join(parts), kind=kind)
         turn.meta["extractive"] = extractive
+        turn.session["last_q"] = (turn.wtext or turn.text or "")[:200]       # for "और सुबह?"-type follow-ups
+
+    def _understood(self, turn: Turn, flow_hint, hits, tier):
+        """Gemini may turn a short follow-up into a full question, or recognise a health question that the word lists missed.
+        Its question is used only for searching, and only after the safety rules have looked at it too."""
+        enh = self.svc.enhancer
+        if not (enh and enh.active("understand")) or self.in_scope(turn):
+            return hits, tier
+        last = turn.session.get("last_q", "")
+        follow = bool(last) and len(words(turn.wtext or turn.text)) <= 4
+        if tier == "strong" and not follow:
+            return hits, tier
+        u = enh.understand(turn, turn.wtext or turn.text, last if follow else "")
+        if u and u.get("kind") in ("help", "thanks", "greeting") and tier != "strong":
+            key = {"help": "help", "thanks": "thanks", "greeting": "how_help"}[u["kind"]]
+            turn.say(ph(key, turn.wlang), kind="help" if key == "help" else "smalltalk", next="listen" if key == "how_help" else "idle")
+            return hits, tier
+        if not u or not u["on_topic"]:
+            return hits, tier
+        q = u["question"]
+        if detect_red_flag(q) or out_of_scope(q):
+            turn.log(self.name, "understand_rejected", reason="safety")
+            return hits, tier
+        turn.meta["asked_as"] = turn.wtext
+        turn.wtext = q
+        hits2, tier2, info2 = self.retrieve(turn, flow_hint)
+        turn.log("retriever", "search_again", mode=self.svc.retriever.mode, **info2)
+        return hits2, tier2
 
     def _prakriti_tip(self, turn: Turn, used, answer: str) -> str:
         label = turn.profile.get("prakriti")

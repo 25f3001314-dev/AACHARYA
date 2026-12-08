@@ -37,7 +37,10 @@ from .agents.symptom import SymptomAgent
 from .agents.yoga import YogaAgent
 from .config import Settings
 from .content import Content, load_passages, local_now, ritu_for
+from .enhance import Enhancer
+from .gemini import Gemini
 from .llm import make_llm
+from .nlu import extract_name_statement
 from .phrases import ph
 from .prakriti import PrakritiTest
 from .retrieval import HybridRetriever
@@ -49,18 +52,20 @@ OFFER_STALE_S = 5 * 60
 
 
 class Brain:
-    def __init__(self, settings: Optional[Settings] = None, store=None, llm=None, sarvam=None, retriever=None, content=None):
+    def __init__(self, settings: Optional[Settings] = None, store=None, llm=None, sarvam=None, retriever=None, content=None, gemini=None):
         self.settings = settings or Settings()
         s = self.settings
-        self.store = store or Store(s.db_path, s.log_turns)
+        self.store = store or Store(s.db_path, s.log_turns, keep_history=s.history, history_max=s.history_max)
         self.content = content or Content(s.data_dir)
         self.passages = load_passages(s, self.content)
         self.retriever = retriever or HybridRetriever(self.passages, s.dense_model or None)
         self.guard = LLMGuard(llm or make_llm(s), deadline=s.llm_deadline, cool_down=s.llm_cooldown)
         self.sarvam = sarvam or Sarvam(s, cache=self.store)
+        self.gemini = gemini if gemini is not None else Gemini(s)
+        self.enhancer = Enhancer(self.gemini, s)
         self.ptest = PrakritiTest(self.content.questionnaire)
         svc = Services(settings=s, content=self.content, store=self.store, retriever=self.retriever, llm=self.guard.llm,
-                       sarvam=self.sarvam, ptest=self.ptest, llm_guard=self.guard)
+                       sarvam=self.sarvam, ptest=self.ptest, llm_guard=self.guard, enhancer=self.enhancer)
         self.svc = svc
         self.language = LanguageAgent(svc)
         self.safety = SafetyAgent(svc)
@@ -70,6 +75,7 @@ class Brain:
         self.symptom = SymptomAgent(svc)
         self.yoga = YogaAgent(svc)
         self.knowledge = KnowledgeAgent(svc)
+        self.enhancer.vocab_fn = self.knowledge._vocab
         self._locks = defaultdict(threading.Lock)
         self._locks_guard = threading.Lock()
 
@@ -134,7 +140,8 @@ class Brain:
         return {"version": __version__, "llm": self.guard.name, "llm_last_error": self.guard.last_error,
                 "retrieval": self.retriever.mode, "passages": len(self.passages), "flows": len(self.content.flows),
                 "yoga": len(self.content.yoga), "prakriti_questions": self.ptest.n_questions,
-                "sarvam": self.sarvam.available, **self.store.stats()}
+                "sarvam": self.sarvam.available, "gemini": self.gemini.available, "gemini_model": self.settings.gemini_model if self.gemini.available else "",
+                "gemini_roles": list(self.settings.gemini_roles) if self.gemini.available else [], "history": self.store.keep_history, **self.store.stats()}
 
     # ------------------------------------------------------------------ turn plumbing
     def _lock(self, device_id: str):
@@ -147,7 +154,19 @@ class Brain:
         turn = Turn(device_id=device_id, raw=text or "", lang_hint=lang_hint, now=now or local_now(self.settings),
                     profile=profile, session=session)
         turn.meta["profile0"] = json.dumps(profile, sort_keys=True, ensure_ascii=False)
+        turn.interp = self._interpret
         return turn
+
+    def _interpret(self, turn: Turn):
+        """Gemini reads a short reply that the rules could not take for yes/no, but only while we are waiting for such a reply."""
+        sess = turn.session
+        waiting = sess.get("mode", "idle") in FLOW_MODES or bool(sess.get("offer"))
+        # while the person is giving their name, age or place those words ARE the personal data: nothing leaves the server then
+        if sess.get("mode") == "onboard" or (sess.get("offer") or {}).get("kind") == "onboard":
+            return None
+        if not waiting or not self.enhancer.active("understand") or not sess.get("last_bot"):
+            return None
+        return self.enhancer.answer_kind(turn, sess["last_bot"])
 
     def _expire(self, turn: Turn):
         sess = turn.session
@@ -199,6 +218,7 @@ class Brain:
         self._run("safety", self.safety.append, turn)
         sess, prof = turn.session, turn.profile
         sess["last_ts"] = turn.ts
+        sess["last_bot"] = (turn.reply or "")[:300]          # what we just asked, for reading a hard-to-parse answer
         if turn.next == "listen" and not sess.get("offer") and sess.get("mode", "idle") == "idle":
             turn.next = "idle"                    # nothing is waiting for an answer
         if not turn.meta.get("wiped"):
@@ -282,6 +302,14 @@ class Brain:
             return turn.say(ph("thanks", wl), kind="smalltalk")
         if intent == "howareyou":
             return turn.say(ph("howareyou", wl), kind="smalltalk")
+        if intent == "hearing":
+            return turn.say(ph("hearing", wl), kind="smalltalk", next="listen")
+        if intent == "introduce":
+            name = extract_name_statement(turn.text)
+            if name:
+                turn.profile["name"] = name
+            turn.say(ph("help", wl), kind="help", address=bool(name))
+            return self.profile.offer_onboarding(turn)
         if intent == "bye":
             return turn.say(ph("bye", wl), kind="smalltalk")
         if intent == "help":

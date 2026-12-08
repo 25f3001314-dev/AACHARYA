@@ -2,7 +2,8 @@
 SQLite storage: one profile and one conversation state per device (the keychain sends its MAC address as its id),
 plus a translation cache. Standard library only.
 
-Privacy: transcripts are stored only when AACHARYA_LOG_TURNS=1. A profile can be erased with delete_profile().
+Privacy: a short history (what was said and answered) is kept per device unless AACHARYA_HISTORY=0; the full agent trace is
+stored only when AACHARYA_LOG_TURNS=1. Everything of a device, history included, is erased by delete_profile().
 On hosts with an ephemeral disk (Render free, HF Spaces) point AACHARYA_DB at a persistent volume.
 """
 import json
@@ -12,10 +13,12 @@ import time
 
 
 class Store:
-    def __init__(self, path: str = ":memory:", log_turns: bool = False):
+    def __init__(self, path: str = ":memory:", log_turns: bool = False, keep_history: bool = False, history_max: int = 500):
         self.db = sqlite3.connect(path, check_same_thread=False)
         self.lock = threading.Lock()
         self.log_turns = log_turns
+        self.keep_history = keep_history
+        self.history_max = history_max
         with self.lock:
             self.db.executescript("""
                 CREATE TABLE IF NOT EXISTS profiles (device_id TEXT PRIMARY KEY, data TEXT, updated REAL);
@@ -76,14 +79,28 @@ class Store:
             self.db.execute("INSERT OR REPLACE INTO translations(key, text) VALUES(?,?)", (key, text))
             self.db.commit()
 
-    # ------------------------------------------------------------------ optional turn log
+    # ------------------------------------------------------------------ conversation history and optional full log
     def log_turn(self, device_id, user_text, reply_text, kind, lang, trace):
-        if not self.log_turns:
+        if not (self.log_turns or self.keep_history):
+            return
+        if not user_text and not self.log_turns:        # silence prompts are not conversation
             return
         with self.lock:
             self.db.execute("INSERT INTO turns(device_id, ts, user_text, reply_text, kind, lang, trace) VALUES(?,?,?,?,?,?,?)",
-                            (device_id, time.time(), user_text, reply_text, kind, lang, json.dumps(trace, ensure_ascii=False)))
+                            (device_id, time.time(), user_text, reply_text, kind, lang,
+                             json.dumps(trace, ensure_ascii=False) if self.log_turns else ""))
+            if self.history_max > 0:
+                self.db.execute("DELETE FROM turns WHERE device_id=? AND id NOT IN "
+                                "(SELECT id FROM turns WHERE device_id=? ORDER BY id DESC LIMIT ?)",
+                                (device_id, device_id, self.history_max))
             self.db.commit()
+
+    def history(self, device_id, limit=30):
+        """The last `limit` turns of a device, oldest first."""
+        with self.lock:
+            rows = self.db.execute("SELECT ts, user_text, reply_text, kind, lang FROM turns WHERE device_id=? "
+                                   "ORDER BY id DESC LIMIT ?", (device_id, max(1, min(int(limit), 200)))).fetchall()
+        return [{"ts": r[0], "user_text": r[1], "reply_text": r[2], "kind": r[3], "lang": r[4]} for r in reversed(rows)]
 
     def stats(self):
         with self.lock:

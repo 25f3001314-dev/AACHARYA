@@ -5,10 +5,10 @@ about daily routine (dinacharya), seasonal routine (ritucharya), food, yoga and 
 and **says where each answer comes from**. Built on IIT Bombay / BharatGen's open **AyurParam** model for the
 *AyushTech Innovate: National Open Ayurveda AI Challenge*.
 
-> **Status, honestly.** The brain (agents, retrieval, safety, languages) is built and covered by 488 automated tests.
+> **Status, honestly.** The brain (agents, retrieval, safety, languages) is built and covered by 594 automated tests.
 > The keychain firmware **compiles** but has **not yet been run on the real board together with the bridge**.
 > The corpus is 106 chapter-level summaries written for this project, all marked `verified: false`: **not reviewed by a
-> physician**. The "Hey Aacharya" wake word is **not built** (touch-to-talk). A fine-tune was made and tested on 83 held-out questions (80 right once decoded correctly) but is **not yet deployed**; see the report.
+> physician**. The "Hey Aacharya" wake word is **not built** (touch-to-talk). A fine-tune (adapter A) was tested on 83 held-out questions (82 right, 81 on a rerun) and serves the AyurParam Space; the keychain itself runs retrieval plus rules, not the adapter. See the report.
 > Aacharya is not a medical device. See [docs/REPORT.md](docs/REPORT.md) §9.
 
 ## Read these
@@ -45,11 +45,13 @@ Needs Python 3.10+.
 
 ```
 pip install -r bridge/requirements.txt
-export SARVAM_API_KEY=your_key            # needed for the keychain's voice; the web demo does not need it
+export SARVAM_API_KEY=your_key            # keychain voice, and the web page's Bulbul voice and microphone (optional there)
+export GEMINI_API_KEY=your_key            # optional, see "Gemini" below
 uvicorn bridge.server:app --host 0.0.0.0 --port 8000      # run from the repo root
 ```
 
-Open `http://<computer-ip>:8000/app` for the demo (type or, in Chrome, speak; the browser reads the answer aloud; agent trace and citations are shown) and
+Open `http://<computer-ip>:8000/app` for the demo (type or press the microphone; with `SARVAM_API_KEY` the answer is read aloud in Sarvam Bulbul and speech is
+recognised by Sarvam, otherwise the browser's own voice is used; earlier conversation is shown again on reload; agent trace and citations are shown) and
 `http://<computer-ip>:8000/` for a health check. Settings are in `bridge/.env.example`. With no model configured the
 system still answers: it speaks the best matching passage (`AACHARYA_LLM=extractive`).
 
@@ -57,8 +59,19 @@ Where the language model lives (`AACHARYA_LLM`): `auto` / `space` (the AyurParam
 use your own quota instead of the shared one), `openai` (our fine-tuned GGUF behind llama.cpp or Ollama), `transformers`
 (in process), `extractive` (no model).
 
+**Gemini (optional, `GEMINI_API_KEY`; model name in `GEMINI_MODEL`, check ai.google.dev for the current one).** The answer always
+comes from AyurParam. Gemini only (1) turns a short follow-up into a full question, (2) words an answer from the same retrieved
+sources when the AyurParam model cannot be reached, and (3) rewords an answer the model already gave in simpler speech. Names,
+phone numbers and addresses are removed before anything is sent (`brain/privacy.py`); a rewording is spoken only if it keeps every
+number, every "do not / avoid", every doctor/112 warning, adds no dose, drug or diagnosis, and stays grounded
+(`brain/enhance.py::rewrite_is_safe`); otherwise the model's own answer is spoken. `AACHARYA_GEMINI_ROLES=understand,fallback,polish`
+chooses which of the three are on. Without a key nothing changes.
+
+**History.** The last `AACHARYA_HISTORY_MAX` (500) turns of each device are kept in SQLite so the web page can show the earlier
+conversation; `AACHARYA_HISTORY=0` turns it off, and "मेरी जानकारी मिटाएँ" / `DELETE /profile` erases it with the profile.
+
 To put it online (for example on Render): start command `uvicorn bridge.server:app --host 0.0.0.0 --port $PORT`;
-set `SARVAM_API_KEY`, and `AACHARYA_TOKEN` so that strangers cannot use your credit (every route then lives under
+set `AACHARYA_LLM=space`, `HF_TOKEN`, `SARVAM_API_KEY`, optionally `GEMINI_API_KEY`, and `AACHARYA_TOKEN` so that strangers cannot use your credit (every route then lives under
 `/<token>/`). Use a persistent disk for `AACHARYA_DB`.
 
 ## Tests and evaluation

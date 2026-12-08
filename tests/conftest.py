@@ -63,8 +63,8 @@ def make_settings(**kw):
     return Settings(data_dir=DATA, db_path=":memory:", llm_backend="extractive", sarvam_key="", **kw)
 
 
-def make_brain(llm=None, sarvam=None, **kw):
-    return Brain(make_settings(**kw), llm=llm, sarvam=sarvam)
+def make_brain(llm=None, sarvam=None, gemini=None, **kw):
+    return Brain(make_settings(**kw), llm=llm, sarvam=sarvam, gemini=gemini)
 
 
 @pytest.fixture(scope="session")

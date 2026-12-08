@@ -20,6 +20,7 @@ class Services:
     ptest: Any              # brain.prakriti.PrakritiTest
     router: Any = None      # filled in by Brain, so that agents can ask "what does this text mean"
     llm_guard: Any = None   # brain.agents.knowledge.LLMGuard
+    enhancer: Any = None    # brain.enhance.Enhancer (Gemini: understand / fallback / polish), optional
 
 
 @dataclass
@@ -47,6 +48,7 @@ class Turn:
     trace: List[dict] = field(default_factory=list)
     meta: dict = field(default_factory=dict)
     _t0: float = field(default_factory=time.perf_counter)
+    interp: Any = None                     # callable(turn) -> 'yes'|'no'|'skip'|'repeat'|None, set by Brain (Gemini reads a reply the rules could not)
 
     @property
     def ts(self) -> float:
@@ -62,7 +64,12 @@ class Turn:
 
     def yesno(self) -> Optional[str]:
         from ..nlu import parse_yesno
-        return parse_yesno(self.text) or (parse_yesno(self.wtext) if self.wtext != self.text else None)
+        r = parse_yesno(self.text) or (parse_yesno(self.wtext) if self.wtext != self.text else None)
+        if r is None and self.interp is not None:
+            if "yn_gemini" not in self.meta:
+                self.meta["yn_gemini"] = self.interp(self)        # asked at most once per turn
+            r = self.meta["yn_gemini"]
+        return r
 
 
 @dataclass

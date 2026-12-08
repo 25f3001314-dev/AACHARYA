@@ -12,7 +12,7 @@ import re
 from typing import List, Optional, Tuple
 
 from ..lexicon import has_domain_word
-from ..nlu import is_greeting, is_thanks_or_bye, parse_yesno
+from ..nlu import extract_name_statement, is_greeting, is_thanks_or_bye, parse_yesno
 from ..spelling import looks_romanised_hindi
 from ..textutil import words
 from .base import Agent, Turn
@@ -52,7 +52,12 @@ _CMD = {
                        "मेरी प्रकृति क्या", "मेरी प्रकृति बता"),
     "name_query": ("मेरा नाम क्या", "what is my name", "mera naam kya", "मेरा नाम बताओ", "do you know my name", "क्या तुम मेरा नाम", "क्या आप मेरा नाम"),
     "help": ("क्या कर सकते", "क्या क्या कर", "तुम क्या कर", "आप क्या कर", "what can you do", "मदद", "कैसे काम", "how do you work", "features",
-             "क्या क्या बता", "तुम किसमें", "आप किसमें", "help me", "help"),
+             "क्या क्या बता", "तुम किसमें", "आप किसमें", "help me", "help",
+             "क्या क्या जानकारी", "क्या जानकारी दे", "कौन सी जानकारी", "कौन-सी जानकारी", "क्या बता सकते", "क्या बताएँगे", "क्या बताएंगे", "क्या बताओगे",
+             "क्या सहायता", "किस प्रकार सहायता", "कैसे सहायता", "कैसे मदद", "किस तरह मदद", "what information", "what can you tell", "what do you know",
+             "kya kya bata", "kya kar sakte", "kya kar sakti"),
+    "hearing": ("आवाज़ सुन", "आवाज सुन", "सुन पा रहे", "सुन सकते", "सुनाई दे", "सुन रहे हैं", "सुन रहे हो", "can you hear", "do you hear", "are you listening",
+                "सुन रहा है", "awaaz sun", "sun pa rahe", "sun rahe ho"),
     "identity": ("तुम कौन", "आप कौन", "who are you", "तुम्हारा नाम", "आपका नाम क्या", "what is your name", "तुम्हें किसने", "आपको किसने", "who made you",
                  "who built you", "आचार्य क्या", "what are you", "तुम क्या हो", "आप क्या हैं"),
 }
@@ -209,8 +214,12 @@ class Router(Agent):
                 return {"intent": "identity", "flow": None, "why": "command"}
             if n_words <= 6 and _has_any(both, _CMD["howareyou"]) and not has_domain_word(words(both)):
                 return {"intent": "howareyou", "flow": None, "why": "command"}
-            if n_words <= 6 and _has_any(both, _CMD["help"]):
+            if n_words <= 9 and _has_any(both, _CMD["hearing"]) and not has_domain_word(words(both)):
+                return {"intent": "hearing", "flow": None, "why": "command"}
+            if n_words <= 10 and _has_any(both, _CMD["help"]):
                 return {"intent": "help", "flow": None, "why": "command"}
+            if not expecting_answer and extract_name_statement(turn.text):
+                return {"intent": "introduce", "flow": None, "why": "name statement"}
 
         if expecting_answer:
             return {"intent": "unknown", "flow": None, "why": "no clear new request"}
@@ -254,6 +263,6 @@ class Router(Agent):
             cur = (turn.session.get("symptom") or {}).get("id")
             if mode != "symptom" or d["flow"] != cur:
                 return d
-        if d["intent"] in ("help", "identity", "prakriti_query", "name_query") and mode not in ("onboard",):
+        if d["intent"] in ("help", "identity", "hearing", "prakriti_query", "name_query") and mode not in ("onboard",):
             return d
         return None

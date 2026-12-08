@@ -14,7 +14,11 @@ class Settings:
         # data and storage
         self.data_dir = env("AACHARYA_DATA", os.path.join(here, "data"))
         self.db_path = env("AACHARYA_DB", "aacharya.db")
-        self.log_turns = _bool(env("AACHARYA_LOG_TURNS"), False)  # store transcripts? off by default (privacy)
+        self.log_turns = _bool(env("AACHARYA_LOG_TURNS"), False)  # full transcripts with the agent trace (for evaluation); off by default
+        # Short chat history per device (what was said and answered), so the web page can show the earlier conversation.
+        # On by default; AACHARYA_HISTORY=0 turns it off. "Delete my data" erases it together with the profile.
+        self.history = _bool(env("AACHARYA_HISTORY"), True)
+        self.history_max = int(env("AACHARYA_HISTORY_MAX", "500"))   # turns kept per device
 
         # language model: auto | space | openai | transformers | extractive
         #   space        the AyurParam Hugging Face Space (Gradio API)
@@ -43,6 +47,15 @@ class Settings:
         self.tts_speaker = env("SARVAM_TTS_SPEAKER", "priya")
         self.tts_pace = float(env("SARVAM_TTS_PACE", "0.9"))
         self.translate_model = env("SARVAM_TRANSLATE_MODEL", "mayura:v1")
+
+        # Gemini (optional). Used only for: understanding follow-up questions, standing in when the AyurParam model is
+        # unreachable, and rewording an answer that the model has already given. Nothing reaches Gemini before names,
+        # phone numbers and addresses are removed, and a reworded answer is checked against the original (brain/enhance.py).
+        self.gemini_key = env("GEMINI_API_KEY", "")
+        self.gemini_model = env("GEMINI_MODEL", "gemini-3.5-flash")      # check the current name at ai.google.dev/gemini-api/docs/models
+        self.gemini_timeout = float(env("GEMINI_TIMEOUT", "10"))
+        self.gemini_cooldown = float(env("GEMINI_COOLDOWN", "60"))
+        self.gemini_roles = tuple(r.strip() for r in env("AACHARYA_GEMINI_ROLES", "understand,fallback,polish").split(",") if r.strip())
 
         # the person and the place
         self.default_lang = env("AACHARYA_LANG", "hi")

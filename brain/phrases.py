@@ -15,6 +15,7 @@ P = {
     "howareyou": {
         "hi": "मैं ठीक हूँ, धन्यवाद। आप कैसे हैं? दिनचर्या, आहार या योग पर कुछ पूछना हो तो बताइए।",
         "en": "I am doing well, thank you. How are you? Ask me about daily routine, food or yoga whenever you like."},
+    "hearing": {"hi": "जी, मैं आपकी बात समझ पा रहा हूँ। बताइए, क्या पूछना है?", "en": "Yes, I can follow you. What would you like to ask?"},
     "ok_care": {"hi": "ठीक है। अपना ध्यान रखिए।", "en": "All right. Take care of yourself."},
     "bye": {"hi": "ठीक है, ध्यान रखिए। फिर मिलते हैं।", "en": "Take care. See you again."},
     "help": {

@@ -166,7 +166,9 @@ def extract_name_statement(text: str) -> Optional[str]:
     """Name from a sentence that clearly states it ('मेरा नाम ... है', 'my name is ...'); None otherwise."""
     m = re.search(r"(मेरा\s+नाम|my\s+name\s+is|mera\s+naam|mera\s+nam)", text or "", re.IGNORECASE)
     if m:
-        return parse_name(text[m.start():])          # "नमस्ते, मेरा नाम गीता है": what comes before the statement is only a greeting
+        # "नमस्ते, मेरा नाम गीता है। आप क्या बता सकते हैं?": only the sentence that states the name is looked at
+        sentence = re.split(r"[.।!?]", text[m.start():], maxsplit=1)[0]
+        return parse_name(sentence)
     return None
 
 

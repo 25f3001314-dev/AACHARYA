@@ -65,6 +65,9 @@ def clean_user_text(text: str) -> str:
     text = unicodedata.normalize("NFC", text or "")
     text = "".join(ch for ch in text if ch == "\n" or unicodedata.category(ch)[0] != "C")
     text = _TAGS.sub(" ", text)
+    # Speech-to-text ends sentences with the danda ("नहीं।"). The word pattern treats it as a letter, so "नहीं।" was not
+    # "नहीं" and every last word of a spoken question went unrecognised; a full stop is punctuation for every later step.
+    text = text.replace("।", ".").replace("॥", ".")
     text = re.sub(r"\s+", " ", text).strip()
     return text[:MAX_QUESTION_CHARS]
 

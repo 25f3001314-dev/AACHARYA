@@ -16,8 +16,12 @@ Routes (all under /<AACHARYA_TOKEN>/ if that variable is set):
     GET    /last       the last answer of this device again (the "hear it again" touch)
     POST   /chat       {"text": "...", "device_id": "...", "lang": "hi"} -> the reply as JSON, with agent trace and
                        citations (for the web demo and for testing without a keychain)
+    POST   /tts        {"text": "...", "lang": "hi"} -> WAV (Sarvam Bulbul) for the web page to play; 503 without SARVAM_API_KEY
+    POST   /stt        a WAV (16 kHz mono) in -> {"text", "lang"} (Sarvam speech-to-text) for the web page's microphone
+    GET    /history    the last turns of this device (what was asked and answered), oldest first
+    POST   /reset      forget the running conversation, keep the profile and the history
     GET    /profile    what is stored for this device
-    DELETE /profile    erase it
+    DELETE /profile    erase it: profile, conversation state and history
     GET    /app        the web demo page
 
 Run (from the repository root):  uvicorn bridge.server:app --host 0.0.0.0 --port 8000
@@ -42,6 +46,7 @@ from fastapi.responses import FileResponse, JSONResponse  # noqa: E402
 from brain import __version__  # noqa: E402
 from brain.config import Settings  # noqa: E402
 from brain.orchestrator import Brain  # noqa: E402
+from brain.textutil import CODES  # noqa: E402
 
 _DEVICE_OK = re.compile(r"[^A-Za-z0-9_.:\-]")
 MAX_LAST = 200                      # answers kept for "hear it again"
@@ -168,6 +173,61 @@ def create_app(brain=None, settings=None) -> FastAPI:
         return {"text": reply.text, "lang": reply.lang, "next": reply.next, "kind": reply.kind, "mode": reply.mode,
                 "name": reply.name, "citations": reply.citations, "trace": reply.trace, "user_lang": reply.user_lang,
                 "user_text": reply.user_text}
+
+    @router.post("/tts")
+    async def tts(request: Request):
+        try:
+            data = await request.json()
+        except Exception:
+            raise HTTPException(400, "send JSON")
+        if not isinstance(data, dict):
+            raise HTTPException(400, "send a JSON object")
+        dev = device_id_from(data.get("device_id") or request.headers.get("x-device-id"))
+        check_rate(dev)
+        text = str(data.get("text") or "").strip()[:1200]
+        lang = data.get("lang") if data.get("lang") in ("hi", "en", "ta", "te") else "hi"
+        if not text:
+            raise HTTPException(400, "no text")
+        b = get_brain()
+        if not b.sarvam.available:
+            raise HTTPException(503, "SARVAM_API_KEY is not set on the bridge")
+        wav = await run_in_threadpool(b.sarvam.tts, text, lang)
+        if not wav:
+            raise HTTPException(502, "text-to-speech failed")
+        return Response(content=wav, media_type="audio/wav", headers={"Cache-Control": "no-store"})
+
+    @router.post("/stt")
+    async def stt(request: Request):
+        dev = device_id_from(request.headers.get("x-device-id") or request.query_params.get("device_id"))
+        check_rate(dev)
+        wav_in = await request.body()
+        if len(wav_in) > app.state.settings.max_audio_bytes:
+            raise HTTPException(413, "audio too long")
+        if not wav_in.startswith(b"RIFF"):
+            raise HTTPException(400, "expected a WAV file")
+        b = get_brain()
+        if not b.sarvam.available:
+            raise HTTPException(503, "SARVAM_API_KEY is not set on the bridge")
+        hint = request.query_params.get("lang")
+        code = CODES.get(hint, "unknown") if hint in ("hi", "en", "ta", "te") else "unknown"
+        text, lang = await run_in_threadpool(b.sarvam.stt, wav_in, code)
+        return {"text": text, "lang": lang}
+
+    @router.get("/history")
+    def history(request: Request):
+        dev = device_id_from(request.headers.get("x-device-id") or request.query_params.get("device_id"))
+        try:
+            limit = int(request.query_params.get("limit", "30"))
+        except ValueError:
+            limit = 30
+        return {"turns": get_brain().store.history(dev, limit)}
+
+    @router.post("/reset")
+    async def reset(request: Request):
+        dev = device_id_from(request.headers.get("x-device-id") or request.query_params.get("device_id"))
+        check_rate(dev)
+        await run_in_threadpool(get_brain().reset, dev)
+        return {"reset": True}
 
     @router.get("/profile")
     def profile(request: Request):

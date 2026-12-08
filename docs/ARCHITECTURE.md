@@ -43,7 +43,8 @@ web demo shows both. All agents run inside `Brain._run`, which catches errors: o
 fallback sentence, never a crash (`tests/test_conversation.py::test_an_agent_that_crashes_...`).
 
 State is one SQLite file with a profile and a conversation per device (`brain/store.py`), guarded by a lock per
-device. Transcripts are **not** stored unless `AACHARYA_LOG_TURNS=1`.
+device. A short history (what was asked and answered) is kept unless `AACHARYA_HISTORY=0`, and erased with the profile; the agent
+trace is stored only with `AACHARYA_LOG_TURNS=1`. Optional Gemini (`brain/enhance.py`) never sees names, phones or addresses and never changes a verified answer's numbers, warnings or negations.
 
 ## 3. Grounding: how an answer gets its source
 
