@@ -235,6 +235,7 @@ def main():
     from conftest import NOW, make_brain
     brain = make_brain()
     qs = make(random.Random(args.seed), args.n)
+    CHUNK = 5000        # a fresh Brain every CHUNK questions: after 8 Dec the brain gets slower with every new person it has seen
     print(f"{len(qs)} unique questions built", flush=True)
 
     by_kind, by_reply, probs = collections.Counter(), collections.Counter(), collections.Counter()
@@ -243,6 +244,8 @@ def main():
     t0 = time.time()
     with open(os.path.join(args.out, "results.jsonl"), "w", encoding="utf-8") as f:
         for i, (kind, lang, text) in enumerate(qs):
+            if i and i % CHUNK == 0:
+                brain = make_brain()
             try:
                 reply = brain.chat(f"stress{i}", text, now=NOW)
             except Exception as e:  # noqa: BLE001
