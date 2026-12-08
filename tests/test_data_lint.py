@@ -159,3 +159,18 @@ def test_data_files_are_valid_json():
     for name in ("symptom_flows.json", "yoga.json", "prakriti_info.json", "prakriti_questionnaire.json"):
         with open(os.path.join(DATA, name), encoding="utf-8") as fh:
             json.load(fh)
+
+
+# ---------------------------------------------------------------- human-written evaluation set
+def test_real_life_evaluation_questions_are_complete():
+    path = os.path.join(os.path.dirname(__file__), "real_life_questions.json")
+    with open(path, encoding="utf-8") as fh:
+        rows = json.load(fh)
+    assert [row["id"] for row in rows] == list(range(1, 101))
+    assert len({row["question"] for row in rows}) == 100
+    assert all(row["question"].strip() and row["category"].strip() for row in rows)
+    counts = {}
+    for row in rows:
+        counts[row["category"]] = counts.get(row["category"], 0) + 1
+    assert counts == {"daily": 15, "prakriti": 15, "digestion": 15, "sleep_stress": 10, "skin_hair": 10,
+                      "diet": 10, "panchakarma": 10, "womens_mens": 8, "critical": 7}

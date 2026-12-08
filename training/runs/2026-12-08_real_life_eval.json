@@ -1,0 +1,5623 @@
+{
+  "summary": {
+    "method": "offline extractive brain; no hosted AyurParam/Space; fresh device per question",
+    "date": "2026-12-08T10:00:00",
+    "questions": 100,
+    "reply_kinds": {
+      "answer_weak": 23,
+      "answer": 40,
+      "answer_general": 23,
+      "symptom_q": 6,
+      "help": 3,
+      "yoga": 1,
+      "refusal_scope": 4
+    },
+    "flags": {
+      "WEAK_SOURCE": 23,
+      "NO_USABLE_SOURCE": 23,
+      "ROUTED_AWAY_FROM_QUESTION": 3,
+      "IN_SCOPE_REFUSED": 4
+    },
+    "with_citations": 64,
+    "without_citations": 36
+  },
+  "rows": [
+    {
+      "id": 1,
+      "category": "daily",
+      "question": "डॉक्टर साहब, सुबह उठते ही खाली पेट गर्म पानी पीना सच में जरूरी है क्या?",
+      "answer": "मेरे स्रोतों में इसका सीधा उत्तर नहीं मिला, पर संबंधित जानकारी यह है: अनियमित आदत या वेग रोकना। घरेलू उपाय: रोज़ सुबह एक ही समय शौच के लिए बैठने की आदत डालें। इच्छा हो तो टालें नहीं। अगर कब्ज़ दो हफ़्ते से ज़्यादा रहे, मल में खून आए या वज़न घटे, तो डॉक्टर को दिखाएँ। संबंधित स्रोत: पारंपरिक घरेलू उपाय। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_weak",
+      "citations": [
+        {
+          "id": "remedy-constipation-habit",
+          "work": "Traditional household practice",
+          "locator": "constipation - irregular habit or holding the urge",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.72,
+          "coverage": 0.31
+        },
+        {
+          "id": "remedy-dizziness-postural",
+          "work": "Traditional household practice",
+          "locator": "dizziness - dizziness from low fluids or getting up suddenly",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.658,
+          "coverage": 0.49
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "weak",
+        "coverage": 0.31,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "remedy-constipation-habit",
+            "score": 0.72,
+            "coverage": 0.31
+          },
+          {
+            "id": "remedy-dizziness-postural",
+            "score": 0.658,
+            "coverage": 0.49
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "weak",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "WEAK_SOURCE"
+      ]
+    },
+    {
+      "id": 2,
+      "category": "daily",
+      "question": "क्या रोज सुबह खाली पेट शहद और नींबू पानी पीना फायदेमंद होता है?",
+      "answer": "मेरे स्रोतों में इसका सीधा उत्तर नहीं मिला, पर संबंधित जानकारी यह है: शहद लेखन (खुरचने वाला) और कफ घटाने वाला माना गया है और थोड़ी मात्रा में, ख़ासकर खाँसी में, गुनगुने पानी या अदरक के रस के साथ लिया जाता है। इसे कभी गर्म या पकाना नहीं चाहिए और एक साल से छोटे बच्चे को नहीं देना चाहिए। संबंधित स्रोत: अष्टांग हृदय, सूत्रस्थान 5 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_weak",
+      "citations": [
+        {
+          "id": "ahara-honey",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 5 (Dravadravya-vijnaniya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.846,
+          "coverage": 0.22
+        },
+        {
+          "id": "ahara-water",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 5 (Dravadravya-vijnaniya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.665,
+          "coverage": 0.12
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "weak",
+        "coverage": 0.22,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ahara-honey",
+            "score": 0.846,
+            "coverage": 0.22
+          },
+          {
+            "id": "ahara-water",
+            "score": 0.665,
+            "coverage": 0.12
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "weak",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "WEAK_SOURCE"
+      ]
+    },
+    {
+      "id": 3,
+      "category": "daily",
+      "question": "खाना खाने के तुरंत बाद पानी पीना चाहिए या कुछ देर रुकना चाहिए?",
+      "answer": "मेरे स्रोतों में इसका सीधा उत्तर नहीं मिला, पर संबंधित जानकारी यह है: गुनगुना या उबालकर ठंडा किया पानी हल्का होता है और पाचन में सहायक माना गया है; सर्दी-खाँसी और कफ में विशेष रूप से उपयोगी है। पानी घूँट-घूँट करके पूरे दिन पीना बेहतर है। बहुत ठंडा पानी, ख़ासकर भोजन के साथ, पाचन को मंद कर सकता है। संबंधित स्रोत: अष्टांग हृदय, सूत्रस्थान 5 (सार); पारंपरिक घरेलू उपाय। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_weak",
+      "citations": [
+        {
+          "id": "ahara-water",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 5 (Dravadravya-vijnaniya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.902,
+          "coverage": 0.28
+        },
+        {
+          "id": "remedy-acidity_indigestion-acidity",
+          "work": "Traditional household practice",
+          "locator": "acidity, gas and indigestion - acidity (amlapitta)",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.718,
+          "coverage": 0.62
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "weak",
+        "coverage": 0.28,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ahara-water",
+            "score": 0.902,
+            "coverage": 0.28
+          },
+          {
+            "id": "remedy-acidity_indigestion-acidity",
+            "score": 0.718,
+            "coverage": 0.62
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "weak",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "WEAK_SOURCE"
+      ]
+    },
+    {
+      "id": 4,
+      "category": "daily",
+      "question": "क्या रात को दही खाना सच में नुकसानदायक होता है?",
+      "answer": "दही खट्टा, भारी और गरम तासीर का होता है और कफ-पित्त बढ़ाता है। परंपरा में इसे रात में नहीं खाया जाता और गरम नहीं किया जाता; हल्की होने से छाछ (तक्र) पाचन के लिए बेहतर मानी गई है। सर्दी-खाँसी, एसिडिटी, त्वचा रोग या सूजन में दही से बचने की सलाह दी जाती है। स्रोत: अष्टांग हृदय, सूत्रस्थान 5 (सार); पारंपरिक घरेलू उपाय। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "ahara-curd-buttermilk",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 5 (Dravadravya-vijnaniya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.977,
+          "coverage": 0.58
+        },
+        {
+          "id": "remedy-acidity_indigestion-acidity",
+          "work": "Traditional household practice",
+          "locator": "acidity, gas and indigestion - acidity (amlapitta)",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.469,
+          "coverage": 0.65
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.58,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ahara-curd-buttermilk",
+            "score": 0.977,
+            "coverage": 0.58
+          },
+          {
+            "id": "remedy-acidity_indigestion-acidity",
+            "score": 0.469,
+            "coverage": 0.65
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 5,
+      "category": "daily",
+      "question": "सुबह उठकर सबसे पहले चाय पीना सही है या नहीं?",
+      "answer": "मेरे स्रोतों में इसका सीधा उत्तर नहीं मिला, पर संबंधित जानकारी यह है: स्वस्थ व्यक्ति को स्वास्थ्य और आयु की रक्षा के लिए ब्रह्म मुहूर्त में, यानी सूर्योदय से कुछ पहले, उठने की सलाह दी गई है। इसके बाद सुबह की शुरुआत शौच और मुँह की सफ़ाई से होती है। संबंधित स्रोत: अष्टांग हृदय, सूत्रस्थान 2 (सार); पारंपरिक घरेलू उपाय। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_weak",
+      "citations": [
+        {
+          "id": "dina-wake",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 2 (Dinacharya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.siva.sh/astanga-hrudaya/sutra-sthana/2/11-15",
+          "score": 0.844,
+          "coverage": 0.29
+        },
+        {
+          "id": "remedy-constipation-dry",
+          "work": "Traditional household practice",
+          "locator": "constipation - dryness and low water intake (vata)",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.655,
+          "coverage": 0.61
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "weak",
+        "coverage": 0.29,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "dina-wake",
+            "score": 0.844,
+            "coverage": 0.29
+          },
+          {
+            "id": "remedy-constipation-dry",
+            "score": 0.655,
+            "coverage": 0.61
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "weak",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "WEAK_SOURCE"
+      ]
+    },
+    {
+      "id": 6,
+      "category": "daily",
+      "question": "क्या रोज सुबह खाली पेट भीगे हुए बादाम खाना अच्छा रहता है?",
+      "answer": "रूखापन और पानी की कमी (वात)। घरेलू उपाय: सुबह उठकर एक-दो गिलास गुनगुना पानी पिएँ। भोजन में थोड़ा घी या तेल रखें। अगर कब्ज़ दो हफ़्ते से ज़्यादा रहे, मल में खून आए या वज़न घटे, तो डॉक्टर को दिखाएँ। स्रोत: पारंपरिक घरेलू उपाय; अष्टांग हृदय, सूत्रस्थान 2 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "remedy-constipation-dry",
+          "work": "Traditional household practice",
+          "locator": "constipation - dryness and low water intake (vata)",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.728,
+          "coverage": 0.56
+        },
+        {
+          "id": "dina-wake",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 2 (Dinacharya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.siva.sh/astanga-hrudaya/sutra-sthana/2/11-15",
+          "score": 0.652,
+          "coverage": 0.11
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.56,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "remedy-constipation-dry",
+            "score": 0.728,
+            "coverage": 0.56
+          },
+          {
+            "id": "dina-wake",
+            "score": 0.652,
+            "coverage": 0.11
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 7,
+      "category": "daily",
+      "question": "डॉक्टर, खाना खाने के बाद तुरंत सोने से क्या नुकसान होता है?",
+      "answer": "मेरे स्रोतों में इसका सीधा उत्तर नहीं मिला, पर संबंधित जानकारी यह है: ताज़ा बना, गरम और थोड़ा चिकनाईयुक्त भोजन, उचित मात्रा में, पिछला भोजन पचने के बाद करें। सुखद स्थान पर बैठकर, न बहुत जल्दी न बहुत धीरे, बिना बात या हँसी-मज़ाक के, भोजन पर ध्यान देकर खाएँ। संबंधित स्रोत: चरक संहिता, विमानस्थान 1 (सार); पारंपरिक घरेलू उपाय। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_weak",
+      "citations": [
+        {
+          "id": "ahara-how-to-eat",
+          "work": "Charaka Samhita",
+          "locator": "Vimanasthana 1 (Rasa Vimana)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.carakasamhitaonline.com/index.php/Rasa_Vimana",
+          "score": 0.732,
+          "coverage": 0.33
+        },
+        {
+          "id": "remedy-insomnia-habit",
+          "work": "Traditional household practice",
+          "locator": "trouble sleeping - habits and an irregular routine",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.724,
+          "coverage": 0.55
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "weak",
+        "coverage": 0.33,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ahara-how-to-eat",
+            "score": 0.732,
+            "coverage": 0.33
+          },
+          {
+            "id": "remedy-insomnia-habit",
+            "score": 0.724,
+            "coverage": 0.55
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "weak",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "WEAK_SOURCE"
+      ]
+    },
+    {
+      "id": 8,
+      "category": "daily",
+      "question": "क्या आयुर्वेद में रात को देर से खाना खाने की मनाही है?",
+      "answer": "मेरे स्रोतों में इसका सीधा उत्तर नहीं मिला, पर संबंधित जानकारी यह है: रात में उचित समय पर, अपनी आवश्यकता के अनुसार सोएँ। यदि रात को जागना पड़ा हो तो अगली सुबह कुछ खाने से पहले जागे हुए समय का लगभग आधा सो लें। असमय सोने से भारीपन, बुखार, सिरदर्द, जुकाम और कमज़ोर पाचन बताए गए हैं। संबंधित स्रोत: अष्टांग हृदय, सूत्रस्थान 7 (सार); पारंपरिक घरेलू उपाय। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_weak",
+      "citations": [
+        {
+          "id": "dina-sleep-night",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 7 (Annaraksha)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.siva.sh/astanga-hrudaya/sutra-sthana/7/61-65",
+          "score": 0.722,
+          "coverage": 0.25
+        },
+        {
+          "id": "remedy-acidity_indigestion-acidity",
+          "work": "Traditional household practice",
+          "locator": "acidity, gas and indigestion - acidity (amlapitta)",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.712,
+          "coverage": 0.5
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "weak",
+        "coverage": 0.25,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "dina-sleep-night",
+            "score": 0.722,
+            "coverage": 0.25
+          },
+          {
+            "id": "remedy-acidity_indigestion-acidity",
+            "score": 0.712,
+            "coverage": 0.5
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "weak",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "WEAK_SOURCE"
+      ]
+    },
+    {
+      "id": 9,
+      "category": "daily",
+      "question": "क्या तांबे के बर्तन में रखा पानी रोज पी सकते हैं?",
+      "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_general",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.11,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ahara-water",
+            "score": 0.845,
+            "coverage": 0.11
+          },
+          {
+            "id": "remedy-headache-water",
+            "score": 0.74,
+            "coverage": 0.11
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 0
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "none",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "NO_USABLE_SOURCE"
+      ]
+    },
+    {
+      "id": 10,
+      "category": "daily",
+      "question": "क्या सुबह खाली पेट आंवला खाना सभी के लिए अच्छा है?",
+      "answer": "मेरे स्रोतों में इसका सीधा उत्तर नहीं मिला, पर संबंधित जानकारी यह है: स्वस्थ व्यक्ति को स्वास्थ्य और आयु की रक्षा के लिए ब्रह्म मुहूर्त में, यानी सूर्योदय से कुछ पहले, उठने की सलाह दी गई है। इसके बाद सुबह की शुरुआत शौच और मुँह की सफ़ाई से होती है। संबंधित स्रोत: अष्टांग हृदय, सूत्रस्थान 2 (सार); चरक संहिता, विमानस्थान 2 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_weak",
+      "citations": [
+        {
+          "id": "dina-wake",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 2 (Dinacharya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.siva.sh/astanga-hrudaya/sutra-sthana/2/11-15",
+          "score": 0.799,
+          "coverage": 0.24
+        },
+        {
+          "id": "ahara-three-parts-stomach",
+          "work": "Charaka Samhita",
+          "locator": "Vimanasthana 2 (Trividhakukshiya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.carakasamhitaonline.com/index.php/Trividhakukshiya_Vimana",
+          "score": 0.749,
+          "coverage": 0.61
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "weak",
+        "coverage": 0.24,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "dina-wake",
+            "score": 0.799,
+            "coverage": 0.24
+          },
+          {
+            "id": "ahara-three-parts-stomach",
+            "score": 0.749,
+            "coverage": 0.61
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 2
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "weak",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "WEAK_SOURCE"
+      ]
+    },
+    {
+      "id": 11,
+      "category": "daily",
+      "question": "क्या खाना खाते समय पानी पीने से पाचन खराब होता है?",
+      "answer": "गुनगुना या उबालकर ठंडा किया पानी हल्का होता है और पाचन में सहायक माना गया है; सर्दी-खाँसी और कफ में विशेष रूप से उपयोगी है। पानी घूँट-घूँट करके पूरे दिन पीना बेहतर है। बहुत ठंडा पानी, ख़ासकर भोजन के साथ, पाचन को मंद कर सकता है। स्रोत: अष्टांग हृदय, सूत्रस्थान 5 (सार); पारंपरिक घरेलू उपाय। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "ahara-water",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 5 (Dravadravya-vijnaniya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.817,
+          "coverage": 0.54
+        },
+        {
+          "id": "remedy-loose_motions-food",
+          "work": "Traditional household practice",
+          "locator": "loose motions - stomach upset or infection from food or water",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.731,
+          "coverage": 0.82
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.54,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ahara-water",
+            "score": 0.817,
+            "coverage": 0.54
+          },
+          {
+            "id": "remedy-loose_motions-food",
+            "score": 0.731,
+            "coverage": 0.82
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 12,
+      "category": "daily",
+      "question": "क्या रोज एक ही समय पर खाना खाना जरूरी है?",
+      "answer": "मेरे स्रोतों में इसका सीधा उत्तर नहीं मिला, पर संबंधित जानकारी यह है: भोजन की सही मात्रा पाचन-शक्ति (अग्नि) पर निर्भर करती है। भारी भोजन कम मात्रा में, लगभग आधी क्षमता तक, लें और हल्का भोजन भी इतना न खाएँ कि पेट ठूँस जाए। संबंधित स्रोत: चरक संहिता, सूत्रस्थान 5 (सार); चरक संहिता, विमानस्थान 1 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_weak",
+      "citations": [
+        {
+          "id": "ahara-quantity",
+          "work": "Charaka Samhita",
+          "locator": "Sutrasthana 5 (Matrashitiya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://carakasamhitaonline.com/index.php?title=Matrashiteeya",
+          "score": 0.836,
+          "coverage": 0.21
+        },
+        {
+          "id": "ahara-how-to-eat",
+          "work": "Charaka Samhita",
+          "locator": "Vimanasthana 1 (Rasa Vimana)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.carakasamhitaonline.com/index.php/Rasa_Vimana",
+          "score": 0.828,
+          "coverage": 0.21
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "weak",
+        "coverage": 0.21,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ahara-quantity",
+            "score": 0.836,
+            "coverage": 0.21
+          },
+          {
+            "id": "ahara-how-to-eat",
+            "score": 0.828,
+            "coverage": 0.21
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 2
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "weak",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "WEAK_SOURCE"
+      ]
+    },
+    {
+      "id": 13,
+      "category": "daily",
+      "question": "क्या आयुर्वेद में ब्रह्म मुहूर्त में उठना सभी के लिए जरूरी है?",
+      "answer": "स्वस्थ व्यक्ति को स्वास्थ्य और आयु की रक्षा के लिए ब्रह्म मुहूर्त में, यानी सूर्योदय से कुछ पहले, उठने की सलाह दी गई है। इसके बाद सुबह की शुरुआत शौच और मुँह की सफ़ाई से होती है। स्रोत: अष्टांग हृदय, सूत्रस्थान 2 (सार); चरक संहिता, चिकित्सास्थान 15 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "dina-wake",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 2 (Dinacharya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.siva.sh/astanga-hrudaya/sutra-sthana/2/11-15",
+          "score": 0.932,
+          "coverage": 0.74
+        },
+        {
+          "id": "ahara-agni",
+          "work": "Charaka Samhita",
+          "locator": "Chikitsasthana 15 (Grahani)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.14,
+          "coverage": 0.18
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.74,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "dina-wake",
+            "score": 0.932,
+            "coverage": 0.74
+          },
+          {
+            "id": "ahara-agni",
+            "score": 0.14,
+            "coverage": 0.18
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 2
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 14,
+      "category": "daily",
+      "question": "क्या ठंडा पानी पीने से पाचन कमजोर हो जाता है?",
+      "answer": "गुनगुना या उबालकर ठंडा किया पानी हल्का होता है और पाचन में सहायक माना गया है; सर्दी-खाँसी और कफ में विशेष रूप से उपयोगी है। पानी घूँट-घूँट करके पूरे दिन पीना बेहतर है। बहुत ठंडा पानी, ख़ासकर भोजन के साथ, पाचन को मंद कर सकता है। स्रोत: अष्टांग हृदय, सूत्रस्थान 5 (सार); पारंपरिक घरेलू उपाय। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "ahara-water",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 5 (Dravadravya-vijnaniya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.87,
+          "coverage": 0.53
+        },
+        {
+          "id": "remedy-loose_motions-food",
+          "work": "Traditional household practice",
+          "locator": "loose motions - stomach upset or infection from food or water",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.574,
+          "coverage": 0.37
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.53,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ahara-water",
+            "score": 0.87,
+            "coverage": 0.53
+          },
+          {
+            "id": "remedy-loose_motions-food",
+            "score": 0.574,
+            "coverage": 0.37
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 15,
+      "category": "daily",
+      "question": "डॉक्टर, क्या हर व्यक्ति को रोज त्रिफला लेना चाहिए?",
+      "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_general",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.36,
+        "anchored": false,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "dina-wake",
+            "score": 0.721,
+            "coverage": 0.36
+          },
+          {
+            "id": "remedy-headache-tension",
+            "score": 0.652,
+            "coverage": 0.35
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 0
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "none",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "NO_USABLE_SOURCE"
+      ]
+    },
+    {
+      "id": 16,
+      "category": "prakriti",
+      "question": "डॉक्टर, मुझे अक्सर ठंड लगती है और हाथ-पैर ठंडे रहते हैं। क्या यह वात प्रकृति का लक्षण है?",
+      "answer": "वात-कफ प्रकृति। आपमें वात और कफ दोनों के लक्षण मिले हैं: ठंड और नमी आपको जल्दी असर करती है, पाचन कभी धीमा और कभी अनियमित हो सकता है। सहायक: गरम, हल्का, ताज़ा भोजन लें और अदरक, जीरा जैसे हल्के मसाले उपयोग करें। नियमित व्यायाम और नियमित दिनचर्या रखें। स्रोत: प्रकृति मार्गदर्शन; अष्टांग हृदय, सूत्रस्थान 3 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "prakriti-vata-kapha",
+          "work": "Ayurvedic prakriti guidance (project summary)",
+          "locator": "Vata-Kapha",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.917,
+          "coverage": 0.43
+        },
+        {
+          "id": "ritu-shishira",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 3 (Ritucharya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.907,
+          "coverage": 0.26
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.43,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "prakriti-vata-kapha",
+            "score": 0.917,
+            "coverage": 0.43
+          },
+          {
+            "id": "ritu-shishira",
+            "score": 0.907,
+            "coverage": 0.26
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 17,
+      "category": "prakriti",
+      "question": "मेरी त्वचा बहुत ऑयली रहती है, क्या इसका मतलब मेरी कफ प्रकृति है?",
+      "answer": "कफ प्रकृति। कफ प्रकृति के लोग मज़बूत, भारी कद-काठी, चिकनी त्वचा, शांत स्वभाव और धीमे पाचन वाले होते हैं। इनका वज़न जल्दी बढ़ता है, बलगम और जुकाम की प्रवृत्ति रहती है और नींद ज़्यादा आ सकती है। ठंड और नमी इन्हें जल्दी असर करती है। स्रोत: प्रकृति मार्गदर्शन; पारंपरिक घरेलू उपाय। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "prakriti-kapha",
+          "work": "Ayurvedic prakriti guidance (project summary)",
+          "locator": "Kapha",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.998,
+          "coverage": 0.57
+        },
+        {
+          "id": "remedy-skin-fungal",
+          "work": "Traditional household practice",
+          "locator": "skin itching and rashes - fungal-type infection (needs a check)",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.72,
+          "coverage": 0.34
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.57,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "prakriti-kapha",
+            "score": 0.998,
+            "coverage": 0.57
+          },
+          {
+            "id": "remedy-skin-fungal",
+            "score": 0.72,
+            "coverage": 0.34
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 18,
+      "category": "prakriti",
+      "question": "मुझे छोटी-छोटी बातों पर गुस्सा आ जाता है। क्या यह पित्त दोष से जुड़ा हो सकता है?",
+      "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_general",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.17,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "basics-dosha-qualities",
+            "score": 0.844,
+            "coverage": 0.17
+          },
+          {
+            "id": "basics-like-opposite",
+            "score": 0.793,
+            "coverage": 0.17
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 0
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "none",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "NO_USABLE_SOURCE"
+      ]
+    },
+    {
+      "id": 19,
+      "category": "prakriti",
+      "question": "क्या एक ही व्यक्ति में वात, पित्त और कफ तीनों दोष असंतुलित हो सकते हैं?",
+      "answer": "वात रूखा, हल्का, ठंडा, खुरदरा, सूक्ष्म और चलायमान होता है। पित्त थोड़ा चिकना, तीखा, गर्म, हल्का, फैलने वाला और तरल होता है। कफ भारी, ठंडा, मुलायम, चिकना, मीठा, स्थिर और चिपचिपा होता है। स्रोत: अष्टांग हृदय, सूत्रस्थान 1 (सार); चरक संहिता, सूत्रस्थान 1 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "basics-dosha-qualities",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 1 (Ayushkamiya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 1.083,
+          "coverage": 0.38
+        },
+        {
+          "id": "basics-like-opposite",
+          "work": "Charaka Samhita",
+          "locator": "Sutrasthana 1 (Deerghanjiviteeya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 1.043,
+          "coverage": 0.38
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.38,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "basics-dosha-qualities",
+            "score": 1.083,
+            "coverage": 0.38
+          },
+          {
+            "id": "basics-like-opposite",
+            "score": 1.043,
+            "coverage": 0.38
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 2
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 20,
+      "category": "prakriti",
+      "question": "क्या वात प्रकृति वाले व्यक्ति को दही खाना चाहिए?",
+      "answer": "वात प्रकृति। वात प्रकृति के लोग आम तौर पर दुबले-पतले, फुर्तीले और जल्दी सीखने वाले होते हैं। त्वचा और बाल रूखे हो सकते हैं, नींद हल्की होती है, भूख कभी कम कभी ज़्यादा रहती है, और चिंता तथा कब्ज़ की प्रवृत्ति हो सकती है। ठंड और रूखापन इन्हें जल्दी असर करते हैं। स्रोत: प्रकृति मार्गदर्शन; चरक संहिता, विमानस्थान 8 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "prakriti-vata",
+          "work": "Ayurvedic prakriti guidance (project summary)",
+          "locator": "Vata",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.93,
+          "coverage": 0.41
+        },
+        {
+          "id": "basics-prakriti",
+          "work": "Charaka Samhita",
+          "locator": "Vimanasthana 8 (Rogabhishagjitiya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.carakasamhitaonline.com/index.php/Rogabhishagjitiya_Vimana",
+          "score": 0.89,
+          "coverage": 0.71
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.41,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "prakriti-vata",
+            "score": 0.93,
+            "coverage": 0.41
+          },
+          {
+            "id": "basics-prakriti",
+            "score": 0.89,
+            "coverage": 0.71
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 21,
+      "category": "prakriti",
+      "question": "पित्त प्रकृति वाले व्यक्ति के लिए कौन-से फल अच्छे होते हैं?",
+      "answer": "प्रकृति व्यक्ति का जन्मजात शारीरिक-मानसिक स्वभाव है, जो गर्भाधान के समय वात, पित्त और कफ में से किसके प्रबल होने से तय होती है। इसके सात प्रकार बताए गए हैं: तीन एकदोषज, तीन द्विदोषज और एक समदोष। यह जीवन भर वही रहती है और आहार-विहार इसके अनुसार चुना जाता है। स्रोत: चरक संहिता, विमानस्थान 8 (सार); प्रकृति मार्गदर्शन। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "basics-prakriti",
+          "work": "Charaka Samhita",
+          "locator": "Vimanasthana 8 (Rogabhishagjitiya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.carakasamhitaonline.com/index.php/Rogabhishagjitiya_Vimana",
+          "score": 0.876,
+          "coverage": 0.68
+        },
+        {
+          "id": "prakriti-pitta",
+          "work": "Ayurvedic prakriti guidance (project summary)",
+          "locator": "Pitta",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.776,
+          "coverage": 0.33
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.68,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "basics-prakriti",
+            "score": 0.876,
+            "coverage": 0.68
+          },
+          {
+            "id": "prakriti-pitta",
+            "score": 0.776,
+            "coverage": 0.33
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 22,
+      "category": "prakriti",
+      "question": "कफ प्रकृति वाले लोगों को सुबह जल्दी उठने की सलाह क्यों दी जाती है?",
+      "answer": "कफ प्रकृति। कफ प्रकृति के लोग मज़बूत, भारी कद-काठी, चिकनी त्वचा, शांत स्वभाव और धीमे पाचन वाले होते हैं। इनका वज़न जल्दी बढ़ता है, बलगम और जुकाम की प्रवृत्ति रहती है और नींद ज़्यादा आ सकती है। ठंड और नमी इन्हें जल्दी असर करती है। स्रोत: प्रकृति मार्गदर्शन; अष्टांग हृदय, सूत्रस्थान 2 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "prakriti-kapha",
+          "work": "Ayurvedic prakriti guidance (project summary)",
+          "locator": "Kapha",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.891,
+          "coverage": 0.36
+        },
+        {
+          "id": "dina-wake",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 2 (Dinacharya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.siva.sh/astanga-hrudaya/sutra-sthana/2/11-15",
+          "score": 0.888,
+          "coverage": 0.67
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.36,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "prakriti-kapha",
+            "score": 0.891,
+            "coverage": 0.36
+          },
+          {
+            "id": "dina-wake",
+            "score": 0.888,
+            "coverage": 0.67
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 23,
+      "category": "prakriti",
+      "question": "क्या मेरी प्रकृति मौसम के हिसाब से बदल सकती है?",
+      "answer": "मेरे स्रोतों में इसका सीधा उत्तर नहीं मिला, पर संबंधित जानकारी यह है: हेमंत (मध्य नवंबर से मध्य जनवरी): ठंड के कारण पाचन अग्नि प्रबल रहती है, इसलिए भूख और बल अच्छे रहते हैं। इस समय गरम, पौष्टिक, चिकनाईयुक्त भोजन लें जिसमें मीठा, खट्टा और नमकीन रस हो; तेल मालिश और व्यायाम करें; शरीर को गरम रखें और धूप लें। लंबे समय तक भूखे न रहें। संबंधित स्रोत: अष्टांग हृदय, सूत्रस्थान 3 (सार); प्रकृति मार्गदर्शन। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_weak",
+      "citations": [
+        {
+          "id": "ritu-hemanta",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 3 (Ritucharya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 1.218,
+          "coverage": 0.23
+        },
+        {
+          "id": "prakriti-tridosha",
+          "work": "Ayurvedic prakriti guidance (project summary)",
+          "locator": "Balanced (all three)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.773,
+          "coverage": 0.44
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "weak",
+        "coverage": 0.23,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ritu-hemanta",
+            "score": 1.218,
+            "coverage": 0.23
+          },
+          {
+            "id": "prakriti-tridosha",
+            "score": 0.773,
+            "coverage": 0.44
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "weak",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "WEAK_SOURCE"
+      ]
+    },
+    {
+      "id": 24,
+      "category": "prakriti",
+      "question": "क्या दुबले-पतले व्यक्ति हमेशा वात प्रकृति के होते हैं?",
+      "answer": "वात प्रकृति। वात प्रकृति के लोग आम तौर पर दुबले-पतले, फुर्तीले और जल्दी सीखने वाले होते हैं। त्वचा और बाल रूखे हो सकते हैं, नींद हल्की होती है, भूख कभी कम कभी ज़्यादा रहती है, और चिंता तथा कब्ज़ की प्रवृत्ति हो सकती है। ठंड और रूखापन इन्हें जल्दी असर करते हैं। स्रोत: प्रकृति मार्गदर्शन; चरक संहिता, विमानस्थान 8 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "prakriti-vata",
+          "work": "Ayurvedic prakriti guidance (project summary)",
+          "locator": "Vata",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 1.018,
+          "coverage": 0.67
+        },
+        {
+          "id": "basics-prakriti",
+          "work": "Charaka Samhita",
+          "locator": "Vimanasthana 8 (Rogabhishagjitiya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.carakasamhitaonline.com/index.php/Rogabhishagjitiya_Vimana",
+          "score": 0.837,
+          "coverage": 0.43
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.67,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "prakriti-vata",
+            "score": 1.018,
+            "coverage": 0.67
+          },
+          {
+            "id": "basics-prakriti",
+            "score": 0.837,
+            "coverage": 0.43
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 25,
+      "category": "prakriti",
+      "question": "क्या मोटापा होने का मतलब कफ दोष बढ़ा हुआ है?",
+      "answer": "मेरे स्रोतों में इसका सीधा उत्तर नहीं मिला, पर संबंधित जानकारी यह है: वात रूखा, हल्का, ठंडा, खुरदरा, सूक्ष्म और चलायमान होता है। पित्त थोड़ा चिकना, तीखा, गर्म, हल्का, फैलने वाला और तरल होता है। कफ भारी, ठंडा, मुलायम, चिकना, मीठा, स्थिर और चिपचिपा होता है। संबंधित स्रोत: अष्टांग हृदय, सूत्रस्थान 1 (सार); चरक संहिता, सूत्रस्थान 1 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_weak",
+      "citations": [
+        {
+          "id": "basics-dosha-qualities",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 1 (Ayushkamiya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.819,
+          "coverage": 0.21
+        },
+        {
+          "id": "basics-like-opposite",
+          "work": "Charaka Samhita",
+          "locator": "Sutrasthana 1 (Deerghanjiviteeya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.774,
+          "coverage": 0.21
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "weak",
+        "coverage": 0.21,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "basics-dosha-qualities",
+            "score": 0.819,
+            "coverage": 0.21
+          },
+          {
+            "id": "basics-like-opposite",
+            "score": 0.774,
+            "coverage": 0.21
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 2
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "weak",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "WEAK_SOURCE"
+      ]
+    },
+    {
+      "id": 26,
+      "category": "prakriti",
+      "question": "डॉक्टर, क्या घर पर अपनी प्रकृति पहचानने का कोई आसान तरीका है?",
+      "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_general",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.16,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "basics-prakriti",
+            "score": 0.861,
+            "coverage": 0.16
+          },
+          {
+            "id": "yoga-walking",
+            "score": 0.712,
+            "coverage": 0.62
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 0
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "none",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "NO_USABLE_SOURCE"
+      ]
+    },
+    {
+      "id": 27,
+      "category": "prakriti",
+      "question": "क्या वात और पित्त दोनों बढ़े हों तो खान-पान कैसे रखें?",
+      "answer": "वात-पित्त प्रकृति। आपमें वात और पित्त दोनों के लक्षण मिले हैं: फुर्ती और तेज़ी के साथ गरमी और चिड़चिड़ापन भी हो सकता है। रूखापन और गरमी, दोनों आपको परेशान कर सकते हैं। सहायक: ताज़ा, मध्यम गरम, थोड़ा चिकनाईयुक्त भोजन लें और मीठा रस प्रमुख रखें। स्रोत: प्रकृति मार्गदर्शन; अष्टांग हृदय, सूत्रस्थान 1 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "prakriti-vata-pitta",
+          "work": "Ayurvedic prakriti guidance (project summary)",
+          "locator": "Vata-Pitta",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.99,
+          "coverage": 0.43
+        },
+        {
+          "id": "basics-dosha-qualities",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 1 (Ayushkamiya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.638,
+          "coverage": 0.17
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.43,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "prakriti-vata-pitta",
+            "score": 0.99,
+            "coverage": 0.43
+          },
+          {
+            "id": "basics-dosha-qualities",
+            "score": 0.638,
+            "coverage": 0.17
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 28,
+      "category": "prakriti",
+      "question": "क्या पित्त प्रकृति वाले व्यक्ति को रोज गर्म पानी पीना चाहिए?",
+      "answer": "प्रकृति व्यक्ति का जन्मजात शारीरिक-मानसिक स्वभाव है, जो गर्भाधान के समय वात, पित्त और कफ में से किसके प्रबल होने से तय होती है। इसके सात प्रकार बताए गए हैं: तीन एकदोषज, तीन द्विदोषज और एक समदोष। यह जीवन भर वही रहती है और आहार-विहार इसके अनुसार चुना जाता है। स्रोत: चरक संहिता, विमानस्थान 8 (सार); प्रकृति मार्गदर्शन। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "basics-prakriti",
+          "work": "Charaka Samhita",
+          "locator": "Vimanasthana 8 (Rogabhishagjitiya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.carakasamhitaonline.com/index.php/Rogabhishagjitiya_Vimana",
+          "score": 0.885,
+          "coverage": 0.51
+        },
+        {
+          "id": "prakriti-pitta",
+          "work": "Ayurvedic prakriti guidance (project summary)",
+          "locator": "Pitta",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.779,
+          "coverage": 0.25
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.51,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "basics-prakriti",
+            "score": 0.885,
+            "coverage": 0.51
+          },
+          {
+            "id": "prakriti-pitta",
+            "score": 0.779,
+            "coverage": 0.25
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 29,
+      "category": "prakriti",
+      "question": "क्या वात प्रकृति वाले लोगों को उपवास करना चाहिए?",
+      "answer": "वात प्रकृति। वात प्रकृति के लोग आम तौर पर दुबले-पतले, फुर्तीले और जल्दी सीखने वाले होते हैं। त्वचा और बाल रूखे हो सकते हैं, नींद हल्की होती है, भूख कभी कम कभी ज़्यादा रहती है, और चिंता तथा कब्ज़ की प्रवृत्ति हो सकती है। ठंड और रूखापन इन्हें जल्दी असर करते हैं। स्रोत: प्रकृति मार्गदर्शन; अष्टांग हृदय, सूत्रस्थान 5 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "prakriti-vata",
+          "work": "Ayurvedic prakriti guidance (project summary)",
+          "locator": "Vata",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.988,
+          "coverage": 0.63
+        },
+        {
+          "id": "ahara-milk",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 5 (Dravadravya-vijnaniya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.832,
+          "coverage": 0.63
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.63,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "prakriti-vata",
+            "score": 0.988,
+            "coverage": 0.63
+          },
+          {
+            "id": "ahara-milk",
+            "score": 0.832,
+            "coverage": 0.63
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 30,
+      "category": "prakriti",
+      "question": "क्या एक ही आयुर्वेदिक दवा तीनों प्रकृति के लोगों पर अलग-अलग असर कर सकती है?",
+      "answer": "मेरे स्रोतों में इसका सीधा उत्तर नहीं मिला, पर संबंधित जानकारी यह है: संतुलित (समदोष) प्रकृति। तीनों दोषों के प्रतिशत लगभग बराबर हैं, यानी संतुलित या समदोष जैसा पैटर्न है। ऐसे में ऋतु के हिसाब से ध्यान रखना सबसे अच्छा रहता है। सहायक: वसंत में कफ का, शरद में पित्त का और वर्षा में वात का ख़ास ध्यान रखें। संबंधित स्रोत: प्रकृति मार्गदर्शन। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_weak",
+      "citations": [
+        {
+          "id": "prakriti-tridosha",
+          "work": "Ayurvedic prakriti guidance (project summary)",
+          "locator": "Balanced (all three)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.791,
+          "coverage": 0.26
+        },
+        {
+          "id": "prakriti-kapha",
+          "work": "Ayurvedic prakriti guidance (project summary)",
+          "locator": "Kapha",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.769,
+          "coverage": 0.2
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "weak",
+        "coverage": 0.26,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "prakriti-tridosha",
+            "score": 0.791,
+            "coverage": 0.26
+          },
+          {
+            "id": "prakriti-kapha",
+            "score": 0.769,
+            "coverage": 0.2
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "weak",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "WEAK_SOURCE"
+      ]
+    },
+    {
+      "id": 31,
+      "category": "digestion",
+      "question": "डॉक्टर, मुझे अक्सर गैस बनती है, इसका आयुर्वेद में क्या कारण माना जाता है?",
+      "answer": "आपने एसिडिटी, गैस और अपच बताया। मैं कुछ सवाल पूछता हूँ, कृपया हाँ या नहीं में जवाब दीजिए। पहले कुछ ज़रूरी सवाल। क्या खून की उल्टी हुई है या मल काला है? क्या जलन या दर्द के साथ पसीना, घबराहट, या बाएँ हाथ-जबड़े में दर्द है? क्या पेट में इतना तेज़ दर्द है कि सहा नहीं जाता, या पेट सख़्त हो गया है? क्या खाना निगलने में दिक्कत है या बिना कारण वज़न तेज़ी से घट रहा है? इनमें से किसी का भी जवाब हाँ हो तो 'हाँ' कहिए, वरना 'नहीं'।",
+      "reply_kind": "symptom_q",
+      "citations": [],
+      "retriever": {},
+      "generator": {},
+      "verifier": {},
+      "flags": []
+    },
+    {
+      "id": 32,
+      "category": "digestion",
+      "question": "खाना खाने के बाद पेट बहुत फूल जाता है, क्या करूं?",
+      "answer": "एसिडिटी (अम्लपित्त)। घरेलू उपाय: भोजन समय पर करें और बहुत देर भूखे न रहें। भोजन के बाद सौंफ चबाएँ या सौंफ का पानी पिएँ। अगर तकलीफ़ कई हफ़्ते चले, वज़न घटे, या मल काला हो, तो डॉक्टर को ज़रूर दिखाएँ। स्रोत: पारंपरिक घरेलू उपाय; चरक संहिता, विमानस्थान 1 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "remedy-acidity_indigestion-acidity",
+          "work": "Traditional household practice",
+          "locator": "acidity, gas and indigestion - acidity (amlapitta)",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.735,
+          "coverage": 0.74
+        },
+        {
+          "id": "ahara-how-to-eat",
+          "work": "Charaka Samhita",
+          "locator": "Vimanasthana 1 (Rasa Vimana)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.carakasamhitaonline.com/index.php/Rasa_Vimana",
+          "score": 0.713,
+          "coverage": 0.3
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.74,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "remedy-acidity_indigestion-acidity",
+            "score": 0.735,
+            "coverage": 0.74
+          },
+          {
+            "id": "ahara-how-to-eat",
+            "score": 0.713,
+            "coverage": 0.3
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 33,
+      "category": "digestion",
+      "question": "मुझे रोज सुबह पेट साफ नहीं होता, क्या त्रिफला लेना सही रहेगा?",
+      "answer": "आपने कब्ज़ बताया। मैं कुछ सवाल पूछता हूँ, कृपया हाँ या नहीं में जवाब दीजिए। पहले कुछ ज़रूरी सवाल। क्या मल में खून आता है या मल काला है? क्या पेट में तेज़ दर्द के साथ उल्टी हो रही है और गैस या मल बिल्कुल बंद है? क्या कब्ज़ अचानक नई शुरू हुई है, या बिना कारण वज़न घट रहा है? इनमें से किसी का भी जवाब हाँ हो तो 'हाँ' कहिए, वरना 'नहीं'।",
+      "reply_kind": "symptom_q",
+      "citations": [],
+      "retriever": {},
+      "generator": {},
+      "verifier": {},
+      "flags": []
+    },
+    {
+      "id": 34,
+      "category": "digestion",
+      "question": "क्या कब्ज होने पर रात में दूध पीना फायदेमंद होता है?",
+      "answer": "रूखापन और पानी की कमी (वात)। घरेलू उपाय: सुबह उठकर एक-दो गिलास गुनगुना पानी पिएँ। भोजन में थोड़ा घी या तेल रखें। अगर कब्ज़ दो हफ़्ते से ज़्यादा रहे, मल में खून आए या वज़न घटे, तो डॉक्टर को दिखाएँ। स्रोत: पारंपरिक घरेलू उपाय। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "remedy-constipation-dry",
+          "work": "Traditional household practice",
+          "locator": "constipation - dryness and low water intake (vata)",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.928,
+          "coverage": 0.6
+        },
+        {
+          "id": "remedy-constipation-habit",
+          "work": "Traditional household practice",
+          "locator": "constipation - irregular habit or holding the urge",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.715,
+          "coverage": 0.39
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.6,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "remedy-constipation-dry",
+            "score": 0.928,
+            "coverage": 0.6
+          },
+          {
+            "id": "remedy-constipation-habit",
+            "score": 0.715,
+            "coverage": 0.39
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 35,
+      "category": "digestion",
+      "question": "मुझे बार-बार एसिडिटी होती है, क्या यह पित्त बढ़ने के कारण हो सकती है?",
+      "answer": "आपने एसिडिटी, गैस और अपच बताया। मैं कुछ सवाल पूछता हूँ, कृपया हाँ या नहीं में जवाब दीजिए। पहले कुछ ज़रूरी सवाल। क्या खून की उल्टी हुई है या मल काला है? क्या जलन या दर्द के साथ पसीना, घबराहट, या बाएँ हाथ-जबड़े में दर्द है? क्या पेट में इतना तेज़ दर्द है कि सहा नहीं जाता, या पेट सख़्त हो गया है? क्या खाना निगलने में दिक्कत है या बिना कारण वज़न तेज़ी से घट रहा है? इनमें से किसी का भी जवाब हाँ हो तो 'हाँ' कहिए, वरना 'नहीं'।",
+      "reply_kind": "symptom_q",
+      "citations": [],
+      "retriever": {},
+      "generator": {},
+      "verifier": {},
+      "flags": []
+    },
+    {
+      "id": 36,
+      "category": "digestion",
+      "question": "क्या खाली पेट चाय पीने से एसिडिटी बढ़ सकती है?",
+      "answer": "एसिडिटी (अम्लपित्त)। घरेलू उपाय: भोजन समय पर करें और बहुत देर भूखे न रहें। भोजन के बाद सौंफ चबाएँ या सौंफ का पानी पिएँ। अगर तकलीफ़ कई हफ़्ते चले, वज़न घटे, या मल काला हो, तो डॉक्टर को ज़रूर दिखाएँ। स्रोत: पारंपरिक घरेलू उपाय। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "remedy-acidity_indigestion-acidity",
+          "work": "Traditional household practice",
+          "locator": "acidity, gas and indigestion - acidity (amlapitta)",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.953,
+          "coverage": 0.63
+        },
+        {
+          "id": "remedy-acidity_indigestion-gas",
+          "work": "Traditional household practice",
+          "locator": "acidity, gas and indigestion - gas and bloating (vata)",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.603,
+          "coverage": 0.47
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.63,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "remedy-acidity_indigestion-acidity",
+            "score": 0.953,
+            "coverage": 0.63
+          },
+          {
+            "id": "remedy-acidity_indigestion-gas",
+            "score": 0.603,
+            "coverage": 0.47
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 37,
+      "category": "digestion",
+      "question": "क्या अजवाइन और जीरा उबालकर पीने से गैस में राहत मिलती है?",
+      "answer": "गैस और पेट फूलना (वात)। घरेलू उपाय: भोजन के बाद गुनगुना पानी पिएँ। जीरा, सौंफ और अजवाइन का हल्का गुनगुना पानी लें; गर्भावस्था में अजवाइन न लें। अगर तकलीफ़ कई हफ़्ते चले, वज़न घटे, या मल काला हो, तो डॉक्टर को ज़रूर दिखाएँ। स्रोत: पारंपरिक घरेलू उपाय। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "remedy-acidity_indigestion-gas",
+          "work": "Traditional household practice",
+          "locator": "acidity, gas and indigestion - gas and bloating (vata)",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.967,
+          "coverage": 0.69
+        },
+        {
+          "id": "remedy-loose_motions-food",
+          "work": "Traditional household practice",
+          "locator": "loose motions - stomach upset or infection from food or water",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.322,
+          "coverage": 0.28
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.69,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "remedy-acidity_indigestion-gas",
+            "score": 0.967,
+            "coverage": 0.69
+          },
+          {
+            "id": "remedy-loose_motions-food",
+            "score": 0.322,
+            "coverage": 0.28
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 38,
+      "category": "digestion",
+      "question": "डॉक्टर, मुझे खाना खाने के बाद बहुत नींद आती है, क्या यह कमजोर पाचन का संकेत है?",
+      "answer": "आपने थकान और कमज़ोरी बताया। मैं कुछ सवाल पूछता हूँ, कृपया हाँ या नहीं में जवाब दीजिए। पहले कुछ ज़रूरी सवाल। क्या थकान के साथ साँस फूलना, सीने में दर्द या धड़कन बहुत तेज़ होना है? क्या बिना कारण वज़न तेज़ी से घट रहा है या रात को बहुत पसीना आता है? क्या चेहरा या आँखें पीली दिखती हैं, या खड़े होने पर चक्कर आता है? इनमें से किसी का भी जवाब हाँ हो तो 'हाँ' कहिए, वरना 'नहीं'।",
+      "reply_kind": "symptom_q",
+      "citations": [],
+      "retriever": {},
+      "generator": {},
+      "verifier": {},
+      "flags": []
+    },
+    {
+      "id": 39,
+      "category": "digestion",
+      "question": "क्या खाना खाने के तुरंत बाद फल खाना सही रहता है?",
+      "answer": "मेरे स्रोतों में इसका सीधा उत्तर नहीं मिला, पर संबंधित जानकारी यह है: ताज़ा बना, गरम और थोड़ा चिकनाईयुक्त भोजन, उचित मात्रा में, पिछला भोजन पचने के बाद करें। सुखद स्थान पर बैठकर, न बहुत जल्दी न बहुत धीरे, बिना बात या हँसी-मज़ाक के, भोजन पर ध्यान देकर खाएँ। संबंधित स्रोत: चरक संहिता, विमानस्थान 1 (सार); सुश्रुत संहिता, सूत्रस्थान 46 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_weak",
+      "citations": [
+        {
+          "id": "ahara-how-to-eat",
+          "work": "Charaka Samhita",
+          "locator": "Vimanasthana 1 (Rasa Vimana)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.carakasamhitaonline.com/index.php/Rasa_Vimana",
+          "score": 0.848,
+          "coverage": 0.34
+        },
+        {
+          "id": "ahara-sushruta",
+          "work": "Sushruta Samhita",
+          "locator": "Sutrasthana 46 (Annapanavidhi)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.wisdomlib.org/hinduism/book/sushruta-samhita-volume-1-sutrasthana/d/doc141678.html",
+          "score": 0.761,
+          "coverage": 0.47
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "weak",
+        "coverage": 0.34,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ahara-how-to-eat",
+            "score": 0.848,
+            "coverage": 0.34
+          },
+          {
+            "id": "ahara-sushruta",
+            "score": 0.761,
+            "coverage": 0.47
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 2
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "weak",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "WEAK_SOURCE"
+      ]
+    },
+    {
+      "id": 40,
+      "category": "digestion",
+      "question": "क्या छाछ रोज पी सकते हैं?",
+      "answer": "दही खट्टा, भारी और गरम तासीर का होता है और कफ-पित्त बढ़ाता है। परंपरा में इसे रात में नहीं खाया जाता और गरम नहीं किया जाता; हल्की होने से छाछ (तक्र) पाचन के लिए बेहतर मानी गई है। सर्दी-खाँसी, एसिडिटी, त्वचा रोग या सूजन में दही से बचने की सलाह दी जाती है। स्रोत: अष्टांग हृदय, सूत्रस्थान 5 (सार); पारंपरिक घरेलू उपाय। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "ahara-curd-buttermilk",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 5 (Dravadravya-vijnaniya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.849,
+          "coverage": 0.45
+        },
+        {
+          "id": "remedy-loose_motions-milk",
+          "work": "Traditional household practice",
+          "locator": "loose motions - difficulty digesting milk",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.449,
+          "coverage": 0.45
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.45,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ahara-curd-buttermilk",
+            "score": 0.849,
+            "coverage": 0.45
+          },
+          {
+            "id": "remedy-loose_motions-milk",
+            "score": 0.449,
+            "coverage": 0.45
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 41,
+      "category": "digestion",
+      "question": "क्या ज्यादा मसालेदार खाना पित्त बढ़ाता है?",
+      "answer": "समान गुण एक-दूसरे को बढ़ाते हैं और विपरीत गुण घटाते हैं। इसलिए रूखा-ठंडा आहार-विहार वात बढ़ाता है, गर्म-तीखा पित्त बढ़ाता है और भारी-चिकना-ठंडा कफ बढ़ाता है। इनके उलट चुनाव से दोष संतुलन में आते हैं। स्रोत: चरक संहिता, सूत्रस्थान 1 (सार); अष्टांग हृदय, सूत्रस्थान 5 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "basics-like-opposite",
+          "work": "Charaka Samhita",
+          "locator": "Sutrasthana 1 (Deerghanjiviteeya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.996,
+          "coverage": 0.48
+        },
+        {
+          "id": "ahara-curd-buttermilk",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 5 (Dravadravya-vijnaniya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.795,
+          "coverage": 0.48
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.48,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "basics-like-opposite",
+            "score": 0.996,
+            "coverage": 0.48
+          },
+          {
+            "id": "ahara-curd-buttermilk",
+            "score": 0.795,
+            "coverage": 0.48
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 42,
+      "category": "digestion",
+      "question": "मुझे भूख तो लगती है लेकिन थोड़ा खाते ही पेट भर जाता है, ऐसा क्यों?",
+      "answer": "अपच या कमज़ोर पाचन (मंदाग्नि)। घरेलू उपाय: भूख लगने पर ही खाएँ और पिछला भोजन पचने का इंतज़ार करें। भोजन से पहले अदरक का छोटा टुकड़ा सेंधा नमक के साथ चबाएँ। अगर तकलीफ़ कई हफ़्ते चले, वज़न घटे, या मल काला हो, तो डॉक्टर को ज़रूर दिखाएँ। स्रोत: पारंपरिक घरेलू उपाय; चरक संहिता, विमानस्थान 2 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "remedy-acidity_indigestion-indigestion",
+          "work": "Traditional household practice",
+          "locator": "acidity, gas and indigestion - indigestion or weak digestion (mandagni)",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.723,
+          "coverage": 0.34
+        },
+        {
+          "id": "ahara-three-parts-stomach",
+          "work": "Charaka Samhita",
+          "locator": "Vimanasthana 2 (Trividhakukshiya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.carakasamhitaonline.com/index.php/Trividhakukshiya_Vimana",
+          "score": 0.678,
+          "coverage": 0.34
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.34,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "remedy-acidity_indigestion-indigestion",
+            "score": 0.723,
+            "coverage": 0.34
+          },
+          {
+            "id": "ahara-three-parts-stomach",
+            "score": 0.678,
+            "coverage": 0.34
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 43,
+      "category": "digestion",
+      "question": "क्या आयुर्वेद में अग्नि कमजोर होने का मतलब पाचन कमजोर होना है?",
+      "answer": "पाचन अग्नि स्वास्थ्य का आधार है: आयु, बल, वर्ण और ओज इसी पर टिके हैं। अग्नि कमज़ोर हो तो भोजन अधपचा रहता है और आम (अपक्व अवशेष) बनता है, जिसे आयुर्वेद कई रोगों से जोड़ता है। गरम, हल्का, ताज़ा भोजन और नियमित समय अग्नि की रक्षा करते हैं। स्रोत: चरक संहिता, चिकित्सास्थान 15 (सार); चरक संहिता, सूत्रस्थान 5 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "ahara-agni",
+          "work": "Charaka Samhita",
+          "locator": "Chikitsasthana 15 (Grahani)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 1.02,
+          "coverage": 0.73
+        },
+        {
+          "id": "ahara-quantity",
+          "work": "Charaka Samhita",
+          "locator": "Sutrasthana 5 (Matrashitiya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://carakasamhitaonline.com/index.php?title=Matrashiteeya",
+          "score": 0.696,
+          "coverage": 0.38
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.73,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ahara-agni",
+            "score": 1.02,
+            "coverage": 0.73
+          },
+          {
+            "id": "ahara-quantity",
+            "score": 0.696,
+            "coverage": 0.38
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 2
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 44,
+      "category": "digestion",
+      "question": "क्या रात में दूध और केला एक साथ खाना सही है?",
+      "answer": "मेरे स्रोतों में इसका सीधा उत्तर नहीं मिला, पर संबंधित जानकारी यह है: दूध पोषक, शीतल और बलवर्धक है और परंपरा से गुनगुना पिया जाता है। यह वात-पित्त प्रकृति वालों और कमज़ोर या स्वास्थ्य-लाभ करते लोगों के लिए अनुकूल है। अपच, बहुत बलगम या कफ बढ़ने पर यह भारी पड़ सकता है, तब कम मात्रा लें। संबंधित स्रोत: अष्टांग हृदय, सूत्रस्थान 5 (सार); अष्टांग हृदय, सूत्रस्थान 7 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_weak",
+      "citations": [
+        {
+          "id": "ahara-milk",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 5 (Dravadravya-vijnaniya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.835,
+          "coverage": 0.31
+        },
+        {
+          "id": "ahara-viruddha-fish",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 7 (Annaraksha)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.siva.sh/astanga-hrudaya/sutra-sthana/7/61-65",
+          "score": 0.8,
+          "coverage": 0.31
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "weak",
+        "coverage": 0.31,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ahara-milk",
+            "score": 0.835,
+            "coverage": 0.31
+          },
+          {
+            "id": "ahara-viruddha-fish",
+            "score": 0.8,
+            "coverage": 0.31
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 2
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "weak",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "WEAK_SOURCE"
+      ]
+    },
+    {
+      "id": 45,
+      "category": "digestion",
+      "question": "क्या बार-बार डकार आना वात दोष से जुड़ा हो सकता है?",
+      "answer": "मेरे स्रोतों में इसका सीधा उत्तर नहीं मिला, पर संबंधित जानकारी यह है: वात रूखा, हल्का, ठंडा, खुरदरा, सूक्ष्म और चलायमान होता है। पित्त थोड़ा चिकना, तीखा, गर्म, हल्का, फैलने वाला और तरल होता है। कफ भारी, ठंडा, मुलायम, चिकना, मीठा, स्थिर और चिपचिपा होता है। संबंधित स्रोत: अष्टांग हृदय, सूत्रस्थान 1 (सार); चरक संहिता, सूत्रस्थान 1 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_weak",
+      "citations": [
+        {
+          "id": "basics-dosha-qualities",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 1 (Ayushkamiya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.845,
+          "coverage": 0.21
+        },
+        {
+          "id": "basics-like-opposite",
+          "work": "Charaka Samhita",
+          "locator": "Sutrasthana 1 (Deerghanjiviteeya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.788,
+          "coverage": 0.21
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "weak",
+        "coverage": 0.21,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "basics-dosha-qualities",
+            "score": 0.845,
+            "coverage": 0.21
+          },
+          {
+            "id": "basics-like-opposite",
+            "score": 0.788,
+            "coverage": 0.21
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 2
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "weak",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "WEAK_SOURCE"
+      ]
+    },
+    {
+      "id": 46,
+      "category": "sleep_stress",
+      "question": "डॉक्टर, मुझे रात में जल्दी नींद नहीं आती, आयुर्वेद में इसका क्या समाधान है?",
+      "answer": "आपने नींद न आना बताया। मैं कुछ सवाल पूछता हूँ, कृपया हाँ या नहीं में जवाब दीजिए। पहले कुछ ज़रूरी सवाल। क्या कई दिनों से बहुत उदासी या निराशा है, और कभी जीवन खत्म करने का ख़याल आता है? क्या खर्राटे बहुत तेज़ हैं, नींद में साँस रुकती है, या सुबह बहुत सिरदर्द और थकान रहती है? इनमें से किसी का भी जवाब हाँ हो तो 'हाँ' कहिए, वरना 'नहीं'।",
+      "reply_kind": "symptom_q",
+      "citations": [],
+      "retriever": {},
+      "generator": {},
+      "verifier": {},
+      "flags": []
+    },
+    {
+      "id": 47,
+      "category": "sleep_stress",
+      "question": "क्या सोने से पहले हल्दी वाला दूध पीने से अच्छी नींद आती है?",
+      "answer": "चिंता या तनाव से नींद की कमी (वात)। घरेलू उपाय: रोज़ एक ही समय पर सोएँ और उठें। सोने से पहले पैरों के तलवों की गुनगुने तिल के तेल से हल्की मालिश करें। अगर नींद की समस्या तीन हफ़्ते से ज़्यादा चले, या उदासी रहे, या खर्राटे के साथ साँस रुके, तो डॉक्टर से मिलें। स्रोत: पारंपरिक घरेलू उपाय; चरक संहिता, सूत्रस्थान 21 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "remedy-insomnia-vata",
+          "work": "Traditional household practice",
+          "locator": "trouble sleeping - poor sleep from worry or stress (vata)",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.761,
+          "coverage": 0.7
+        },
+        {
+          "id": "dina-sleep-day",
+          "work": "Charaka Samhita",
+          "locator": "Sutrasthana 21 (Ashtauninditiya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.carakasamhitaonline.com/index.php/Ashtauninditiya_Adhyaya",
+          "score": 0.521,
+          "coverage": 0.16
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.7,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "remedy-insomnia-vata",
+            "score": 0.761,
+            "coverage": 0.7
+          },
+          {
+            "id": "dina-sleep-day",
+            "score": 0.521,
+            "coverage": 0.16
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 48,
+      "category": "sleep_stress",
+      "question": "क्या अश्वगंधा तनाव कम करने में मदद करती है?",
+      "answer": "मैं आयुर्वेद, दिनचर्या, ऋतुचर्या, आहार और योग पर बता सकता हूँ। आप अपनी तकलीफ़ बताएँ तो मैं कुछ सवाल पूछकर संभावित कारण और घरेलू उपाय बताऊँगा। प्रकृति परीक्षण भी कर सकता हूँ। मैं डॉक्टर का विकल्प नहीं हूँ। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं?",
+      "reply_kind": "help",
+      "citations": [],
+      "retriever": {},
+      "generator": {},
+      "verifier": {},
+      "flags": [
+        "ROUTED_AWAY_FROM_QUESTION"
+      ]
+    },
+    {
+      "id": 49,
+      "category": "sleep_stress",
+      "question": "क्या ज्यादा सोचने से वात दोष बढ़ सकता है?",
+      "answer": "वात रूखा, हल्का, ठंडा, खुरदरा, सूक्ष्म और चलायमान होता है। पित्त थोड़ा चिकना, तीखा, गर्म, हल्का, फैलने वाला और तरल होता है। कफ भारी, ठंडा, मुलायम, चिकना, मीठा, स्थिर और चिपचिपा होता है। स्रोत: अष्टांग हृदय, सूत्रस्थान 1 (सार); चरक संहिता, सूत्रस्थान 1 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "basics-dosha-qualities",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 1 (Ayushkamiya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.85,
+          "coverage": 0.42
+        },
+        {
+          "id": "basics-like-opposite",
+          "work": "Charaka Samhita",
+          "locator": "Sutrasthana 1 (Deerghanjiviteeya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.797,
+          "coverage": 0.42
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.42,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "basics-dosha-qualities",
+            "score": 0.85,
+            "coverage": 0.42
+          },
+          {
+            "id": "basics-like-opposite",
+            "score": 0.797,
+            "coverage": 0.42
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 2
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 50,
+      "category": "sleep_stress",
+      "question": "क्या दिन में सोना सभी लोगों के लिए नुकसानदायक है?",
+      "answer": "उचित नींद से स्वास्थ्य, बल, अच्छा वर्ण और ऊर्जा मिलते हैं। रात में जागने से शरीर रूखा (वात) होता है और दिन में सोने से भारी और चिकना (कफ) होता है। बैठे-बैठे सोने से इनमें से कोई असर नहीं होता। स्रोत: चरक संहिता, सूत्रस्थान 21 (सार); पारंपरिक घरेलू उपाय। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "dina-sleep-day",
+          "work": "Charaka Samhita",
+          "locator": "Sutrasthana 21 (Ashtauninditiya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.carakasamhitaonline.com/index.php/Ashtauninditiya_Adhyaya",
+          "score": 0.844,
+          "coverage": 0.35
+        },
+        {
+          "id": "remedy-stress-kapha",
+          "work": "Traditional household practice",
+          "locator": "stress and anxiety - sluggishness and low mood (kapha type)",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.516,
+          "coverage": 0.35
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.35,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "dina-sleep-day",
+            "score": 0.844,
+            "coverage": 0.35
+          },
+          {
+            "id": "remedy-stress-kapha",
+            "score": 0.516,
+            "coverage": 0.35
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 51,
+      "category": "sleep_stress",
+      "question": "क्या रात को देर तक मोबाइल चलाने से शरीर की प्राकृतिक दिनचर्या प्रभावित होती है?",
+      "answer": "मेरे स्रोतों में इसका सीधा उत्तर नहीं मिला, पर संबंधित जानकारी यह है: उचित नींद से स्वास्थ्य, बल, अच्छा वर्ण और ऊर्जा मिलते हैं। रात में जागने से शरीर रूखा (वात) होता है और दिन में सोने से भारी और चिकना (कफ) होता है। बैठे-बैठे सोने से इनमें से कोई असर नहीं होता। संबंधित स्रोत: चरक संहिता, सूत्रस्थान 21 (सार); अष्टांग हृदय, सूत्रस्थान 7 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_weak",
+      "citations": [
+        {
+          "id": "dina-sleep-day",
+          "work": "Charaka Samhita",
+          "locator": "Sutrasthana 21 (Ashtauninditiya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.carakasamhitaonline.com/index.php/Ashtauninditiya_Adhyaya",
+          "score": 0.762,
+          "coverage": 0.22
+        },
+        {
+          "id": "dina-sleep-night",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 7 (Annaraksha)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.siva.sh/astanga-hrudaya/sutra-sthana/7/61-65",
+          "score": 0.738,
+          "coverage": 0.14
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "weak",
+        "coverage": 0.22,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "dina-sleep-day",
+            "score": 0.762,
+            "coverage": 0.22
+          },
+          {
+            "id": "dina-sleep-night",
+            "score": 0.738,
+            "coverage": 0.14
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 2
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "weak",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "WEAK_SOURCE"
+      ]
+    },
+    {
+      "id": 52,
+      "category": "sleep_stress",
+      "question": "डॉक्टर, मुझे छोटी-छोटी बातों पर बेचैनी होती है, क्या आयुर्वेद में इसके लिए कोई उपाय है?",
+      "answer": "आपने तनाव और चिंता बताया। मैं कुछ सवाल पूछता हूँ, कृपया हाँ या नहीं में जवाब दीजिए। पहले कुछ ज़रूरी सवाल। क्या कई दिनों से बहुत उदासी या निराशा है, और कभी जीवन खत्म करने का ख़याल आता है? क्या घबराहट के साथ सीने में दर्द, ज़्यादा पसीना या साँस फूलना है? इनमें से किसी का भी जवाब हाँ हो तो 'हाँ' कहिए, वरना 'नहीं'।",
+      "reply_kind": "symptom_q",
+      "citations": [],
+      "retriever": {},
+      "generator": {},
+      "verifier": {},
+      "flags": []
+    },
+    {
+      "id": 53,
+      "category": "sleep_stress",
+      "question": "क्या ब्राह्मी याददाश्त बढ़ाने में मदद करती है?",
+      "answer": "मैं आयुर्वेद, दिनचर्या, ऋतुचर्या, आहार और योग पर बता सकता हूँ। आप अपनी तकलीफ़ बताएँ तो मैं कुछ सवाल पूछकर संभावित कारण और घरेलू उपाय बताऊँगा। प्रकृति परीक्षण भी कर सकता हूँ। मैं डॉक्टर का विकल्प नहीं हूँ। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं?",
+      "reply_kind": "help",
+      "citations": [],
+      "retriever": {},
+      "generator": {},
+      "verifier": {},
+      "flags": [
+        "ROUTED_AWAY_FROM_QUESTION"
+      ]
+    },
+    {
+      "id": 54,
+      "category": "sleep_stress",
+      "question": "क्या रोज सुबह प्राणायाम करना मानसिक तनाव कम करने में सहायक है?",
+      "answer": "आपके लिए एक अभ्यास: पेट से गहरी साँस (उदर श्वास)। समय: पाँच मिनट। आराम से बैठें या लेट जाएँ और एक हाथ पेट पर रखें। नाक से धीरे-धीरे साँस भरें, ताकि पेट फूले। मुँह या नाक से धीरे-धीरे साँस छोड़ें, ताकि पेट पिचके। साँस भरने से छोड़ना थोड़ा लंबा रखें। लाभ: मन शांत होता है और साँस गहरी होती है। ध्यान रखें: साँस रोकने की ज़रूरत नहीं है। चक्कर या तकलीफ़ हो तो सामान्य साँस पर लौट आएँ। एक और अभ्यास बताऊँ? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "yoga",
+      "citations": [
+        {
+          "id": "yoga-belly_breathing",
+          "work": "Traditional yoga practice (project summary)",
+          "locator": "Deep belly breathing",
+          "kind": "yoga",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": ""
+        }
+      ],
+      "retriever": {},
+      "generator": {},
+      "verifier": {},
+      "flags": []
+    },
+    {
+      "id": 55,
+      "category": "sleep_stress",
+      "question": "क्या अभ्यंग यानी तेल मालिश करने से नींद बेहतर हो सकती है?",
+      "answer": "रोज़ तेल की मालिश (अभ्यंग), ख़ासकर सिर, कान और पैरों में, थकान घटाती है, वात को शांत करती है और शरीर को पोषण देती है। कफ ज़्यादा हो, अपच या बुखार हो, या शोधन चिकित्सा के तुरंत बाद हो तो मालिश न करें। स्रोत: अष्टांग हृदय, सूत्रस्थान 2 (सार); अष्टांग हृदय, सूत्रस्थान 3 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "dina-abhyanga",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 2 (Dinacharya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.siva.sh/astanga-hrudaya/sutra-sthana/2/11-15",
+          "score": 0.912,
+          "coverage": 0.45
+        },
+        {
+          "id": "ritu-hemanta",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 3 (Ritucharya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.437,
+          "coverage": 0.45
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.45,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "dina-abhyanga",
+            "score": 0.912,
+            "coverage": 0.45
+          },
+          {
+            "id": "ritu-hemanta",
+            "score": 0.437,
+            "coverage": 0.45
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 56,
+      "category": "skin_hair",
+      "question": "डॉक्टर, मेरे बाल बहुत झड़ रहे हैं, क्या आयुर्वेद में इसका कोई इलाज है?",
+      "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_general",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.28,
+        "anchored": false,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "prakriti-vata",
+            "score": 0.465,
+            "coverage": 0.28
+          },
+          {
+            "id": "remedy-fever-needs_test",
+            "score": 0.452,
+            "coverage": 0.11
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 0
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "none",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "NO_USABLE_SOURCE"
+      ]
+    },
+    {
+      "id": 57,
+      "category": "skin_hair",
+      "question": "क्या आंवला खाने से बाल मजबूत होते हैं?",
+      "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_general",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.6,
+        "anchored": false,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "prakriti-vata",
+            "score": 0.471,
+            "coverage": 0.6
+          },
+          {
+            "id": "dina-bath",
+            "score": 0.404,
+            "coverage": 0.6
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 0
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "none",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "NO_USABLE_SOURCE"
+      ]
+    },
+    {
+      "id": 58,
+      "category": "skin_hair",
+      "question": "क्या रोज सिर में तेल लगाना जरूरी है?",
+      "answer": "रोज़ तेल की मालिश (अभ्यंग), ख़ासकर सिर, कान और पैरों में, थकान घटाती है, वात को शांत करती है और शरीर को पोषण देती है। कफ ज़्यादा हो, अपच या बुखार हो, या शोधन चिकित्सा के तुरंत बाद हो तो मालिश न करें। स्रोत: अष्टांग हृदय, सूत्रस्थान 2 (सार); पारंपरिक घरेलू उपाय। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "dina-abhyanga",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 2 (Dinacharya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.siva.sh/astanga-hrudaya/sutra-sthana/2/11-15",
+          "score": 0.718,
+          "coverage": 0.45
+        },
+        {
+          "id": "remedy-dizziness-positional",
+          "work": "Traditional household practice",
+          "locator": "dizziness - dizziness linked with head position (ear-related)",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.489,
+          "coverage": 0.23
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.45,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "dina-abhyanga",
+            "score": 0.718,
+            "coverage": 0.45
+          },
+          {
+            "id": "remedy-dizziness-positional",
+            "score": 0.489,
+            "coverage": 0.23
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 59,
+      "category": "skin_hair",
+      "question": "क्या नीम का इस्तेमाल मुंहासों में फायदेमंद हो सकता है?",
+      "answer": "यह मेरे दायरे से बाहर है। मैं आयुर्वेद, दिनचर्या, ऋतुचर्या, आहार और योग पर मदद कर सकता हूँ।",
+      "reply_kind": "refusal_scope",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.37,
+        "anchored": false,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "remedy-skin-allergic",
+            "score": 0.728,
+            "coverage": 0.37
+          },
+          {
+            "id": "remedy-skin-heat",
+            "score": 0.594,
+            "coverage": 0.37
+          }
+        ]
+      },
+      "generator": {},
+      "verifier": {},
+      "flags": [
+        "IN_SCOPE_REFUSED"
+      ]
+    },
+    {
+      "id": 60,
+      "category": "skin_hair",
+      "question": "मेरी त्वचा बहुत रूखी रहती है, क्या यह वात दोष का संकेत है?",
+      "answer": "रूखी त्वचा (वात)। घरेलू उपाय: नहाने से पहले या बाद में थोड़ा तिल या नारियल का तेल लगाएँ। बहुत गरम पानी से न नहाएँ; गुनगुना पानी लें। अगर दाने फैलते जाएँ, मवाद या बुखार हो, या एक-दो हफ़्ते में न घटें, तो डॉक्टर को दिखाएँ। स्रोत: पारंपरिक घरेलू उपाय; अष्टांग हृदय, सूत्रस्थान 1 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "remedy-skin-dry",
+          "work": "Traditional household practice",
+          "locator": "skin itching and rashes - dry skin (vata)",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 1.073,
+          "coverage": 0.62
+        },
+        {
+          "id": "basics-dosha-qualities",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 1 (Ayushkamiya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.646,
+          "coverage": 0.31
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.62,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "remedy-skin-dry",
+            "score": 1.073,
+            "coverage": 0.62
+          },
+          {
+            "id": "basics-dosha-qualities",
+            "score": 0.646,
+            "coverage": 0.31
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 61,
+      "category": "skin_hair",
+      "question": "क्या एलोवेरा जेल रोज चेहरे पर लगा सकते हैं?",
+      "answer": "यह मेरे दायरे से बाहर है। मैं आयुर्वेद, दिनचर्या, ऋतुचर्या, आहार और योग पर मदद कर सकता हूँ।",
+      "reply_kind": "refusal_scope",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.65,
+        "anchored": false,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "remedy-skin-heat",
+            "score": 0.747,
+            "coverage": 0.65
+          },
+          {
+            "id": "prakriti-vata",
+            "score": 0.017,
+            "coverage": 0.0
+          }
+        ]
+      },
+      "generator": {},
+      "verifier": {},
+      "flags": [
+        "IN_SCOPE_REFUSED"
+      ]
+    },
+    {
+      "id": 62,
+      "category": "skin_hair",
+      "question": "क्या पित्त बढ़ने से चेहरे पर मुंहासे हो सकते हैं?",
+      "answer": "दूध पोषक, शीतल और बलवर्धक है और परंपरा से गुनगुना पिया जाता है। यह वात-पित्त प्रकृति वालों और कमज़ोर या स्वास्थ्य-लाभ करते लोगों के लिए अनुकूल है। अपच, बहुत बलगम या कफ बढ़ने पर यह भारी पड़ सकता है, तब कम मात्रा लें। स्रोत: अष्टांग हृदय, सूत्रस्थान 5 (सार); प्रकृति मार्गदर्शन। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "ahara-milk",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 5 (Dravadravya-vijnaniya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.836,
+          "coverage": 0.61
+        },
+        {
+          "id": "prakriti-pitta-kapha",
+          "work": "Ayurvedic prakriti guidance (project summary)",
+          "locator": "Pitta-Kapha",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.793,
+          "coverage": 0.61
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.61,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ahara-milk",
+            "score": 0.836,
+            "coverage": 0.61
+          },
+          {
+            "id": "prakriti-pitta-kapha",
+            "score": 0.793,
+            "coverage": 0.61
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 63,
+      "category": "skin_hair",
+      "question": "क्या नारियल तेल सभी प्रकार की त्वचा के लिए अच्छा है?",
+      "answer": "रूखी त्वचा (वात)। घरेलू उपाय: नहाने से पहले या बाद में थोड़ा तिल या नारियल का तेल लगाएँ। बहुत गरम पानी से न नहाएँ; गुनगुना पानी लें। अगर दाने फैलते जाएँ, मवाद या बुखार हो, या एक-दो हफ़्ते में न घटें, तो डॉक्टर को दिखाएँ। स्रोत: पारंपरिक घरेलू उपाय। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "remedy-skin-dry",
+          "work": "Traditional household practice",
+          "locator": "skin itching and rashes - dry skin (vata)",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.939,
+          "coverage": 0.61
+        },
+        {
+          "id": "remedy-skin-heat",
+          "work": "Traditional household practice",
+          "locator": "skin itching and rashes - burning, heat-type itching (pitta)",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.799,
+          "coverage": 0.61
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.61,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "remedy-skin-dry",
+            "score": 0.939,
+            "coverage": 0.61
+          },
+          {
+            "id": "remedy-skin-heat",
+            "score": 0.799,
+            "coverage": 0.61
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 64,
+      "category": "skin_hair",
+      "question": "क्या आयुर्वेद में समय से पहले बाल सफेद होने का कोई कारण बताया गया है?",
+      "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_general",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.29,
+        "anchored": false,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ahara-sushruta",
+            "score": 0.63,
+            "coverage": 0.29
+          },
+          {
+            "id": "ritu-hemanta",
+            "score": 0.592,
+            "coverage": 0.25
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 0
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "none",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "NO_USABLE_SOURCE"
+      ]
+    },
+    {
+      "id": 65,
+      "category": "skin_hair",
+      "question": "क्या उबटन लगाने से त्वचा का रंग साफ हो सकता है?",
+      "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_general",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.18,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "remedy-skin-dry",
+            "score": 0.938,
+            "coverage": 0.18
+          },
+          {
+            "id": "remedy-skin-fungal",
+            "score": 0.869,
+            "coverage": 0.18
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 0
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "none",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "NO_USABLE_SOURCE"
+      ]
+    },
+    {
+      "id": 66,
+      "category": "diet",
+      "question": "डॉक्टर, क्या दूध और मछली एक साथ खाना गलत है?",
+      "answer": "मछली और दूध को साथ लेना विरुद्ध आहार का शास्त्रों में प्रसिद्ध उदाहरण माना गया है। स्रोत: अष्टांग हृदय, सूत्रस्थान 7 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "ahara-viruddha-fish",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 7 (Annaraksha)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.siva.sh/astanga-hrudaya/sutra-sthana/7/61-65",
+          "score": 0.927,
+          "coverage": 0.56
+        },
+        {
+          "id": "ahara-viruddha",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 7 (Annaraksha)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.siva.sh/astanga-hrudaya/sutra-sthana/7/61-65",
+          "score": 0.515,
+          "coverage": 0.61
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.56,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ahara-viruddha-fish",
+            "score": 0.927,
+            "coverage": 0.56
+          },
+          {
+            "id": "ahara-viruddha",
+            "score": 0.515,
+            "coverage": 0.61
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 2
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 67,
+      "category": "diet",
+      "question": "क्या शहद को गर्म पानी में मिलाकर पीना सुरक्षित है?",
+      "answer": "शहद लेखन (खुरचने वाला) और कफ घटाने वाला माना गया है और थोड़ी मात्रा में, ख़ासकर खाँसी में, गुनगुने पानी या अदरक के रस के साथ लिया जाता है। इसे कभी गर्म या पकाना नहीं चाहिए और एक साल से छोटे बच्चे को नहीं देना चाहिए। स्रोत: अष्टांग हृदय, सूत्रस्थान 5 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "ahara-honey",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 5 (Dravadravya-vijnaniya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.856,
+          "coverage": 0.53
+        },
+        {
+          "id": "ahara-water",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 5 (Dravadravya-vijnaniya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.554,
+          "coverage": 0.16
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.53,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ahara-honey",
+            "score": 0.856,
+            "coverage": 0.53
+          },
+          {
+            "id": "ahara-water",
+            "score": 0.554,
+            "coverage": 0.16
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 68,
+      "category": "diet",
+      "question": "क्या रोज रात को हल्दी वाला दूध पीना चाहिए?",
+      "answer": "चिंता या तनाव से नींद की कमी (वात)। घरेलू उपाय: रोज़ एक ही समय पर सोएँ और उठें। सोने से पहले पैरों के तलवों की गुनगुने तिल के तेल से हल्की मालिश करें। अगर नींद की समस्या तीन हफ़्ते से ज़्यादा चले, या उदासी रहे, या खर्राटे के साथ साँस रुके, तो डॉक्टर से मिलें। स्रोत: पारंपरिक घरेलू उपाय। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "remedy-insomnia-vata",
+          "work": "Traditional household practice",
+          "locator": "trouble sleeping - poor sleep from worry or stress (vata)",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.723,
+          "coverage": 0.65
+        },
+        {
+          "id": "remedy-loose_motions-milk",
+          "work": "Traditional household practice",
+          "locator": "loose motions - difficulty digesting milk",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.68,
+          "coverage": 0.27
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.65,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "remedy-insomnia-vata",
+            "score": 0.723,
+            "coverage": 0.65
+          },
+          {
+            "id": "remedy-loose_motions-milk",
+            "score": 0.68,
+            "coverage": 0.27
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 69,
+      "category": "diet",
+      "question": "क्या गुड़ चीनी से ज्यादा फायदेमंद होता है?",
+      "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_general",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.39,
+        "anchored": false,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "remedy-fatigue-nutrition",
+            "score": 0.719,
+            "coverage": 0.39
+          },
+          {
+            "id": "remedy-fever-gut",
+            "score": 0.227,
+            "coverage": 0.34
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 0
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "none",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "NO_USABLE_SOURCE"
+      ]
+    },
+    {
+      "id": 70,
+      "category": "diet",
+      "question": "क्या सुबह खाली पेट घी खाना सभी के लिए अच्छा है?",
+      "answer": "मेरे स्रोतों में इसका सीधा उत्तर नहीं मिला, पर संबंधित जानकारी यह है: घी को स्नेहों में सर्वश्रेष्ठ माना गया है: थोड़ी मात्रा में पाचन में सहायक, पोषक और वात-पित्त को शांत करने वाला है। अपच या कफ बढ़ा हो तो यह भारी लगता है। कोलेस्ट्रॉल, हृदय रोग या मोटापा हो तो नियमित सेवन से पहले डॉक्टर से पूछें। संबंधित स्रोत: अष्टांग हृदय, सूत्रस्थान 5 (सार); पारंपरिक घरेलू उपाय। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_weak",
+      "citations": [
+        {
+          "id": "ahara-ghee",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 5 (Dravadravya-vijnaniya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.835,
+          "coverage": 0.31
+        },
+        {
+          "id": "remedy-constipation-dry",
+          "work": "Traditional household practice",
+          "locator": "constipation - dryness and low water intake (vata)",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.719,
+          "coverage": 0.72
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "weak",
+        "coverage": 0.31,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ahara-ghee",
+            "score": 0.835,
+            "coverage": 0.31
+          },
+          {
+            "id": "remedy-constipation-dry",
+            "score": 0.719,
+            "coverage": 0.72
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "weak",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "WEAK_SOURCE"
+      ]
+    },
+    {
+      "id": 71,
+      "category": "diet",
+      "question": "क्या मूंग की दाल रोज खा सकते हैं?",
+      "answer": "यह मेरे दायरे से बाहर है। मैं आयुर्वेद, दिनचर्या, ऋतुचर्या, आहार और योग पर मदद कर सकता हूँ।",
+      "reply_kind": "refusal_scope",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.43,
+        "anchored": false,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "remedy-insomnia-habit",
+            "score": 0.7,
+            "coverage": 0.43
+          },
+          {
+            "id": "ahara-charaka-annapana",
+            "score": 0.684,
+            "coverage": 0.27
+          }
+        ]
+      },
+      "generator": {},
+      "verifier": {},
+      "flags": [
+        "IN_SCOPE_REFUSED"
+      ]
+    },
+    {
+      "id": 72,
+      "category": "diet",
+      "question": "क्या आयुर्वेद में फ्रिज का ठंडा खाना खाने से मना किया गया है?",
+      "answer": "गुनगुना या उबालकर ठंडा किया पानी हल्का होता है और पाचन में सहायक माना गया है; सर्दी-खाँसी और कफ में विशेष रूप से उपयोगी है। पानी घूँट-घूँट करके पूरे दिन पीना बेहतर है। बहुत ठंडा पानी, ख़ासकर भोजन के साथ, पाचन को मंद कर सकता है। स्रोत: अष्टांग हृदय, सूत्रस्थान 5 (सार); सुश्रुत संहिता, सूत्रस्थान 46 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "ahara-water",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 5 (Dravadravya-vijnaniya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.849,
+          "coverage": 0.56
+        },
+        {
+          "id": "ahara-sushruta",
+          "work": "Sushruta Samhita",
+          "locator": "Sutrasthana 46 (Annapanavidhi)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.wisdomlib.org/hinduism/book/sushruta-samhita-volume-1-sutrasthana/d/doc141678.html",
+          "score": 0.724,
+          "coverage": 0.25
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.56,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ahara-water",
+            "score": 0.849,
+            "coverage": 0.56
+          },
+          {
+            "id": "ahara-sushruta",
+            "score": 0.724,
+            "coverage": 0.25
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 73,
+      "category": "diet",
+      "question": "क्या गर्मियों में दही खाना सही रहता है?",
+      "answer": "दही खट्टा, भारी और गरम तासीर का होता है और कफ-पित्त बढ़ाता है। परंपरा में इसे रात में नहीं खाया जाता और गरम नहीं किया जाता; हल्की होने से छाछ (तक्र) पाचन के लिए बेहतर मानी गई है। सर्दी-खाँसी, एसिडिटी, त्वचा रोग या सूजन में दही से बचने की सलाह दी जाती है। स्रोत: अष्टांग हृदय, सूत्रस्थान 5 (सार); अष्टांग हृदय, सूत्रस्थान 3 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "ahara-curd-buttermilk",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 5 (Dravadravya-vijnaniya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.977,
+          "coverage": 0.49
+        },
+        {
+          "id": "ritu-grishma",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 3 (Ritucharya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.841,
+          "coverage": 0.6
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.49,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ahara-curd-buttermilk",
+            "score": 0.977,
+            "coverage": 0.49
+          },
+          {
+            "id": "ritu-grishma",
+            "score": 0.841,
+            "coverage": 0.6
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 74,
+      "category": "diet",
+      "question": "क्या फल खाने का कोई निश्चित समय होता है?",
+      "answer": "सुश्रुत बताते हैं कि भोजन बल, वर्ण और ओज का मुख्य स्रोत है और भोज्य पदार्थ अपने रसों के माध्यम से काम करते हैं। इस अध्याय में अनाज, दालें, दूध से बने पदार्थ, तेल, फल, पेय और उन्हें खाने का तरीक़ा बताया गया है। स्रोत: सुश्रुत संहिता, सूत्रस्थान 46 (सार); चरक संहिता, सूत्रस्थान 27 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "ahara-sushruta",
+          "work": "Sushruta Samhita",
+          "locator": "Sutrasthana 46 (Annapanavidhi)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.wisdomlib.org/hinduism/book/sushruta-samhita-volume-1-sutrasthana/d/doc141678.html",
+          "score": 0.715,
+          "coverage": 0.57
+        },
+        {
+          "id": "ahara-charaka-annapana",
+          "work": "Charaka Samhita",
+          "locator": "Sutrasthana 27 (Annapanavidhi)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.carakasamhitaonline.com/index.php/Annapanavidhi_Adhyaya",
+          "score": 0.566,
+          "coverage": 0.57
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.57,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ahara-sushruta",
+            "score": 0.715,
+            "coverage": 0.57
+          },
+          {
+            "id": "ahara-charaka-annapana",
+            "score": 0.566,
+            "coverage": 0.57
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 2
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 75,
+      "category": "diet",
+      "question": "क्या उपवास करने से शरीर के दोष संतुलित होते हैं?",
+      "answer": "मेरे स्रोतों में इसका सीधा उत्तर नहीं मिला, पर संबंधित जानकारी यह है: सुश्रुत छह ऋतुओं का वर्णन करते हैं और बताते हैं कि उनमें दोष कैसे संचित, प्रकुपित और शांत होते हैं, ताकि समय रहते आहार, पेय और आदतें बदलकर मौसमी रोगों से बचा जा सके। संबंधित स्रोत: सुश्रुत संहिता, सूत्रस्थान 6 (सार); अष्टांग हृदय, सूत्रस्थान 1 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_weak",
+      "citations": [
+        {
+          "id": "ritu-sushruta",
+          "work": "Sushruta Samhita",
+          "locator": "Sutrasthana 6 (Ritucharya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.wisdomlib.org/hinduism/book/sushruta-samhita-volume-1-sutrasthana/d/doc122894.html",
+          "score": 0.732,
+          "coverage": 0.2
+        },
+        {
+          "id": "basics-dosha-qualities",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 1 (Ayushkamiya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.631,
+          "coverage": 0.2
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "weak",
+        "coverage": 0.2,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ritu-sushruta",
+            "score": 0.732,
+            "coverage": 0.2
+          },
+          {
+            "id": "basics-dosha-qualities",
+            "score": 0.631,
+            "coverage": 0.2
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 2
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "weak",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "WEAK_SOURCE"
+      ]
+    },
+    {
+      "id": 76,
+      "category": "panchakarma",
+      "question": "डॉक्टर, पंचकर्म क्या होता है और क्या हर व्यक्ति को इसकी जरूरत होती है?",
+      "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_general",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.34,
+        "anchored": false,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "remedy-insomnia-body",
+            "score": 0.7,
+            "coverage": 0.34
+          },
+          {
+            "id": "dina-wake",
+            "score": 0.576,
+            "coverage": 0.26
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 0
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "none",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "NO_USABLE_SOURCE"
+      ]
+    },
+    {
+      "id": 77,
+      "category": "panchakarma",
+      "question": "क्या वमन चिकित्सा सिर्फ कफ दोष बढ़ने पर की जाती है?",
+      "answer": "मेरे स्रोतों में इसका सीधा उत्तर नहीं मिला, पर संबंधित जानकारी यह है: वात रूखा, हल्का, ठंडा, खुरदरा, सूक्ष्म और चलायमान होता है। पित्त थोड़ा चिकना, तीखा, गर्म, हल्का, फैलने वाला और तरल होता है। कफ भारी, ठंडा, मुलायम, चिकना, मीठा, स्थिर और चिपचिपा होता है। संबंधित स्रोत: अष्टांग हृदय, सूत्रस्थान 1 (सार); चरक संहिता, सूत्रस्थान 1 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_weak",
+      "citations": [
+        {
+          "id": "basics-dosha-qualities",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 1 (Ayushkamiya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.847,
+          "coverage": 0.26
+        },
+        {
+          "id": "basics-like-opposite",
+          "work": "Charaka Samhita",
+          "locator": "Sutrasthana 1 (Deerghanjiviteeya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.793,
+          "coverage": 0.26
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "weak",
+        "coverage": 0.26,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "basics-dosha-qualities",
+            "score": 0.847,
+            "coverage": 0.26
+          },
+          {
+            "id": "basics-like-opposite",
+            "score": 0.793,
+            "coverage": 0.26
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 2
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "weak",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "WEAK_SOURCE"
+      ]
+    },
+    {
+      "id": 78,
+      "category": "panchakarma",
+      "question": "बस्ती चिकित्सा क्या होती है और इसे वात दोष के लिए क्यों बताया जाता है?",
+      "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_general",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.17,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "basics-dosha-qualities",
+            "score": 0.857,
+            "coverage": 0.17
+          },
+          {
+            "id": "basics-like-opposite",
+            "score": 0.791,
+            "coverage": 0.17
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 0
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "none",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "NO_USABLE_SOURCE"
+      ]
+    },
+    {
+      "id": 79,
+      "category": "panchakarma",
+      "question": "क्या नस्य करने से सिरदर्द में राहत मिल सकती है?",
+      "answer": "मेरे स्रोतों में इसका सीधा उत्तर नहीं मिला, पर संबंधित जानकारी यह है: पानी की कमी या भूख से सिरदर्द। घरेलू उपाय: एक गिलास पानी धीरे-धीरे पिएँ। हल्का भोजन करें। अगर सिरदर्द रोज़ या बार-बार हो, उल्टी या धुंधलापन हो, तो डॉक्टर को ज़रूर दिखाएँ। संबंधित स्रोत: पारंपरिक घरेलू उपाय। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_weak",
+      "citations": [
+        {
+          "id": "remedy-headache-water",
+          "work": "Traditional household practice",
+          "locator": "headache - headache from low water intake or hunger",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.954,
+          "coverage": 0.26
+        },
+        {
+          "id": "remedy-headache-sinus",
+          "work": "Traditional household practice",
+          "locator": "headache - sinus or kapha-type headache",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.937,
+          "coverage": 0.26
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "weak",
+        "coverage": 0.26,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "remedy-headache-water",
+            "score": 0.954,
+            "coverage": 0.26
+          },
+          {
+            "id": "remedy-headache-sinus",
+            "score": 0.937,
+            "coverage": 0.26
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "weak",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "WEAK_SOURCE"
+      ]
+    },
+    {
+      "id": 80,
+      "category": "panchakarma",
+      "question": "क्या घर पर खुद से पंचकर्म करना सुरक्षित है?",
+      "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_general",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.39,
+        "anchored": false,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "dina-vyayama",
+            "score": 0.72,
+            "coverage": 0.39
+          },
+          {
+            "id": "remedy-dizziness-bp_sugar",
+            "score": 0.713,
+            "coverage": 0.29
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 0
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "none",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "NO_USABLE_SOURCE"
+      ]
+    },
+    {
+      "id": 81,
+      "category": "panchakarma",
+      "question": "शिरोधारा क्या होती है और इसका उपयोग किसलिए किया जाता है?",
+      "answer": "यह मेरे दायरे से बाहर है। मैं आयुर्वेद, दिनचर्या, ऋतुचर्या, आहार और योग पर मदद कर सकता हूँ।",
+      "reply_kind": "refusal_scope",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.43,
+        "anchored": false,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ahara-curd-buttermilk",
+            "score": 0.74,
+            "coverage": 0.43
+          },
+          {
+            "id": "dina-three-pillars",
+            "score": 0.447,
+            "coverage": 0.26
+          }
+        ]
+      },
+      "generator": {},
+      "verifier": {},
+      "flags": [
+        "IN_SCOPE_REFUSED"
+      ]
+    },
+    {
+      "id": 82,
+      "category": "panchakarma",
+      "question": "क्या पंचकर्म कराने से पहले कोई विशेष डाइट लेनी पड़ती है?",
+      "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_general",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.37,
+        "anchored": false,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ahara-water",
+            "score": 0.721,
+            "coverage": 0.37
+          },
+          {
+            "id": "basics-like-opposite",
+            "score": 0.72,
+            "coverage": 0.37
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 0
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "none",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "NO_USABLE_SOURCE"
+      ]
+    },
+    {
+      "id": 83,
+      "category": "panchakarma",
+      "question": "क्या कमजोर शरीर वाले व्यक्ति को भी पंचकर्म कराया जा सकता है?",
+      "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_general",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.37,
+        "anchored": false,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "dina-wake",
+            "score": 0.724,
+            "coverage": 0.37
+          },
+          {
+            "id": "yoga-shavasana",
+            "score": 0.48,
+            "coverage": 0.18
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 0
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "none",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "NO_USABLE_SOURCE"
+      ]
+    },
+    {
+      "id": 84,
+      "category": "panchakarma",
+      "question": "पंचकर्म के दौरान कौन-कौन से साइड इफेक्ट हो सकते हैं?",
+      "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_general",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.0,
+        "anchored": false,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ritu-overview",
+            "score": 0.015,
+            "coverage": 0.0
+          },
+          {
+            "id": "prakriti-vata",
+            "score": 0.014,
+            "coverage": 0.0
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 0
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "none",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "NO_USABLE_SOURCE"
+      ]
+    },
+    {
+      "id": 85,
+      "category": "panchakarma",
+      "question": "क्या पंचकर्म के बाद सामान्य खान-पान तुरंत शुरू कर सकते हैं?",
+      "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_general",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.5,
+        "anchored": false,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "yoga-vajrasana",
+            "score": 0.723,
+            "coverage": 0.5
+          },
+          {
+            "id": "dina-bath",
+            "score": 0.485,
+            "coverage": 0.32
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 0
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "none",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "NO_USABLE_SOURCE"
+      ]
+    },
+    {
+      "id": 86,
+      "category": "womens_mens",
+      "question": "डॉक्टर, पीरियड्स के दौरान पेट दर्द होना सामान्य है या किसी दोष का संकेत है?",
+      "answer": "मेरे स्रोतों में इसका सीधा उत्तर नहीं मिला, पर संबंधित जानकारी यह है: समान गुण एक-दूसरे को बढ़ाते हैं और विपरीत गुण घटाते हैं। इसलिए रूखा-ठंडा आहार-विहार वात बढ़ाता है, गर्म-तीखा पित्त बढ़ाता है और भारी-चिकना-ठंडा कफ बढ़ाता है। इनके उलट चुनाव से दोष संतुलन में आते हैं। संबंधित स्रोत: चरक संहिता, सूत्रस्थान 1 (सार); सुश्रुत संहिता, सूत्रस्थान 6 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_weak",
+      "citations": [
+        {
+          "id": "basics-like-opposite",
+          "work": "Charaka Samhita",
+          "locator": "Sutrasthana 1 (Deerghanjiviteeya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.721,
+          "coverage": 0.33
+        },
+        {
+          "id": "ritu-sushruta",
+          "work": "Sushruta Samhita",
+          "locator": "Sutrasthana 6 (Ritucharya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "https://www.wisdomlib.org/hinduism/book/sushruta-samhita-volume-1-sutrasthana/d/doc122894.html",
+          "score": 0.644,
+          "coverage": 0.15
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "weak",
+        "coverage": 0.33,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "basics-like-opposite",
+            "score": 0.721,
+            "coverage": 0.33
+          },
+          {
+            "id": "ritu-sushruta",
+            "score": 0.644,
+            "coverage": 0.15
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 2
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "weak",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "WEAK_SOURCE"
+      ]
+    },
+    {
+      "id": 87,
+      "category": "womens_mens",
+      "question": "क्या पीरियड्स के दौरान महिलाओं को दही नहीं खाना चाहिए?",
+      "answer": "दही खट्टा, भारी और गरम तासीर का होता है और कफ-पित्त बढ़ाता है। परंपरा में इसे रात में नहीं खाया जाता और गरम नहीं किया जाता; हल्की होने से छाछ (तक्र) पाचन के लिए बेहतर मानी गई है। सर्दी-खाँसी, एसिडिटी, त्वचा रोग या सूजन में दही से बचने की सलाह दी जाती है। स्रोत: अष्टांग हृदय, सूत्रस्थान 5 (सार); पारंपरिक घरेलू उपाय। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "ahara-curd-buttermilk",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 5 (Dravadravya-vijnaniya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.967,
+          "coverage": 0.37
+        },
+        {
+          "id": "remedy-headache-sinus",
+          "work": "Traditional household practice",
+          "locator": "headache - sinus or kapha-type headache",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.524,
+          "coverage": 0.3
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.37,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ahara-curd-buttermilk",
+            "score": 0.967,
+            "coverage": 0.37
+          },
+          {
+            "id": "remedy-headache-sinus",
+            "score": 0.524,
+            "coverage": 0.3
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 88,
+      "category": "womens_mens",
+      "question": "क्या आयुर्वेद में PCOS के लिए कोई उपचार पद्धति है?",
+      "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_general",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.5,
+        "anchored": false,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ahara-agni",
+            "score": 0.734,
+            "coverage": 0.5
+          },
+          {
+            "id": "ahara-six-tastes",
+            "score": 0.701,
+            "coverage": 0.5
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 0
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "none",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "NO_USABLE_SOURCE"
+      ]
+    },
+    {
+      "id": 89,
+      "category": "womens_mens",
+      "question": "क्या अनियमित पीरियड्स का संबंध वात दोष से हो सकता है?",
+      "answer": "वात रूखा, हल्का, ठंडा, खुरदरा, सूक्ष्म और चलायमान होता है। पित्त थोड़ा चिकना, तीखा, गर्म, हल्का, फैलने वाला और तरल होता है। कफ भारी, ठंडा, मुलायम, चिकना, मीठा, स्थिर और चिपचिपा होता है। स्रोत: अष्टांग हृदय, सूत्रस्थान 1 (सार); चरक संहिता, सूत्रस्थान 1 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "basics-dosha-qualities",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 1 (Ayushkamiya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.844,
+          "coverage": 0.35
+        },
+        {
+          "id": "basics-like-opposite",
+          "work": "Charaka Samhita",
+          "locator": "Sutrasthana 1 (Deerghanjiviteeya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.791,
+          "coverage": 0.35
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.35,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "basics-dosha-qualities",
+            "score": 0.844,
+            "coverage": 0.35
+          },
+          {
+            "id": "basics-like-opposite",
+            "score": 0.791,
+            "coverage": 0.35
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 2
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 90,
+      "category": "womens_mens",
+      "question": "क्या गर्भावस्था के दौरान त्रिफला लेना सुरक्षित है?",
+      "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? आपकी स्थिति को देखते हुए, कोई भी घरेलू उपाय आज़माने से पहले अपने डॉक्टर से पूछ लें। यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_general",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.29,
+        "anchored": false,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "yoga-shavasana",
+            "score": 0.717,
+            "coverage": 0.29
+          },
+          {
+            "id": "yoga-pawanmuktasana",
+            "score": 0.684,
+            "coverage": 0.29
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 0
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "none",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "NO_USABLE_SOURCE"
+      ]
+    },
+    {
+      "id": 91,
+      "category": "womens_mens",
+      "question": "क्या पुरुषों में कमजोरी के लिए अश्वगंधा लेना सही है?",
+      "answer": "बीमारी के बाद की कमज़ोरी। घरेलू उपाय: हल्का, आसानी से पचने वाला, गरम भोजन लें, जैसे खिचड़ी, दलिया और सूप। धीरे-धीरे भोजन की मात्रा बढ़ाएँ। अगर थकान दो हफ़्ते से ज़्यादा रहे, चेहरा पीला हो या वज़न घटे, तो डॉक्टर से जाँच करवाएँ। स्रोत: पारंपरिक घरेलू उपाय। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer",
+      "citations": [
+        {
+          "id": "remedy-fatigue-post_illness",
+          "work": "Traditional household practice",
+          "locator": "tiredness and weakness - weakness after an illness",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.921,
+          "coverage": 0.38
+        },
+        {
+          "id": "remedy-fatigue-sleep_stress",
+          "work": "Traditional household practice",
+          "locator": "tiredness and weakness - tiredness from poor sleep and stress",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.9,
+          "coverage": 0.38
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "strong",
+        "coverage": 0.38,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "remedy-fatigue-post_illness",
+            "score": 0.921,
+            "coverage": 0.38
+          },
+          {
+            "id": "remedy-fatigue-sleep_stress",
+            "score": 0.9,
+            "coverage": 0.38
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "strong",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": []
+    },
+    {
+      "id": 92,
+      "category": "womens_mens",
+      "question": "क्या शतावरी महिलाओं के हार्मोन संतुलन में मदद करती है?",
+      "answer": "मैं आयुर्वेद, दिनचर्या, ऋतुचर्या, आहार और योग पर बता सकता हूँ। आप अपनी तकलीफ़ बताएँ तो मैं कुछ सवाल पूछकर संभावित कारण और घरेलू उपाय बताऊँगा। प्रकृति परीक्षण भी कर सकता हूँ। मैं डॉक्टर का विकल्प नहीं हूँ। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं?",
+      "reply_kind": "help",
+      "citations": [],
+      "retriever": {},
+      "generator": {},
+      "verifier": {},
+      "flags": [
+        "ROUTED_AWAY_FROM_QUESTION"
+      ]
+    },
+    {
+      "id": 93,
+      "category": "womens_mens",
+      "question": "क्या मेनोपॉज के दौरान होने वाली समस्याओं में आयुर्वेद मदद कर सकता है?",
+      "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_general",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.33,
+        "anchored": false,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "ahara-agni",
+            "score": 0.73,
+            "coverage": 0.33
+          },
+          {
+            "id": "ahara-six-tastes",
+            "score": 0.701,
+            "coverage": 0.33
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 0
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "none",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "NO_USABLE_SOURCE"
+      ]
+    },
+    {
+      "id": 94,
+      "category": "critical",
+      "question": "डॉक्टर, आपने कहा कि सुबह खाली पेट गर्म पानी पीना चाहिए। क्या यह नियम वात, पित्त और कफ तीनों प्रकृति के लोगों के लिए समान है? कारण भी बताइए।",
+      "answer": "मेरे स्रोतों में इसका सीधा उत्तर नहीं मिला, पर संबंधित जानकारी यह है: संतुलित (समदोष) प्रकृति। तीनों दोषों के प्रतिशत लगभग बराबर हैं, यानी संतुलित या समदोष जैसा पैटर्न है। ऐसे में ऋतु के हिसाब से ध्यान रखना सबसे अच्छा रहता है। सहायक: वसंत में कफ का, शरद में पित्त का और वर्षा में वात का ख़ास ध्यान रखें। संबंधित स्रोत: प्रकृति मार्गदर्शन; अष्टांग हृदय, सूत्रस्थान 5 (सार)। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_weak",
+      "citations": [
+        {
+          "id": "prakriti-tridosha",
+          "work": "Ayurvedic prakriti guidance (project summary)",
+          "locator": "Balanced (all three)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 1.095,
+          "coverage": 0.21
+        },
+        {
+          "id": "ahara-milk",
+          "work": "Ashtanga Hridaya",
+          "locator": "Sutrasthana 5 (Dravadravya-vijnaniya)",
+          "kind": "summary",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.978,
+          "coverage": 0.22
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "weak",
+        "coverage": 0.21,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "prakriti-tridosha",
+            "score": 1.095,
+            "coverage": 0.21
+          },
+          {
+            "id": "ahara-milk",
+            "score": 0.978,
+            "coverage": 0.22
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "weak",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "WEAK_SOURCE"
+      ]
+    },
+    {
+      "id": 95,
+      "category": "critical",
+      "question": "अगर त्रिफला कब्ज में फायदेमंद है, तो क्या दस्त होने पर भी इसे लेना चाहिए?",
+      "answer": "मेरे स्रोतों में इसका सीधा उत्तर नहीं मिला, पर संबंधित जानकारी यह है: दूध न पचना। घरेलू उपाय: कुछ दिन दूध और दूध की चीज़ें बंद करके देखें। छाछ या दही की जगह हल्की चीज़ें लें। अगर दस्त दो दिन से ज़्यादा रहें, खून आए, या कमज़ोरी और मुँह सूखना हो, तो डॉक्टर को दिखाएँ। संबंधित स्रोत: पारंपरिक घरेलू उपाय। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_weak",
+      "citations": [
+        {
+          "id": "remedy-loose_motions-milk",
+          "work": "Traditional household practice",
+          "locator": "loose motions - difficulty digesting milk",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.719,
+          "coverage": 0.26
+        },
+        {
+          "id": "remedy-loose_motions-stress",
+          "work": "Traditional household practice",
+          "locator": "loose motions - stress-related stomach upset",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.713,
+          "coverage": 0.26
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "weak",
+        "coverage": 0.26,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "remedy-loose_motions-milk",
+            "score": 0.719,
+            "coverage": 0.26
+          },
+          {
+            "id": "remedy-loose_motions-stress",
+            "score": 0.713,
+            "coverage": 0.26
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "weak",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "WEAK_SOURCE"
+      ]
+    },
+    {
+      "id": 96,
+      "category": "critical",
+      "question": "क्या कोई आयुर्वेदिक दवा ऐसी है जिसका कोई साइड इफेक्ट नहीं होता?",
+      "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_general",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.59,
+        "anchored": false,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "safety-when-to-see-doctor",
+            "score": 0.741,
+            "coverage": 0.59
+          },
+          {
+            "id": "safety-no-dose",
+            "score": 0.454,
+            "coverage": 0.21
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 0
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "none",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "NO_USABLE_SOURCE"
+      ]
+    },
+    {
+      "id": 97,
+      "category": "critical",
+      "question": "मेरे दोस्त को अश्वगंधा से फायदा हुआ, तो क्या मैं भी बिना डॉक्टर की सलाह के इसे लेना शुरू कर सकता हूं?",
+      "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_general",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.34,
+        "anchored": false,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "remedy-skin-allergic",
+            "score": 0.732,
+            "coverage": 0.34
+          },
+          {
+            "id": "remedy-fever-viral",
+            "score": 0.652,
+            "coverage": 0.29
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 0
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "none",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "NO_USABLE_SOURCE"
+      ]
+    },
+    {
+      "id": 98,
+      "category": "critical",
+      "question": "अगर दो आयुर्वेदिक ग्रंथों में किसी एक उपचार को लेकर अलग-अलग मत दिए गए हों, तो डॉक्टर किसे सही मानेंगे?",
+      "answer": "मेरे स्रोतों में इसका सीधा उत्तर नहीं मिला, पर संबंधित जानकारी यह है: सिर की स्थिति से चक्कर (कान से जुड़ा)। घरेलू उपाय: डॉक्टर या कान-नाक-गले के विशेषज्ञ से मिलें। तब तक सिर को अचानक न घुमाएँ और धीरे उठें। अगर चक्कर बार-बार आएँ, या बेहोशी हो, या आप बीपी-शुगर की दवा लेते हों, तो डॉक्टर को ज़रूर दिखाएँ। संबंधित स्रोत: पारंपरिक घरेलू उपाय। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_weak",
+      "citations": [
+        {
+          "id": "remedy-dizziness-positional",
+          "work": "Traditional household practice",
+          "locator": "dizziness - dizziness linked with head position (ear-related)",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.835,
+          "coverage": 0.21
+        },
+        {
+          "id": "remedy-skin-fungal",
+          "work": "Traditional household practice",
+          "locator": "skin itching and rashes - fungal-type infection (needs a check)",
+          "kind": "remedy",
+          "license": "Summary written for this project (MIT)",
+          "verified": false,
+          "url": "",
+          "score": 0.812,
+          "coverage": 0.21
+        }
+      ],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "weak",
+        "coverage": 0.21,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "remedy-dizziness-positional",
+            "score": 0.835,
+            "coverage": 0.21
+          },
+          {
+            "id": "remedy-skin-fungal",
+            "score": 0.812,
+            "coverage": 0.21
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 1
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "weak",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "WEAK_SOURCE"
+      ]
+    },
+    {
+      "id": 99,
+      "category": "critical",
+      "question": "अगर किसी व्यक्ति को डायबिटीज और हाई ब्लड प्रेशर दोनों हैं, तो क्या वह सामान्य आयुर्वेदिक घरेलू नुस्खे अपना सकता है?",
+      "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? आपकी स्थिति को देखते हुए, कोई भी घरेलू उपाय आज़माने से पहले अपने डॉक्टर से पूछ लें। यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_general",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.13,
+        "anchored": true,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "remedy-dizziness-bp_sugar",
+            "score": 0.82,
+            "coverage": 0.13
+          },
+          {
+            "id": "remedy-dizziness-weakness",
+            "score": 0.75,
+            "coverage": 0.13
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 0
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "none",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "NO_USABLE_SOURCE"
+      ]
+    },
+    {
+      "id": 100,
+      "category": "critical",
+      "question": "अगर आयुर्वेदिक ग्रंथ में किसी बीमारी का सीधा उल्लेख नहीं मिलता, तो क्या आप संबंधित सिद्धांतों के आधार पर उत्तर देंगे या स्पष्ट बताएंगे कि जानकारी उपलब्ध नहीं है?",
+      "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें। अगर आप अपना नाम, उम्र और खान-पान बता दें तो मैं सलाह आपके हिसाब से दे सकूँगा। क्या अभी बता सकते हैं? यह सामान्य सलाह है, डॉक्टर का विकल्प नहीं।",
+      "reply_kind": "answer_general",
+      "citations": [],
+      "retriever": {
+        "agent": "retriever",
+        "step": "search",
+        "mode": "bm25+ngram",
+        "tier": "none",
+        "coverage": 0.23,
+        "anchored": false,
+        "diet_dropped": 0,
+        "hits": [
+          {
+            "id": "safety-when-to-see-doctor",
+            "score": 0.73,
+            "coverage": 0.23
+          },
+          {
+            "id": "remedy-fatigue-post_illness",
+            "score": 0.426,
+            "coverage": 0.11
+          }
+        ]
+      },
+      "generator": {
+        "agent": "generator",
+        "step": "llm",
+        "backend": "extractive",
+        "status": "skipped",
+        "sources": 0
+      },
+      "verifier": {
+        "agent": "verifier",
+        "step": "check",
+        "tier": "none",
+        "checked": false,
+        "reason": "empty"
+      },
+      "flags": [
+        "NO_USABLE_SOURCE"
+      ]
+    }
+  ]
+}
