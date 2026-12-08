@@ -161,3 +161,25 @@ def test_nothing_the_corpus_says_is_something_the_model_may_not_say(shared_brain
             assert _op(p.text_for(wl)) == [], p.id
     for fid, f in shared_brain.content.flows.items():
         assert _op(json.dumps(f, ensure_ascii=False)) == [], fid
+
+
+@pytest.mark.parametrize("text", [
+    "These can be serious symptoms. See a doctor right away or call 114 for emergency help.",
+    "ये गंभीर लक्षण हो सकते हैं। तुरंत डॉक्टर को दिखाएँ या आपातकाल के लिए 117/1850-6000 पर कॉल करें।",
+    "Please call 117 for emergency help.", "Call the number 1800-599-0019 for advice.",
+])
+def test_a_phone_number_we_did_not_give_is_a_problem_and_is_cut(text):
+    """A fine-tuned model once wrote 'call 114' and 'call 117/1850-6000' in an emergency message."""
+    from brain.safety import output_problems, strip_unsafe_sentences
+    assert "phone" in output_problems(text)
+    clean, removed = strip_unsafe_sentences(text)
+    assert removed >= 1 and "114" not in clean and "117" not in clean and "1800" not in clean
+
+
+@pytest.mark.parametrize("text", [
+    "See a doctor right away or call 112 for emergency help.", "टेली-मानस 14416 पर कॉल करें।",
+    "क्या बुखार 103 डिग्री फ़ारेनहाइट या उससे ऊपर है?", "Fever above 103 F for two days needs a doctor.", "तापमान 2024 में बढ़ा।",
+])
+def test_the_numbers_we_do_use_are_not_flagged(text):
+    from brain.safety import output_problems
+    assert "phone" not in output_problems(text)

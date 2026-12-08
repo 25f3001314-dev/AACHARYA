@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 *.db
 .pytest_cache/
+# patch zips and model weights stay out of git (the adapter lives on Hugging Face)
+*.zip
+*.safetensors

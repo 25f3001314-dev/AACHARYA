@@ -319,8 +319,27 @@ def _has_diagnosis(text):
     return False
 
 
+# Phone numbers a reply may give. A fine-tuned model once wrote "call 114" and "call 117/1850-6000" in an emergency
+# message, so any other number next to a word about calling is treated as made up and cut.
+_PHONE_OK = {"112", "108", "102", "100", "101", "1098", "14416"}
+_CALL_WORD = re.compile(r"कॉल|काल\s+करें|फ़ोन|फोन|नंबर|नम्बर|हेल्पलाइन|\bcall\b|\bdial\b|\bphone\b|\bhelpline\b|\bnumber\b", re.IGNORECASE)
+_PHONE_NUM = re.compile(r"(?<![\d.])\d{3,}(?:[-/]\d{2,})*(?![\d.])")
+
+
+def _has_bad_phone(text):
+    for s in _SENT_SPLIT.split((text or "").strip()):
+        if not _CALL_WORD.search(s):
+            continue
+        for m in _PHONE_NUM.finditer(s):
+            nums = re.split(r"[-/]", m.group(0))
+            if m.group(0) not in _PHONE_OK and not all(n in _PHONE_OK for n in nums):
+                return True
+    return False
+
+
 def output_problems(text):
-    """Names of the problems found in a model answer: 'dose', 'drug' (a named pharmaceutical) and/or 'diagnosis'."""
+    """Names of the problems found in a model answer: 'dose', 'drug' (a named pharmaceutical), 'diagnosis' and/or
+    'phone' (a phone number we did not give)."""
     out = []
     if _DOSE_PAT.search(text or ""):
         out.append("dose")
@@ -328,14 +347,16 @@ def output_problems(text):
         out.append("drug")
     if _has_diagnosis(text):
         out.append("diagnosis")
+    if _has_bad_phone(text):
+        out.append("phone")
     return out
 
 
 def strip_unsafe_sentences(text):
-    """Drop sentences that state a medicine dose or a definite diagnosis. Returns (clean_text, removed_count)."""
+    """Drop sentences that state a medicine dose, a definite diagnosis or a phone number we did not give. Returns (clean_text, removed_count)."""
     kept, removed = [], 0
     for s in _SENT_SPLIT.split((text or "").strip()):
-        if s and (_DOSE_PAT.search(s) or _has_drug(s) or _has_diagnosis(s)):
+        if s and (_DOSE_PAT.search(s) or _has_drug(s) or _has_diagnosis(s) or _has_bad_phone(s)):
             removed += 1
         elif s:
             kept.append(s)

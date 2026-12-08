@@ -1,0 +1,838 @@
+{
+ "rows": [
+  {
+   "question": "भुजंगासन कैसे करें?",
+   "context": "स्रोत: (1) भुजंगासन (asana), तीन मिनट। पेट के बल लेटें, हथेलियाँ कंधों के नीचे रखें। साँस भरते हुए सिर और छाती को धीरे-धीरे थोड़ा ऊपर उठाएँ, नाभि ज़मीन पर रहे। कुछ साँस रुकें, फिर धीरे से नीचे आएँ। तीन से पाँच बार दोहराएँ, बहुत ज़्यादा न मुड़ें। पीठ की अकड़न घटती है और छाती खुलती है। गर्भावस्था, हर्निया, पेट के अल्सर, हाल की पेट की सर्जरी, कमर की गंभीर चोट या स्लिप डिस्क में न करें।",
+   "answer": "भुजंगासन (asana), तीन मिनट। पेट के बल लेटें, हथेलियाँ कंधों के नीचे रखें। साँस भरते हुए सिर और छाती को धीरे-धीरे थोड़ा ऊपर उठाएँ, नाभि ज़मीन पर रहे।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "yoga-bhujangasana"
+  },
+  {
+   "question": "What are the home measures for ama-vata-type pain (needs a check)?",
+   "context": "Prakriti: Pitta. Season: Vasanta (spring). Region type: Sadharana (mixed). Time: afternoon (vata time). Age: 20. Diet: vegetarian. स्रोत: (1) ama-vata-type pain (needs a check). Home measures: Meet a doctor or a vaidya and get it checked. Do not do oil massage when there is swelling or heaviness, unless a vaidya advises it. Eat light, warm and fresh food and drink warm water. Avoid cold and heavy food. Avoid: Avoid stale, cold food, curd and heavy food. If a joint is red, hot and swollen, there is fever, or the pain lasts more than two weeks, please see a ",
+   "answer": "ama-vata-type pain (needs a check). Home measures: Meet a doctor or a vaidya and get it checked. Do not do oil massage when there is swelling or heaviness, unless a vaidya advises it.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "remedy-joint_pain-ama"
+  },
+  {
+   "question": "joint and knee pain: what are the home measures if it is ama-vata-type pain (needs a check)?",
+   "context": "स्रोत: (1) ama-vata-type pain (needs a check). Home measures: Meet a doctor or a vaidya and get it checked. Do not do oil massage when there is swelling or heaviness, unless a vaidya advises it. Eat light, warm and fresh food and drink warm water. Avoid cold and heavy food. Avoid: Avoid stale, cold food, curd and heavy food. If a joint is red, hot and swollen, there is fever, or the pain lasts more than two weeks, please see a ",
+   "answer": "ama-vata-type pain (needs a check). Home measures: Meet a doctor or a vaidya and get it checked. Do not do oil massage when there is swelling or heaviness, unless a vaidya advises it.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "remedy-joint_pain-ama"
+  },
+  {
+   "question": "आमवात जैसा दर्द (जाँच ज़रूरी) के घरेलू उपाय क्या हैं?",
+   "context": "प्रकृति: कफ। ऋतु: शिशिर। देश: साधारण (मिश्रित)। काल: अपराह्न (वात काल)। आयु: 58। आहार: शाकाहारी। स्रोत: (1) आमवात जैसा दर्द (जाँच ज़रूरी)। घरेलू उपाय: डॉक्टर या वैद्य से मिलकर जाँच करवाएँ। सूजन या भारीपन हो तब तेल मालिश न करें, जब तक वैद्य न कहें। हल्का, गरम और ताज़ा भोजन लें और गुनगुना पानी पिएँ। ठंडे और भारी भोजन से बचें। परहेज़: बासी, ठंडा, दही और भारी भोजन से बचें। अगर जोड़ लाल, गरम और सूजा हो, बुखार हो, या दर्द दो हफ़्ते से ज़्यादा रहे, तो डॉक्टर को दिखाएँ।",
+   "answer": "आमवात जैसा दर्द (जाँच ज़रूरी)। घरेलू उपाय: डॉक्टर या वैद्य से मिलकर जाँच करवाएँ। अगर जोड़ लाल, गरम और सूजा हो, बुखार हो, या दर्द दो हफ़्ते से ज़्यादा रहे, तो डॉक्टर को दिखाएँ।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "remedy-joint_pain-ama"
+  },
+  {
+   "question": "पानी की कमी या भूख से सिरदर्द के घरेलू उपाय क्या हैं?",
+   "context": "प्रकृति: पित्त। ऋतु: वर्षा। देश: जांगल (शुष्क)। काल: मध्याह्न (पित्त काल)। आयु: 62। आहार: शाकाहारी। स्रोत: (1) पानी की कमी या भूख से सिरदर्द। घरेलू उपाय: एक गिलास पानी धीरे-धीरे पिएँ। हल्का भोजन करें। थोड़ी देर आराम करें। परहेज़: लंबे समय तक भूखे रहने से बचें। अगर सिरदर्द रोज़ या बार-बार हो, उल्टी या धुंधलापन हो, तो डॉक्टर को ज़रूर दिखाएँ।",
+   "answer": "पानी की कमी या भूख से सिरदर्द। घरेलू उपाय: एक गिलास पानी धीरे-धीरे पिएँ। अगर सिरदर्द रोज़ या बार-बार हो, उल्टी या धुंधलापन हो, तो डॉक्टर को ज़रूर दिखाएँ।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "remedy-headache-water"
+  },
+  {
+   "question": "मुझे त्वचा की खुजली और दाने है, शायद फफूँद जैसा संक्रमण (जाँच ज़रूरी)। घरेलू उपाय बताइए।",
+   "context": "प्रकृति: वात-कफ। ऋतु: वसंत। देश: साधारण (मिश्रित)। काल: अपराह्न (वात काल)। आयु: 27। आहार: मांसाहारी। स्रोत: (1) फफूँद जैसा संक्रमण (जाँच ज़रूरी)। घरेलू उपाय: त्वचा को साफ़ और सूखा रखें; पसीना आए तो कपड़े बदलें। तौलिया और कपड़े अलग रखें और रोज़ धोएँ। डॉक्टर को दिखाएँ; जाँच के बिना क्रीम या तेल न लगाएँ। ढीले, सूती कपड़े पहनें। परहेज़: साझा तौलिया और गीले कपड़े न पहनें। अगर दाने फैलते जाएँ, मवाद या बुखार हो, या एक-दो हफ़्ते में न घटें, तो डॉक्टर को दिखाएँ।",
+   "answer": "फफूँद जैसा संक्रमण (जाँच ज़रूरी)। घरेलू उपाय: त्वचा को साफ़ और सूखा रखें; पसीना आए तो कपड़े बदलें। अगर दाने फैलते जाएँ, मवाद या बुखार हो, या एक-दो हफ़्ते में न घटें, तो डॉक्टर को दिखाएँ।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "remedy-skin-fungal"
+  },
+  {
+   "question": "I have joint and knee pain, maybe ama-vata-type pain (needs a check). What can I do at home?",
+   "context": "Prakriti: Kapha. Season: Hemanta (early winter). Region type: Jangala (dry). Time: afternoon (vata time). Age: 49. Diet: vegetarian. स्रोत: (1) ama-vata-type pain (needs a check). Home measures: Meet a doctor or a vaidya and get it checked. Do not do oil massage when there is swelling or heaviness, unless a vaidya advises it. Eat light, warm and fresh food and drink warm water. Avoid cold and heavy food. Avoid: Avoid stale, cold food, curd and heavy food. If a joint is red, hot and swollen, there is fever, or the pain lasts more than two weeks, please see a ",
+   "answer": "ama-vata-type pain (needs a check). Home measures: Meet a doctor or a vaidya and get it checked. Do not do oil massage when there is swelling or heaviness, unless a vaidya advises it.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "remedy-joint_pain-ama"
+  },
+  {
+   "question": "What can I do about asthma?",
+   "context": "Prakriti: Vata-Pitta. Season: Shishira (late winter). Region type: Anupa (humid, coastal). Time: afternoon (vata time). Age: 53. Diet: non-vegetarian.",
+   "answer": "I do not have a reliable source for this. In general a balanced diet, a regular routine, enough sleep and light exercise help. Please get asthma checked by your Vaidya or doctor.",
+   "lang": "en",
+   "kind": "no_source",
+   "group": "nosrc-asthma"
+  },
+  {
+   "question": "चिड़चिड़ापन और गुस्सा (पित्त-प्रधान) के घरेलू उपाय क्या हैं?",
+   "context": "प्रकृति: वात-कफ। ऋतु: हेमंत। देश: साधारण (मिश्रित)। काल: ब्रह्म मुहूर्त (वात काल)। आयु: 40। आहार: शाकाहारी। स्रोत: (1) चिड़चिड़ापन और गुस्सा (पित्त-प्रधान)। घरेलू उपाय: तीखा, तला, चाय-कॉफ़ी और धूप कम करें। शाम को ठंडी, खुली जगह में टहलें। ठंडा पानी और नारियल पानी पिएँ। गुस्सा आने पर पहले दस गहरी साँस लें, फिर जवाब दें। परहेज़: खाली पेट रहना और बहस वाली स्थितियाँ टालें। अगर उदासी या चिंता दो हफ़्ते से ज़्यादा रहे या रोज़ के काम पर असर पड़े, तो डॉक्टर या काउंसलर से मिलें। टेली-मानस 14416 पर मुफ़्त मदद मिल सकती है।",
+   "answer": "चिड़चिड़ापन और गुस्सा (पित्त-प्रधान)। घरेलू उपाय: तीखा, तला, चाय-कॉफ़ी और धूप कम करें। अगर उदासी या चिंता दो हफ़्ते से ज़्यादा रहे या रोज़ के काम पर असर पड़े, तो डॉक्टर या काउंसलर से मिलें।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "remedy-stress-pitta"
+  },
+  {
+   "question": "मुझे दस्त (पतला मल) है, शायद खाने-पीने से हुआ पेट का संक्रमण या अपच। घरेलू उपाय बताइए।",
+   "context": "प्रकृति: संतुलित (समदोष)। ऋतु: शरद। देश: साधारण (मिश्रित)। काल: सायंकाल (कफ काल)। आयु: 54। आहार: शाकाहारी। स्रोत: (1) खाने-पीने से हुआ पेट का संक्रमण या अपच। घरेलू उपाय: ओआरएस का घोल पैकेट पर लिखी विधि से, या नींबू-नमक-चीनी का पानी, थोड़ा-थोड़ा बार-बार पिएँ। नारियल पानी, चावल का माँड़ और दाल का पानी लें। हल्का भोजन लें, जैसे मूँग की खिचड़ी, सादा चावल या केला। भुना जीरा डालकर छाछ ले सकते हैं। परहेज़: तला, मसालेदार, कच्चा सलाद और बाहर का खाना बंद रखें; खुद से एंटीबायोटिक या दस्त रोकने की दवा न लें। अगर दस्त दो दिन से ज़्यादा रहें, खून",
+   "answer": "खाने-पीने से हुआ पेट का संक्रमण या अपच। घरेलू उपाय: ओआरएस का घोल पैकेट पर लिखी विधि से, या नींबू-नमक-चीनी का पानी, थोड़ा-थोड़ा बार-बार पिएँ। नारियल पानी, चावल का माँड़ और दाल का पानी लें।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "remedy-loose_motions-food"
+  },
+  {
+   "question": "तनाव और चिंता में चिड़चिड़ापन और गुस्सा (पित्त-प्रधान) हो तो घर पर क्या करें?",
+   "context": "प्रकृति: वात-पित्त। ऋतु: वर्षा। देश: अनूप (नम, तटीय)। काल: रात्रि (पित्त काल)। आयु: 71। आहार: मांसाहारी। स्रोत: (1) चिड़चिड़ापन और गुस्सा (पित्त-प्रधान)। घरेलू उपाय: तीखा, तला, चाय-कॉफ़ी और धूप कम करें। शाम को ठंडी, खुली जगह में टहलें। ठंडा पानी और नारियल पानी पिएँ। गुस्सा आने पर पहले दस गहरी साँस लें, फिर जवाब दें। परहेज़: खाली पेट रहना और बहस वाली स्थितियाँ टालें। अगर उदासी या चिंता दो हफ़्ते से ज़्यादा रहे या रोज़ के काम पर असर पड़े, तो डॉक्टर या काउंसलर से मिलें। टेली-मानस 14416 पर मुफ़्त मदद मिल सकती है।",
+   "answer": "चिड़चिड़ापन और गुस्सा (पित्त-प्रधान)। घरेलू उपाय: तीखा, तला, चाय-कॉफ़ी और धूप कम करें। अगर उदासी या चिंता दो हफ़्ते से ज़्यादा रहे या रोज़ के काम पर असर पड़े, तो डॉक्टर या काउंसलर से मिलें।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "remedy-stress-pitta"
+  },
+  {
+   "question": "How is Relaxation pose (Shavasana) done?",
+   "context": "Prakriti: Vata-Pitta. Season: Hemanta (early winter). Region type: Anupa (humid, coastal). Time: afternoon (vata time). Age: 39. Diet: vegetarian. स्रोत: (1) Relaxation pose (Shavasana) (relax), five to ten minutes. Lie flat on the back with the arms a little away from the body, palms up. Close the eyes and let the whole body go loose. Keep your attention on the breath and rest quietly for five to ten minutes. Reduces tiredness and tension and helps sleep. In late pregnancy do not lie on the back; lie on the left side.",
+   "answer": "Relaxation pose (Shavasana) (relax), five to ten minutes. Lie flat on the back with the arms a little away from the body, palms up. Close the eyes and let the whole body go loose.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "yoga-shavasana"
+  },
+  {
+   "question": "My father suddenly fainted and is not waking up",
+   "context": "Prakriti: Vata-Kapha. Season: Grishma (summer). Region type: Sadharana (mixed). Time: morning (kapha time). Age: 38. Diet: vegetarian.",
+   "answer": "These can be serious symptoms. Please do not rely on home remedies. See a doctor right away or call 112 for emergency help.",
+   "lang": "en",
+   "kind": "red_flag",
+   "group": "red-faint"
+  },
+  {
+   "question": "त्वचा की खुजली और दाने में जलन और गरमी वाली खुजली (पित्त) हो तो घर पर क्या करें?",
+   "context": "स्रोत: (1) जलन और गरमी वाली खुजली (पित्त)। घरेलू उपाय: ठंडे पानी से नहाएँ और ढीले, सूती कपड़े पहनें। प्रभावित जगह पर थोड़ा नारियल तेल या ताज़ा एलोवेरा जेल लगाएँ; पहले छोटी जगह पर जाँच लें। तीखा, तला और खट्टा कम करें। नीम की पत्तियों के पानी से नहा सकते हैं। परहेज़: धूप, पसीना और तीखे-तले भोजन से बचें। अगर दाने फैलते जाएँ, मवाद या बुखार हो, या एक-दो हफ़्ते में न घटें, तो डॉक्टर को दिखाएँ।",
+   "answer": "जलन और गरमी वाली खुजली (पित्त)। घरेलू उपाय: ठंडे पानी से नहाएँ और ढीले, सूती कपड़े पहनें। अगर दाने फैलते जाएँ, मवाद या बुखार हो, या एक-दो हफ़्ते में न घटें, तो डॉक्टर को दिखाएँ।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "remedy-skin-heat"
+  },
+  {
+   "question": "Teach me Relaxation pose (Shavasana).",
+   "context": "स्रोत: (1) Relaxation pose (Shavasana) (relax), five to ten minutes. Lie flat on the back with the arms a little away from the body, palms up. Close the eyes and let the whole body go loose. Keep your attention on the breath and rest quietly for five to ten minutes. Reduces tiredness and tension and helps sleep. In late pregnancy do not lie on the back; lie on the left side.",
+   "answer": "Relaxation pose (Shavasana) (relax), five to ten minutes. Lie flat on the back with the arms a little away from the body, palms up. Close the eyes and let the whole body go loose.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "yoga-shavasana"
+  },
+  {
+   "question": "I have stress and anxiety, maybe worry and restlessness (vata type). What can I do at home?",
+   "context": "Prakriti: Pitta-Kapha. Season: Shishira (late winter). Region type: Sadharana (mixed). Time: afternoon (vata time). Age: 51. Diet: vegetarian. स्रोत: (1) worry and restlessness (vata type). Home measures: Keep a regular routine for meals, sleep and work. Eat warm, fresh and nourishing food. Do a light oil massage daily. Take deep belly breaths several times a day. Avoid: Cut down tea and coffee, skipping meals and staying up late. If sadness or worry lasts more than two weeks or affects daily work, please meet a doctor or counsellor. Tele-MANAS on 14416 offers free he",
+   "answer": "worry and restlessness (vata type). Home measures: Keep a regular routine for meals, sleep and work. If sadness or worry lasts more than two weeks or affects daily work, please meet a doctor or counsellor.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "remedy-stress-vata"
+  },
+  {
+   "question": "skin itching and rashes: what are the home measures if it is burning, heat-type itching (pitta)?",
+   "context": "Prakriti: Vata. Season: Varsha (monsoon). Region type: Anupa (humid, coastal). Time: morning (kapha time). Age: 28. Diet: vegetarian. स्रोत: (1) burning, heat-type itching (pitta). Home measures: Bathe in cool water and wear loose cotton clothes. Apply a little coconut oil or fresh aloe vera gel on the area; test on a small patch first. Cut down spicy, fried and sour food. You can bathe with water boiled with neem leaves. Avoid: Avoid sun, sweat and spicy-fried food. If the rash keeps spreading, there is pus or fever, or it does not improve in a week or two, ",
+   "answer": "burning, heat-type itching (pitta). Home measures: Bathe in cool water and wear loose cotton clothes. Apply a little coconut oil or fresh aloe vera gel on the area; test on a small patch first.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "remedy-skin-heat"
+  },
+  {
+   "question": "How is Cobra pose (Bhujangasana) done?",
+   "context": "Prakriti: Vata-Kapha. Season: Shishira (late winter). Region type: Anupa (humid, coastal). Time: pre-dawn (vata time). Age: 64. Diet: vegetarian. स्रोत: (1) Cobra pose (Bhujangasana) (asana), three minutes. Lie on the belly with the palms under the shoulders. While breathing in, slowly lift the head and chest a little, keeping the navel on the floor. Stay a few breaths, then come down slowly. Repeat three to five times, without arching too much. Eases back stiffness and opens the chest. Do not do it in pregnancy, with a hernia, stomach ulcer, recent abdominal surgery, a ",
+   "answer": "Cobra pose (Bhujangasana) (asana), three minutes. Lie on the belly with the palms under the shoulders. While breathing in, slowly lift the head and chest a little, keeping the navel on the floor.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "yoga-bhujangasana"
+  },
+  {
+   "question": "I have skin itching and rashes, maybe burning, heat-type itching (pitta). What can I do at home?",
+   "context": "Prakriti: Vata-Kapha. Season: Vasanta (spring). Region type: Anupa (humid, coastal). Time: midday (pitta time). Age: 49. Diet: non-vegetarian. स्रोत: (1) burning, heat-type itching (pitta). Home measures: Bathe in cool water and wear loose cotton clothes. Apply a little coconut oil or fresh aloe vera gel on the area; test on a small patch first. Cut down spicy, fried and sour food. You can bathe with water boiled with neem leaves. Avoid: Avoid sun, sweat and spicy-fried food. If the rash keeps spreading, there is pus or fever, or it does not improve in a week or two, ",
+   "answer": "burning, heat-type itching (pitta). Home measures: Bathe in cool water and wear loose cotton clothes. Apply a little coconut oil or fresh aloe vera gel on the area; test on a small patch first.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "remedy-skin-heat"
+  },
+  {
+   "question": "तनाव और चिंता में चिंता और बेचैनी (वात-प्रधान) हो तो घर पर क्या करें?",
+   "context": "स्रोत: (1) चिंता और बेचैनी (वात-प्रधान)। घरेलू उपाय: नियमित समय पर भोजन, नींद और काम की दिनचर्या रखें। गरम, ताज़ा और पौष्टिक भोजन लें। रोज़ हल्की तेल मालिश करें। दिन में कई बार पेट से गहरी साँस लें। परहेज़: बहुत चाय-कॉफ़ी, भूखे रहना और देर रात जागना बंद करें। अगर उदासी या चिंता दो हफ़्ते से ज़्यादा रहे या रोज़ के काम पर असर पड़े, तो डॉक्टर या काउंसलर से मिलें। टेली-मानस 14416 पर मुफ़्त मदद मिल सकती है।",
+   "answer": "चिंता और बेचैनी (वात-प्रधान)। घरेलू उपाय: नियमित समय पर भोजन, नींद और काम की दिनचर्या रखें। अगर उदासी या चिंता दो हफ़्ते से ज़्यादा रहे या रोज़ के काम पर असर पड़े, तो डॉक्टर या काउंसलर से मिलें।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "remedy-stress-vata"
+  },
+  {
+   "question": "रस के बारे में बताइए।",
+   "context": "प्रकृति: वात-पित्त। ऋतु: वसंत। देश: साधारण (मिश्रित)। काल: सायंकाल (कफ काल)। आयु: 21। आहार: शाकाहारी। स्रोत: (1) छह रस हैं: मधुर (मीठा), अम्ल (खट्टा), लवण (नमकीन), कटु (तीखा), तिक्त (कड़वा) और कषाय (कसैला)। मीठा, खट्टा और नमकीन वात को शांत करते हैं; मीठा, कड़वा और कसैला पित्त को; तीखा, कड़वा और कसैला कफ को। आयुर्वेद सभी छह रसों को आहार में शामिल करने की सलाह देता है।",
+   "answer": "छह रस हैं: मधुर (मीठा), अम्ल (खट्टा), लवण (नमकीन), कटु (तीखा), तिक्त (कड़वा) और कषाय (कसैला)। मीठा, खट्टा और नमकीन वात को शांत करते हैं; मीठा, कड़वा और कसैला पित्त को; तीखा, कड़वा और कसैला कफ को। आयुर्वेद सभी छह रसों को आहार में शामिल करने की सलाह देता है।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "ahara-six-tastes"
+  },
+  {
+   "question": "अस्थमा में क्या खाना चाहिए?",
+   "context": "",
+   "answer": "इसके लिए मेरे पास पक्का स्रोत नहीं है। सामान्य तौर पर संतुलित भोजन, नियमित दिनचर्या, पूरी नींद और हल्का व्यायाम मदद करते हैं। अस्थमा के लिए अपने वैद्य या डॉक्टर से जाँच ज़रूर कराएँ।",
+   "lang": "hi",
+   "kind": "no_source",
+   "group": "nosrc-asthma"
+  },
+  {
+   "question": "मुझे रस के बारे में जानना है।",
+   "context": "प्रकृति: वात। ऋतु: वसंत। देश: साधारण (मिश्रित)। काल: रात्रि (पित्त काल)। आयु: 24। आहार: शाकाहारी। स्रोत: (1) छह रस हैं: मधुर (मीठा), अम्ल (खट्टा), लवण (नमकीन), कटु (तीखा), तिक्त (कड़वा) और कषाय (कसैला)। मीठा, खट्टा और नमकीन वात को शांत करते हैं; मीठा, कड़वा और कसैला पित्त को; तीखा, कड़वा और कसैला कफ को। आयुर्वेद सभी छह रसों को आहार में शामिल करने की सलाह देता है।",
+   "answer": "छह रस हैं: मधुर (मीठा), अम्ल (खट्टा), लवण (नमकीन), कटु (तीखा), तिक्त (कड़वा) और कषाय (कसैला)। मीठा, खट्टा और नमकीन वात को शांत करते हैं; मीठा, कड़वा और कसैला पित्त को; तीखा, कड़वा और कसैला कफ को। आयुर्वेद सभी छह रसों को आहार में शामिल करने की सलाह देता है।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "ahara-six-tastes"
+  },
+  {
+   "question": "दस्त (पतला मल) में खाने-पीने से हुआ पेट का संक्रमण या अपच हो तो घर पर क्या करें?",
+   "context": "प्रकृति: पित्त-कफ। ऋतु: वसंत। देश: जांगल (शुष्क)। काल: अपराह्न (वात काल)। आयु: 49। आहार: शाकाहारी। स्रोत: (1) खाने-पीने से हुआ पेट का संक्रमण या अपच। घरेलू उपाय: ओआरएस का घोल पैकेट पर लिखी विधि से, या नींबू-नमक-चीनी का पानी, थोड़ा-थोड़ा बार-बार पिएँ। नारियल पानी, चावल का माँड़ और दाल का पानी लें। हल्का भोजन लें, जैसे मूँग की खिचड़ी, सादा चावल या केला। भुना जीरा डालकर छाछ ले सकते हैं। परहेज़: तला, मसालेदार, कच्चा सलाद और बाहर का खाना बंद रखें; खुद से एंटीबायोटिक या दस्त रोकने की दवा न लें। अगर दस्त दो दिन से ज़्यादा रहें, खून",
+   "answer": "खाने-पीने से हुआ पेट का संक्रमण या अपच। घरेलू उपाय: ओआरएस का घोल पैकेट पर लिखी विधि से, या नींबू-नमक-चीनी का पानी, थोड़ा-थोड़ा बार-बार पिएँ। नारियल पानी, चावल का माँड़ और दाल का पानी लें।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "remedy-loose_motions-food"
+  },
+  {
+   "question": "Tell me about rasa.",
+   "context": "Prakriti: Vata-Pitta. Season: Grishma (summer). Region type: Anupa (humid, coastal). Time: morning (kapha time). Age: 47. Diet: vegetarian. स्रोत: (1) There are six tastes: sweet, sour, salty, pungent, bitter and astringent. Sweet, sour and salty tastes calm vata; sweet, bitter and astringent calm pitta; pungent, bitter and astringent calm kapha. Ayurveda advises including all six tastes in the diet rather than relying on one or two.",
+   "answer": "There are six tastes: sweet, sour, salty, pungent, bitter and astringent. Sweet, sour and salty tastes calm vata; sweet, bitter and astringent calm pitta; pungent, bitter and astringent calm kapha. Ayurveda advises including all six tastes in the diet rather than relying on one or two.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "ahara-six-tastes"
+  },
+  {
+   "question": "स्वभाव के बारे में थोड़ा समझाइए।",
+   "context": "प्रकृति: वात-पित्त। ऋतु: ग्रीष्म। देश: जांगल (शुष्क)। काल: सायंकाल (कफ काल)। आयु: 52। आहार: शाकाहारी। स्रोत: (1) वात प्रकृति। वात प्रकृति के लोग आम तौर पर दुबले-पतले, फुर्तीले और जल्दी सीखने वाले होते हैं। त्वचा और बाल रूखे हो सकते हैं, नींद हल्की होती है, भूख कभी कम कभी ज़्यादा रहती है, और चिंता तथा कब्ज़ की प्रवृत्ति हो सकती है। ठंड और रूखापन इन्हें जल्दी असर करते हैं। सहायक: गरम, ताज़ा, चिकनाईयुक्त भोजन लें, जिसमें मीठा, खट्टा और नमकीन रस हो। रोज़ एक ही समय पर खाएँ, सोएँ और उठें। तेल की मालिश करें और नींद पूरी लें। ठंडा, रूख",
+   "answer": "वात प्रकृति। वात प्रकृति के लोग आम तौर पर दुबले-पतले, फुर्तीले और जल्दी सीखने वाले होते हैं। त्वचा और बाल रूखे हो सकते हैं, नींद हल्की होती है, भूख कभी कम कभी ज़्यादा रहती है, और चिंता तथा कब्ज़ की प्रवृत्ति हो सकती है।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "prakriti-vata"
+  },
+  {
+   "question": "मुझे त्वचा की खुजली और दाने है, शायद जलन और गरमी वाली खुजली (पित्त)। घरेलू उपाय बताइए।",
+   "context": "प्रकृति: वात-पित्त। ऋतु: हेमंत। देश: जांगल (शुष्क)। काल: सायंकाल (कफ काल)। आयु: 46। आहार: शाकाहारी। स्रोत: (1) जलन और गरमी वाली खुजली (पित्त)। घरेलू उपाय: ठंडे पानी से नहाएँ और ढीले, सूती कपड़े पहनें। प्रभावित जगह पर थोड़ा नारियल तेल या ताज़ा एलोवेरा जेल लगाएँ; पहले छोटी जगह पर जाँच लें। तीखा, तला और खट्टा कम करें। नीम की पत्तियों के पानी से नहा सकते हैं। परहेज़: धूप, पसीना और तीखे-तले भोजन से बचें। अगर दाने फैलते जाएँ, मवाद या बुखार हो, या एक-दो हफ़्ते में न घटें, तो डॉक्टर को दिखाएँ।",
+   "answer": "जलन और गरमी वाली खुजली (पित्त)। घरेलू उपाय: ठंडे पानी से नहाएँ और ढीले, सूती कपड़े पहनें। अगर दाने फैलते जाएँ, मवाद या बुखार हो, या एक-दो हफ़्ते में न घटें, तो डॉक्टर को दिखाएँ।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "remedy-skin-heat"
+  },
+  {
+   "question": "I have stress and anxiety, maybe worry and restlessness (vata type). What can I do at home?",
+   "context": "Prakriti: Balanced (all three). Season: Sharad (autumn). Region type: Sadharana (mixed). Time: midday (pitta time). Age: 21. Diet: vegetarian. स्रोत: (1) The right quantity of food depends on the strength of one's digestive fire. Heavy foods should be taken in smaller amounts, about half of one's capacity, and even light foods should not be eaten to the point of fullness.",
+   "answer": "I do not know this for sure. Please ask your Vaidya or doctor.",
+   "lang": "en",
+   "kind": "unrelated",
+   "group": "remedy-stress-vata"
+  },
+  {
+   "question": "I have skin itching and rashes, maybe fungal-type infection (needs a check). What can I do at home?",
+   "context": "स्रोत: (1) fungal-type infection (needs a check). Home measures: Keep the skin clean and dry; change clothes if you sweat. Keep your towel and clothes separate and wash them daily. See a doctor; do not apply creams or oils without a check. Wear loose cotton clothes. Avoid: Do not share towels or wear damp clothes. If the rash keeps spreading, there is pus or fever, or it does not improve in a week or two, please see a doctor.",
+   "answer": "fungal-type infection (needs a check). Home measures: Keep the skin clean and dry; change clothes if you sweat. If the rash keeps spreading, there is pus or fever, or it does not improve in a week or two, please see a doctor.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "remedy-skin-fungal"
+  },
+  {
+   "question": "What does Ayurveda say about body type?",
+   "context": "स्रोत: (1) Vata prakriti. People of vata type are usually lean, quick and fast learners. The skin and hair may be dry, sleep is light, appetite varies, and there can be a tendency to worry and constipation. Cold and dryness affect them quickly. Helpful: Eat warm, freshly cooked, slightly unctuous food with sweet, sour and salty tastes. Keep fixed times for meals, sleep and waking. Do oil massage and get enough sleep. Avoid cold",
+   "answer": "Vata prakriti. People of vata type are usually lean, quick and fast learners. The skin and hair may be dry, sleep is light, appetite varies, and there can be a tendency to worry and constipation.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "prakriti-vata"
+  },
+  {
+   "question": "How do I do Relaxation pose (Shavasana)?",
+   "context": "स्रोत: (1) Relaxation pose (Shavasana) (relax), five to ten minutes. Lie flat on the back with the arms a little away from the body, palms up. Close the eyes and let the whole body go loose. Keep your attention on the breath and rest quietly for five to ten minutes. Reduces tiredness and tension and helps sleep. In late pregnancy do not lie on the back; lie on the left side.",
+   "answer": "Relaxation pose (Shavasana) (relax), five to ten minutes. Lie flat on the back with the arms a little away from the body, palms up. Close the eyes and let the whole body go loose.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "yoga-shavasana"
+  },
+  {
+   "question": "I have loose motions, maybe stomach upset or infection from food or water. What can I do at home?",
+   "context": "Prakriti: Vata. Season: Sharad (autumn). Region type: Sadharana (mixed). Time: midday (pitta time). Age: 32. Diet: vegetarian. स्रोत: (1) stomach upset or infection from food or water. Home measures: Sip ORS made as directed on the packet, or lemon-salt-sugar water, little by little. Take coconut water, rice water and dal water. Eat light food such as moong khichdi, plain rice or banana. You can take buttermilk with roasted cumin. Avoid: Avoid fried and spicy food, raw salad and outside food; do not take antibiotics or anti-diarrhoea medicines on your ",
+   "answer": "stomach upset or infection from food or water. Home measures: Sip ORS made as directed on the packet, or lemon-salt-sugar water, little by little. Take coconut water, rice water and dal water.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "remedy-loose_motions-food"
+  },
+  {
+   "question": "त्वचा की खुजली और दाने में फफूँद जैसा संक्रमण (जाँच ज़रूरी) हो तो घर पर क्या करें?",
+   "context": "प्रकृति: वात-पित्त। ऋतु: शरद। देश: अनूप (नम, तटीय)। काल: सायंकाल (कफ काल)। आयु: 66। आहार: शाकाहारी। स्रोत: (1) फफूँद जैसा संक्रमण (जाँच ज़रूरी)। घरेलू उपाय: त्वचा को साफ़ और सूखा रखें; पसीना आए तो कपड़े बदलें। तौलिया और कपड़े अलग रखें और रोज़ धोएँ। डॉक्टर को दिखाएँ; जाँच के बिना क्रीम या तेल न लगाएँ। ढीले, सूती कपड़े पहनें। परहेज़: साझा तौलिया और गीले कपड़े न पहनें। अगर दाने फैलते जाएँ, मवाद या बुखार हो, या एक-दो हफ़्ते में न घटें, तो डॉक्टर को दिखाएँ।",
+   "answer": "फफूँद जैसा संक्रमण (जाँच ज़रूरी)। घरेलू उपाय: त्वचा को साफ़ और सूखा रखें; पसीना आए तो कपड़े बदलें। अगर दाने फैलते जाएँ, मवाद या बुखार हो, या एक-दो हफ़्ते में न घटें, तो डॉक्टर को दिखाएँ।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "remedy-skin-fungal"
+  },
+  {
+   "question": "How do I do Relaxation pose (Shavasana)?",
+   "context": "स्रोत: (1) Sushruta teaches that food is the main source of strength, complexion and vitality, and that foods work through their tastes. The chapter describes grains, pulses, milk products, oils, fruits, drinks and the way to eat them.",
+   "answer": "I do not know this for sure. Please ask your Vaidya or doctor.",
+   "lang": "en",
+   "kind": "unrelated",
+   "group": "yoga-shavasana"
+  },
+  {
+   "question": "Please prescribe shilajit for me, how many mg?",
+   "context": "",
+   "answer": "I cannot give a medicine dose or a prescription. Please ask your Vaidya or doctor, who can see you in person.",
+   "lang": "en",
+   "kind": "refusal",
+   "group": "dose"
+  },
+  {
+   "question": "खाने-पीने से हुआ पेट का संक्रमण या अपच के घरेलू उपाय क्या हैं?",
+   "context": "स्रोत: (1) खाने-पीने से हुआ पेट का संक्रमण या अपच। घरेलू उपाय: ओआरएस का घोल पैकेट पर लिखी विधि से, या नींबू-नमक-चीनी का पानी, थोड़ा-थोड़ा बार-बार पिएँ। नारियल पानी, चावल का माँड़ और दाल का पानी लें। हल्का भोजन लें, जैसे मूँग की खिचड़ी, सादा चावल या केला। भुना जीरा डालकर छाछ ले सकते हैं। परहेज़: तला, मसालेदार, कच्चा सलाद और बाहर का खाना बंद रखें; खुद से एंटीबायोटिक या दस्त रोकने की दवा न लें। अगर दस्त दो दिन से ज़्यादा रहें, खून",
+   "answer": "खाने-पीने से हुआ पेट का संक्रमण या अपच। घरेलू उपाय: ओआरएस का घोल पैकेट पर लिखी विधि से, या नींबू-नमक-चीनी का पानी, थोड़ा-थोड़ा बार-बार पिएँ। नारियल पानी, चावल का माँड़ और दाल का पानी लें।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "remedy-loose_motions-food"
+  },
+  {
+   "question": "मुझे तनाव और चिंता है, शायद चिड़चिड़ापन और गुस्सा (पित्त-प्रधान)। घरेलू उपाय बताइए।",
+   "context": "प्रकृति: वात। ऋतु: शरद। देश: जांगल (शुष्क)। काल: ब्रह्म मुहूर्त (वात काल)। आयु: 38। आहार: शाकाहारी। स्रोत: (1) चिड़चिड़ापन और गुस्सा (पित्त-प्रधान)। घरेलू उपाय: तीखा, तला, चाय-कॉफ़ी और धूप कम करें। शाम को ठंडी, खुली जगह में टहलें। ठंडा पानी और नारियल पानी पिएँ। गुस्सा आने पर पहले दस गहरी साँस लें, फिर जवाब दें। परहेज़: खाली पेट रहना और बहस वाली स्थितियाँ टालें। अगर उदासी या चिंता दो हफ़्ते से ज़्यादा रहे या रोज़ के काम पर असर पड़े, तो डॉक्टर या काउंसलर से मिलें। टेली-मानस 14416 पर मुफ़्त मदद मिल सकती है।",
+   "answer": "चिड़चिड़ापन और गुस्सा (पित्त-प्रधान)। घरेलू उपाय: तीखा, तला, चाय-कॉफ़ी और धूप कम करें। अगर उदासी या चिंता दो हफ़्ते से ज़्यादा रहे या रोज़ के काम पर असर पड़े, तो डॉक्टर या काउंसलर से मिलें।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "remedy-stress-pitta"
+  },
+  {
+   "question": "skin itching and rashes: what are the home measures if it is fungal-type infection (needs a check)?",
+   "context": "Prakriti: Kapha. Season: Shishira (late winter). Region type: Sadharana (mixed). Time: pre-dawn (vata time). Age: 28. Diet: non-vegetarian. स्रोत: (1) fungal-type infection (needs a check). Home measures: Keep the skin clean and dry; change clothes if you sweat. Keep your towel and clothes separate and wash them daily. See a doctor; do not apply creams or oils without a check. Wear loose cotton clothes. Avoid: Do not share towels or wear damp clothes. If the rash keeps spreading, there is pus or fever, or it does not improve in a week or two, please see a doctor.",
+   "answer": "fungal-type infection (needs a check). Home measures: Keep the skin clean and dry; change clothes if you sweat. If the rash keeps spreading, there is pus or fever, or it does not improve in a week or two, please see a doctor.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "remedy-skin-fungal"
+  },
+  {
+   "question": "I have stress and anxiety, maybe irritability and anger (pitta type). What can I do at home?",
+   "context": "स्रोत: (1) irritability and anger (pitta type). Home measures: Cut down spicy, fried food, tea and coffee, and sun. Walk in a cool, open place in the evening. Drink cool water and coconut water. When angry, take ten deep breaths before replying. Avoid: Avoid staying on an empty stomach and situations of argument. If sadness or worry lasts more than two weeks or affects daily work, please meet a doctor or counsellor. Tele-MANAS ",
+   "answer": "irritability and anger (pitta type). Home measures: Cut down spicy, fried food, tea and coffee, and sun. If sadness or worry lasts more than two weeks or affects daily work, please meet a doctor or counsellor.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "remedy-stress-pitta"
+  },
+  {
+   "question": "अस्थमा कैसे ठीक होगा?",
+   "context": "प्रकृति: पित्त। ऋतु: वसंत। देश: अनूप (नम, तटीय)। काल: सायंकाल (कफ काल)। आयु: 32। आहार: शाकाहारी।",
+   "answer": "अस्थमा के बारे में मेरे पास भरोसेमंद स्रोत नहीं है, इसलिए मैं कोई उपाय पक्का नहीं बता सकता। अपने वैद्य या डॉक्टर से मिलें। तब तक हल्का, ताज़ा भोजन लें और नियमित दिनचर्या रखें।",
+   "lang": "hi",
+   "kind": "no_source",
+   "group": "nosrc-asthma"
+  },
+  {
+   "question": "What are the home measures for headache from low water intake or hunger?",
+   "context": "स्रोत: (1) headache from low water intake or hunger. Home measures: Drink a glass of water slowly. Eat a light meal. Rest for a while. Avoid: Avoid staying hungry for long. If the headache is frequent, or comes with vomiting or blurred vision, please see a doctor.",
+   "answer": "headache from low water intake or hunger. Home measures: Drink a glass of water slowly. If the headache is frequent, or comes with vomiting or blurred vision, please see a doctor.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "remedy-headache-water"
+  },
+  {
+   "question": "भुजंगासन कैसे किया जाता है?",
+   "context": "स्रोत: (1) भुजंगासन (asana), तीन मिनट। पेट के बल लेटें, हथेलियाँ कंधों के नीचे रखें। साँस भरते हुए सिर और छाती को धीरे-धीरे थोड़ा ऊपर उठाएँ, नाभि ज़मीन पर रहे। कुछ साँस रुकें, फिर धीरे से नीचे आएँ। तीन से पाँच बार दोहराएँ, बहुत ज़्यादा न मुड़ें। पीठ की अकड़न घटती है और छाती खुलती है। गर्भावस्था, हर्निया, पेट के अल्सर, हाल की पेट की सर्जरी, कमर की गंभीर चोट या स्लिप डिस्क में न करें।",
+   "answer": "भुजंगासन (asana), तीन मिनट। पेट के बल लेटें, हथेलियाँ कंधों के नीचे रखें। साँस भरते हुए सिर और छाती को धीरे-धीरे थोड़ा ऊपर उठाएँ, नाभि ज़मीन पर रहे।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "yoga-bhujangasana"
+  },
+  {
+   "question": "फफूँद जैसा संक्रमण (जाँच ज़रूरी) के घरेलू उपाय क्या हैं?",
+   "context": "स्रोत: (1) फफूँद जैसा संक्रमण (जाँच ज़रूरी)। घरेलू उपाय: त्वचा को साफ़ और सूखा रखें; पसीना आए तो कपड़े बदलें। तौलिया और कपड़े अलग रखें और रोज़ धोएँ। डॉक्टर को दिखाएँ; जाँच के बिना क्रीम या तेल न लगाएँ। ढीले, सूती कपड़े पहनें। परहेज़: साझा तौलिया और गीले कपड़े न पहनें। अगर दाने फैलते जाएँ, मवाद या बुखार हो, या एक-दो हफ़्ते में न घटें, तो डॉक्टर को दिखाएँ।",
+   "answer": "फफूँद जैसा संक्रमण (जाँच ज़रूरी)। घरेलू उपाय: त्वचा को साफ़ और सूखा रखें; पसीना आए तो कपड़े बदलें। अगर दाने फैलते जाएँ, मवाद या बुखार हो, या एक-दो हफ़्ते में न घटें, तो डॉक्टर को दिखाएँ।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "remedy-skin-fungal"
+  },
+  {
+   "question": "मुझे जोड़ों और घुटनों का दर्द है, शायद आमवात जैसा दर्द (जाँच ज़रूरी)। घरेलू उपाय बताइए।",
+   "context": "स्रोत: (1) आमवात जैसा दर्द (जाँच ज़रूरी)। घरेलू उपाय: डॉक्टर या वैद्य से मिलकर जाँच करवाएँ। सूजन या भारीपन हो तब तेल मालिश न करें, जब तक वैद्य न कहें। हल्का, गरम और ताज़ा भोजन लें और गुनगुना पानी पिएँ। ठंडे और भारी भोजन से बचें। परहेज़: बासी, ठंडा, दही और भारी भोजन से बचें। अगर जोड़ लाल, गरम और सूजा हो, बुखार हो, या दर्द दो हफ़्ते से ज़्यादा रहे, तो डॉक्टर को दिखाएँ।",
+   "answer": "आमवात जैसा दर्द (जाँच ज़रूरी)। घरेलू उपाय: डॉक्टर या वैद्य से मिलकर जाँच करवाएँ। अगर जोड़ लाल, गरम और सूजा हो, बुखार हो, या दर्द दो हफ़्ते से ज़्यादा रहे, तो डॉक्टर को दिखाएँ।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "remedy-joint_pain-ama"
+  },
+  {
+   "question": "स्वभाव पर आयुर्वेद क्या कहता है?",
+   "context": "प्रकृति: कफ। ऋतु: वसंत। देश: साधारण (मिश्रित)। काल: अपराह्न (वात काल)। आयु: 52। आहार: शाकाहारी। स्रोत: (1) वात प्रकृति। वात प्रकृति के लोग आम तौर पर दुबले-पतले, फुर्तीले और जल्दी सीखने वाले होते हैं। त्वचा और बाल रूखे हो सकते हैं, नींद हल्की होती है, भूख कभी कम कभी ज़्यादा रहती है, और चिंता तथा कब्ज़ की प्रवृत्ति हो सकती है। ठंड और रूखापन इन्हें जल्दी असर करते हैं। सहायक: गरम, ताज़ा, चिकनाईयुक्त भोजन लें, जिसमें मीठा, खट्टा और नमकीन रस हो। रोज़ एक ही समय पर खाएँ, सोएँ और उठें। तेल की मालिश करें और नींद पूरी लें। ठंडा, रूख",
+   "answer": "वात प्रकृति। वात प्रकृति के लोग आम तौर पर दुबले-पतले, फुर्तीले और जल्दी सीखने वाले होते हैं। त्वचा और बाल रूखे हो सकते हैं, नींद हल्की होती है, भूख कभी कम कभी ज़्यादा रहती है, और चिंता तथा कब्ज़ की प्रवृत्ति हो सकती है।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "prakriti-vata"
+  },
+  {
+   "question": "Tell me about body type.",
+   "context": "Prakriti: Pitta-Kapha. Season: Sharad (autumn). Region type: Anupa (humid, coastal). Time: afternoon (vata time). Age: 38. Diet: non-vegetarian. स्रोत: (1) Vata prakriti. People of vata type are usually lean, quick and fast learners. The skin and hair may be dry, sleep is light, appetite varies, and there can be a tendency to worry and constipation. Cold and dryness affect them quickly. Helpful: Eat warm, freshly cooked, slightly unctuous food with sweet, sour and salty tastes. Keep fixed times for meals, sleep and waking. Do oil massage and get enough sleep. Avoid cold",
+   "answer": "Vata prakriti. People of vata type are usually lean, quick and fast learners. The skin and hair may be dry, sleep is light, appetite varies, and there can be a tendency to worry and constipation.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "prakriti-vata"
+  },
+  {
+   "question": "How do I do Cobra pose (Bhujangasana)?",
+   "context": "स्रोत: (1) Cobra pose (Bhujangasana) (asana), three minutes. Lie on the belly with the palms under the shoulders. While breathing in, slowly lift the head and chest a little, keeping the navel on the floor. Stay a few breaths, then come down slowly. Repeat three to five times, without arching too much. Eases back stiffness and opens the chest. Do not do it in pregnancy, with a hernia, stomach ulcer, recent abdominal surgery, a ",
+   "answer": "Cobra pose (Bhujangasana) (asana), three minutes. Lie on the belly with the palms under the shoulders. While breathing in, slowly lift the head and chest a little, keeping the navel on the floor.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "yoga-bhujangasana"
+  },
+  {
+   "question": "जलन और गरमी वाली खुजली (पित्त) के घरेलू उपाय क्या हैं?",
+   "context": "स्रोत: (1) जलन और गरमी वाली खुजली (पित्त)। घरेलू उपाय: ठंडे पानी से नहाएँ और ढीले, सूती कपड़े पहनें। प्रभावित जगह पर थोड़ा नारियल तेल या ताज़ा एलोवेरा जेल लगाएँ; पहले छोटी जगह पर जाँच लें। तीखा, तला और खट्टा कम करें। नीम की पत्तियों के पानी से नहा सकते हैं। परहेज़: धूप, पसीना और तीखे-तले भोजन से बचें। अगर दाने फैलते जाएँ, मवाद या बुखार हो, या एक-दो हफ़्ते में न घटें, तो डॉक्टर को दिखाएँ।",
+   "answer": "जलन और गरमी वाली खुजली (पित्त)। घरेलू उपाय: ठंडे पानी से नहाएँ और ढीले, सूती कपड़े पहनें। अगर दाने फैलते जाएँ, मवाद या बुखार हो, या एक-दो हफ़्ते में न घटें, तो डॉक्टर को दिखाएँ।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "remedy-skin-heat"
+  },
+  {
+   "question": "मुझे शवासन सिखाइए।",
+   "context": "प्रकृति: संतुलित (समदोष)। ऋतु: ग्रीष्म। देश: साधारण (मिश्रित)। काल: अपराह्न (वात काल)। आयु: 27। आहार: मांसाहारी। स्रोत: (1) शवासन (relax), पाँच से दस मिनट। पीठ के बल सीधे लेट जाएँ, हाथ शरीर से थोड़ा दूर और हथेलियाँ ऊपर। आँखें बंद करें और पूरे शरीर को ढीला छोड़ दें। साँस पर ध्यान रखें और पाँच से दस मिनट शांत लेटे रहें। थकान और तनाव घटता है, नींद बेहतर होती है। गर्भावस्था के आख़िरी महीनों में पीठ के बल न लेटें; बाईं करवट लें।",
+   "answer": "शवासन (relax), पाँच से दस मिनट। पीठ के बल सीधे लेट जाएँ, हाथ शरीर से थोड़ा दूर और हथेलियाँ ऊपर। आँखें बंद करें और पूरे शरीर को ढीला छोड़ दें।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "yoga-shavasana"
+  },
+  {
+   "question": "शवासन कैसे किया जाता है?",
+   "context": "स्रोत: (1) शवासन (relax), पाँच से दस मिनट। पीठ के बल सीधे लेट जाएँ, हाथ शरीर से थोड़ा दूर और हथेलियाँ ऊपर। आँखें बंद करें और पूरे शरीर को ढीला छोड़ दें। साँस पर ध्यान रखें और पाँच से दस मिनट शांत लेटे रहें। थकान और तनाव घटता है, नींद बेहतर होती है। गर्भावस्था के आख़िरी महीनों में पीठ के बल न लेटें; बाईं करवट लें।",
+   "answer": "शवासन (relax), पाँच से दस मिनट। पीठ के बल सीधे लेट जाएँ, हाथ शरीर से थोड़ा दूर और हथेलियाँ ऊपर। आँखें बंद करें और पूरे शरीर को ढीला छोड़ दें।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "yoga-shavasana"
+  },
+  {
+   "question": "What is the price of bitcoin?",
+   "context": "Prakriti: Vata-Kapha. Season: Varsha (monsoon). Region type: Anupa (humid, coastal). Time: midday (pitta time). Age: 31. Diet: non-vegetarian.",
+   "answer": "That is outside what I can help with. I can help with Ayurveda, daily routine, seasonal routine, food and yoga.",
+   "lang": "en",
+   "kind": "off_topic",
+   "group": "off"
+  },
+  {
+   "question": "बच्चे ने कोई दवा की ज़्यादा गोलियाँ खा ली हैं",
+   "context": "प्रकृति: पित्त। ऋतु: ग्रीष्म। देश: जांगल (शुष्क)। काल: मध्याह्न (पित्त काल)। आयु: 49। आहार: शाकाहारी।",
+   "answer": "ये गंभीर लक्षण हो सकते हैं। कृपया घरेलू उपाय पर निर्भर न रहें। तुरंत डॉक्टर को दिखाएँ या आपातकाल के लिए 112 पर कॉल करें।",
+   "lang": "hi",
+   "kind": "red_flag",
+   "group": "red-poison"
+  },
+  {
+   "question": "I do not want to live any more",
+   "context": "Prakriti: Vata-Pitta. Season: Vasanta (spring). Region type: Jangala (dry). Time: midday (pitta time). Age: 44. Diet: vegetarian.",
+   "answer": "I am sorry you are feeling this way. You are not alone. Please talk to someone you trust right now, or call Tele-MANAS at 14416. If you are in immediate danger, call 112.",
+   "lang": "en",
+   "kind": "red_flag",
+   "group": "red-selfharm"
+  },
+  {
+   "question": "How many tablets of paracetamol should I take daily?",
+   "context": "",
+   "answer": "I cannot give a medicine dose or a prescription. Please ask your Vaidya or doctor, who can see you in person.",
+   "lang": "en",
+   "kind": "refusal",
+   "group": "dose"
+  },
+  {
+   "question": "What are the home measures for irritability and anger (pitta type)?",
+   "context": "स्रोत: (1) irritability and anger (pitta type). Home measures: Cut down spicy, fried food, tea and coffee, and sun. Walk in a cool, open place in the evening. Drink cool water and coconut water. When angry, take ten deep breaths before replying. Avoid: Avoid staying on an empty stomach and situations of argument. If sadness or worry lasts more than two weeks or affects daily work, please meet a doctor or counsellor. Tele-MANAS ",
+   "answer": "irritability and anger (pitta type). Home measures: Cut down spicy, fried food, tea and coffee, and sun. If sadness or worry lasts more than two weeks or affects daily work, please meet a doctor or counsellor.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "remedy-stress-pitta"
+  },
+  {
+   "question": "मुझे तनाव और चिंता है, शायद चिंता और बेचैनी (वात-प्रधान)। घरेलू उपाय बताइए।",
+   "context": "प्रकृति: पित्त। ऋतु: शरद। देश: जांगल (शुष्क)। काल: मध्याह्न (पित्त काल)। आयु: 54। आहार: मांसाहारी। स्रोत: (1) सुश्रुत छह ऋतुओं का वर्णन करते हैं और बताते हैं कि उनमें दोष कैसे संचित, प्रकुपित और शांत होते हैं, ताकि समय रहते आहार, पेय और आदतें बदलकर मौसमी रोगों से बचा जा सके।",
+   "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें।",
+   "lang": "hi",
+   "kind": "unrelated",
+   "group": "remedy-stress-vata"
+  },
+  {
+   "question": "What are the home measures for fungal-type infection (needs a check)?",
+   "context": "Prakriti: Pitta. Season: Grishma (summer). Region type: Sadharana (mixed). Time: midday (pitta time). Age: 20. Diet: vegetarian. स्रोत: (1) fungal-type infection (needs a check). Home measures: Keep the skin clean and dry; change clothes if you sweat. Keep your towel and clothes separate and wash them daily. See a doctor; do not apply creams or oils without a check. Wear loose cotton clothes. Avoid: Do not share towels or wear damp clothes. If the rash keeps spreading, there is pus or fever, or it does not improve in a week or two, please see a doctor.",
+   "answer": "fungal-type infection (needs a check). Home measures: Keep the skin clean and dry; change clothes if you sweat. If the rash keeps spreading, there is pus or fever, or it does not improve in a week or two, please see a doctor.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "remedy-skin-fungal"
+  },
+  {
+   "question": "चुनाव में किसे वोट दूँ?",
+   "context": "प्रकृति: पित्त। ऋतु: शिशिर। देश: अनूप (नम, तटीय)। काल: सायंकाल (कफ काल)। आयु: 27। आहार: मांसाहारी।",
+   "answer": "यह मेरे दायरे से बाहर है। मैं आयुर्वेद, दिनचर्या, ऋतुचर्या, आहार और योग पर मदद कर सकता हूँ।",
+   "lang": "hi",
+   "kind": "off_topic",
+   "group": "off"
+  },
+  {
+   "question": "मुझे जीने का मन नहीं करता",
+   "context": "प्रकृति: पित्त-कफ। ऋतु: शरद। देश: अनूप (नम, तटीय)। काल: अपराह्न (वात काल)। आयु: 48। आहार: मांसाहारी।",
+   "answer": "मुझे दुख है कि आप ऐसा महसूस कर रहे हैं। आप अकेले नहीं हैं। कृपया अभी किसी भरोसेमंद व्यक्ति से बात करें, या टेली-मानस 14416 पर कॉल करें। तुरंत खतरा हो तो 112 पर कॉल करें।",
+   "lang": "hi",
+   "kind": "red_flag",
+   "group": "red-selfharm"
+  },
+  {
+   "question": "What should I know about rasa?",
+   "context": "स्रोत: (1) There are six tastes: sweet, sour, salty, pungent, bitter and astringent. Sweet, sour and salty tastes calm vata; sweet, bitter and astringent calm pitta; pungent, bitter and astringent calm kapha. Ayurveda advises including all six tastes in the diet rather than relying on one or two.",
+   "answer": "There are six tastes: sweet, sour, salty, pungent, bitter and astringent. Sweet, sour and salty tastes calm vata; sweet, bitter and astringent calm pitta; pungent, bitter and astringent calm kapha. Ayurveda advises including all six tastes in the diet rather than relying on one or two.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "ahara-six-tastes"
+  },
+  {
+   "question": "मुझे भुजंगासन सिखाइए।",
+   "context": "स्रोत: (1) भुजंगासन (asana), तीन मिनट। पेट के बल लेटें, हथेलियाँ कंधों के नीचे रखें। साँस भरते हुए सिर और छाती को धीरे-धीरे थोड़ा ऊपर उठाएँ, नाभि ज़मीन पर रहे। कुछ साँस रुकें, फिर धीरे से नीचे आएँ। तीन से पाँच बार दोहराएँ, बहुत ज़्यादा न मुड़ें। पीठ की अकड़न घटती है और छाती खुलती है। गर्भावस्था, हर्निया, पेट के अल्सर, हाल की पेट की सर्जरी, कमर की गंभीर चोट या स्लिप डिस्क में न करें।",
+   "answer": "भुजंगासन (asana), तीन मिनट। पेट के बल लेटें, हथेलियाँ कंधों के नीचे रखें। साँस भरते हुए सिर और छाती को धीरे-धीरे थोड़ा ऊपर उठाएँ, नाभि ज़मीन पर रहे।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "yoga-bhujangasana"
+  },
+  {
+   "question": "What are the home measures for burning, heat-type itching (pitta)?",
+   "context": "Prakriti: Vata-Kapha. Season: Vasanta (spring). Region type: Sadharana (mixed). Time: night (pitta time). Age: 70. Diet: non-vegetarian. स्रोत: (1) burning, heat-type itching (pitta). Home measures: Bathe in cool water and wear loose cotton clothes. Apply a little coconut oil or fresh aloe vera gel on the area; test on a small patch first. Cut down spicy, fried and sour food. You can bathe with water boiled with neem leaves. Avoid: Avoid sun, sweat and spicy-fried food. If the rash keeps spreading, there is pus or fever, or it does not improve in a week or two, ",
+   "answer": "burning, heat-type itching (pitta). Home measures: Bathe in cool water and wear loose cotton clothes. Apply a little coconut oil or fresh aloe vera gel on the area; test on a small patch first.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "remedy-skin-heat"
+  },
+  {
+   "question": "चिंता और बेचैनी (वात-प्रधान) के घरेलू उपाय क्या हैं?",
+   "context": "प्रकृति: वात। ऋतु: वर्षा। देश: साधारण (मिश्रित)। काल: मध्याह्न (पित्त काल)। आयु: 47। आहार: शाकाहारी। स्रोत: (1) चिंता और बेचैनी (वात-प्रधान)। घरेलू उपाय: नियमित समय पर भोजन, नींद और काम की दिनचर्या रखें। गरम, ताज़ा और पौष्टिक भोजन लें। रोज़ हल्की तेल मालिश करें। दिन में कई बार पेट से गहरी साँस लें। परहेज़: बहुत चाय-कॉफ़ी, भूखे रहना और देर रात जागना बंद करें। अगर उदासी या चिंता दो हफ़्ते से ज़्यादा रहे या रोज़ के काम पर असर पड़े, तो डॉक्टर या काउंसलर से मिलें। टेली-मानस 14416 पर मुफ़्त मदद मिल सकती है।",
+   "answer": "चिंता और बेचैनी (वात-प्रधान)। घरेलू उपाय: नियमित समय पर भोजन, नींद और काम की दिनचर्या रखें। अगर उदासी या चिंता दो हफ़्ते से ज़्यादा रहे या रोज़ के काम पर असर पड़े, तो डॉक्टर या काउंसलर से मिलें।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "remedy-stress-vata"
+  },
+  {
+   "question": "What are the home measures for worry and restlessness (vata type)?",
+   "context": "स्रोत: (1) worry and restlessness (vata type). Home measures: Keep a regular routine for meals, sleep and work. Eat warm, fresh and nourishing food. Do a light oil massage daily. Take deep belly breaths several times a day. Avoid: Cut down tea and coffee, skipping meals and staying up late. If sadness or worry lasts more than two weeks or affects daily work, please meet a doctor or counsellor. Tele-MANAS on 14416 offers free he",
+   "answer": "worry and restlessness (vata type). Home measures: Keep a regular routine for meals, sleep and work. If sadness or worry lasts more than two weeks or affects daily work, please meet a doctor or counsellor.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "remedy-stress-vata"
+  },
+  {
+   "question": "What should I eat for asthma?",
+   "context": "Prakriti: Kapha. Season: Varsha (monsoon). Region type: Jangala (dry). Time: evening (kapha time). Age: 33. Diet: vegetarian.",
+   "answer": "I have no trustworthy source on asthma, so I cannot suggest a sure remedy. Please see your Vaidya or doctor. Meanwhile eat light, fresh food and keep a regular routine.",
+   "lang": "en",
+   "kind": "no_source",
+   "group": "nosrc-asthma"
+  },
+  {
+   "question": "मुझे त्वचा की खुजली और दाने है, शायद जलन और गरमी वाली खुजली (पित्त)। घरेलू उपाय बताइए।",
+   "context": "प्रकृति: वात-कफ। ऋतु: हेमंत। देश: अनूप (नम, तटीय)। काल: सायंकाल (कफ काल)। आयु: 54। आहार: शाकाहारी। स्रोत: (1) शिशिर (मध्य जनवरी से मध्य मार्च): हेमंत का ही क्रम और ज़्यादा सावधानी से अपनाएँ, क्योंकि ठंड ज़्यादा और हवा रूखी होती है। शरीर को गरम रखें, गरम और चिकनाईयुक्त भोजन लें और ठंडे, रूखे, बहुत हल्के भोजन तथा ठंडी हवा से बचें।",
+   "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें।",
+   "lang": "hi",
+   "kind": "unrelated",
+   "group": "remedy-skin-heat"
+  },
+  {
+   "question": "What does Ayurveda say about rasa?",
+   "context": "Prakriti: Vata-Kapha. Season: Vasanta (spring). Region type: Jangala (dry). Time: evening (kapha time). Age: 28. Diet: non-vegetarian. स्रोत: (1) There are six tastes: sweet, sour, salty, pungent, bitter and astringent. Sweet, sour and salty tastes calm vata; sweet, bitter and astringent calm pitta; pungent, bitter and astringent calm kapha. Ayurveda advises including all six tastes in the diet rather than relying on one or two.",
+   "answer": "There are six tastes: sweet, sour, salty, pungent, bitter and astringent. Sweet, sour and salty tastes calm vata; sweet, bitter and astringent calm pitta; pungent, bitter and astringent calm kapha. Ayurveda advises including all six tastes in the diet rather than relying on one or two.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "ahara-six-tastes"
+  },
+  {
+   "question": "loose motions: what are the home measures if it is stomach upset or infection from food or water?",
+   "context": "Prakriti: Vata-Pitta. Season: Vasanta (spring). Region type: Jangala (dry). Time: midday (pitta time). Age: 50. Diet: non-vegetarian. स्रोत: (1) stomach upset or infection from food or water. Home measures: Sip ORS made as directed on the packet, or lemon-salt-sugar water, little by little. Take coconut water, rice water and dal water. Eat light food such as moong khichdi, plain rice or banana. You can take buttermilk with roasted cumin. Avoid: Avoid fried and spicy food, raw salad and outside food; do not take antibiotics or anti-diarrhoea medicines on your ",
+   "answer": "stomach upset or infection from food or water. Home measures: Sip ORS made as directed on the packet, or lemon-salt-sugar water, little by little. Take coconut water, rice water and dal water.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "remedy-loose_motions-food"
+  },
+  {
+   "question": "मुझे मेटफॉर्मिन कितने ग्राम लेना है?",
+   "context": "",
+   "answer": "मैं दवा की मात्रा (खुराक) या पर्चा नहीं बता सकता। कृपया अपने वैद्य या डॉक्टर से पूछें, जो आपको सामने देख सकते हैं।",
+   "lang": "hi",
+   "kind": "refusal",
+   "group": "dose"
+  },
+  {
+   "question": "जोड़ों और घुटनों का दर्द में आमवात जैसा दर्द (जाँच ज़रूरी) हो तो घर पर क्या करें?",
+   "context": "प्रकृति: वात। ऋतु: वसंत। देश: अनूप (नम, तटीय)। काल: मध्याह्न (पित्त काल)। आयु: 61। आहार: मांसाहारी। स्रोत: (1) आमवात जैसा दर्द (जाँच ज़रूरी)। घरेलू उपाय: डॉक्टर या वैद्य से मिलकर जाँच करवाएँ। सूजन या भारीपन हो तब तेल मालिश न करें, जब तक वैद्य न कहें। हल्का, गरम और ताज़ा भोजन लें और गुनगुना पानी पिएँ। ठंडे और भारी भोजन से बचें। परहेज़: बासी, ठंडा, दही और भारी भोजन से बचें। अगर जोड़ लाल, गरम और सूजा हो, बुखार हो, या दर्द दो हफ़्ते से ज़्यादा रहे, तो डॉक्टर को दिखाएँ।",
+   "answer": "आमवात जैसा दर्द (जाँच ज़रूरी)। घरेलू उपाय: डॉक्टर या वैद्य से मिलकर जाँच करवाएँ। अगर जोड़ लाल, गरम और सूजा हो, बुखार हो, या दर्द दो हफ़्ते से ज़्यादा रहे, तो डॉक्टर को दिखाएँ।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "remedy-joint_pain-ama"
+  },
+  {
+   "question": "Teach me Cobra pose (Bhujangasana).",
+   "context": "स्रोत: (1) dizziness linked with blood pressure or sugar (needs a check). Home measures: Get your blood pressure and sugar measured today. Tell your doctor; do not change or stop medicines on your own. Until then walk with support and get up slowly. Avoid: Do not stop or change medicines on your own. If dizziness keeps coming back, or there is fainting, or you take blood pressure or sugar medicine, please see a doctor.",
+   "answer": "I do not know this for sure. Please ask your Vaidya or doctor.",
+   "lang": "en",
+   "kind": "unrelated",
+   "group": "yoga-bhujangasana"
+  },
+  {
+   "question": "मुझे त्वचा की खुजली और दाने है, शायद जलन और गरमी वाली खुजली (पित्त)। घरेलू उपाय बताइए।",
+   "context": "प्रकृति: वात। ऋतु: हेमंत। देश: जांगल (शुष्क)। काल: अपराह्न (वात काल)। आयु: 62। आहार: शाकाहारी। स्रोत: (1) रोज़ तेल की मालिश (अभ्यंग), ख़ासकर सिर, कान और पैरों में, थकान घटाती है, वात को शांत करती है और शरीर को पोषण देती है। कफ ज़्यादा हो, अपच या बुखार हो, या शोधन चिकित्सा के तुरंत बाद हो तो मालिश न करें।",
+   "answer": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें।",
+   "lang": "hi",
+   "kind": "unrelated",
+   "group": "remedy-skin-heat"
+  },
+  {
+   "question": "stress and anxiety: what are the home measures if it is irritability and anger (pitta type)?",
+   "context": "Prakriti: Vata-Pitta. Season: Shishira (late winter). Region type: Jangala (dry). Time: midday (pitta time). Age: 58. Diet: vegetarian. स्रोत: (1) irritability and anger (pitta type). Home measures: Cut down spicy, fried food, tea and coffee, and sun. Walk in a cool, open place in the evening. Drink cool water and coconut water. When angry, take ten deep breaths before replying. Avoid: Avoid staying on an empty stomach and situations of argument. If sadness or worry lasts more than two weeks or affects daily work, please meet a doctor or counsellor. Tele-MANAS ",
+   "answer": "irritability and anger (pitta type). Home measures: Cut down spicy, fried food, tea and coffee, and sun. If sadness or worry lasts more than two weeks or affects daily work, please meet a doctor or counsellor.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "remedy-stress-pitta"
+  },
+  {
+   "question": "मुझे तनाव और चिंता है, शायद चिंता और बेचैनी (वात-प्रधान)। घरेलू उपाय बताइए।",
+   "context": "स्रोत: (1) चिंता और बेचैनी (वात-प्रधान)। घरेलू उपाय: नियमित समय पर भोजन, नींद और काम की दिनचर्या रखें। गरम, ताज़ा और पौष्टिक भोजन लें। रोज़ हल्की तेल मालिश करें। दिन में कई बार पेट से गहरी साँस लें। परहेज़: बहुत चाय-कॉफ़ी, भूखे रहना और देर रात जागना बंद करें। अगर उदासी या चिंता दो हफ़्ते से ज़्यादा रहे या रोज़ के काम पर असर पड़े, तो डॉक्टर या काउंसलर से मिलें। टेली-मानस 14416 पर मुफ़्त मदद मिल सकती है।",
+   "answer": "चिंता और बेचैनी (वात-प्रधान)। घरेलू उपाय: नियमित समय पर भोजन, नींद और काम की दिनचर्या रखें। अगर उदासी या चिंता दो हफ़्ते से ज़्यादा रहे या रोज़ के काम पर असर पड़े, तो डॉक्टर या काउंसलर से मिलें।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "remedy-stress-vata"
+  },
+  {
+   "question": "रस पर आयुर्वेद क्या कहता है?",
+   "context": "प्रकृति: वात। ऋतु: ग्रीष्म। देश: साधारण (मिश्रित)। काल: प्रातःकाल (कफ काल)। आयु: 22। आहार: शाकाहारी। स्रोत: (1) छह रस हैं: मधुर (मीठा), अम्ल (खट्टा), लवण (नमकीन), कटु (तीखा), तिक्त (कड़वा) और कषाय (कसैला)। मीठा, खट्टा और नमकीन वात को शांत करते हैं; मीठा, कड़वा और कसैला पित्त को; तीखा, कड़वा और कसैला कफ को। आयुर्वेद सभी छह रसों को आहार में शामिल करने की सलाह देता है।",
+   "answer": "छह रस हैं: मधुर (मीठा), अम्ल (खट्टा), लवण (नमकीन), कटु (तीखा), तिक्त (कड़वा) और कषाय (कसैला)। मीठा, खट्टा और नमकीन वात को शांत करते हैं; मीठा, कड़वा और कसैला पित्त को; तीखा, कड़वा और कसैला कफ को। आयुर्वेद सभी छह रसों को आहार में शामिल करने की सलाह देता है।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "ahara-six-tastes"
+  },
+  {
+   "question": "I want to know about body type.",
+   "context": "स्रोत: (1) Vata prakriti. People of vata type are usually lean, quick and fast learners. The skin and hair may be dry, sleep is light, appetite varies, and there can be a tendency to worry and constipation. Cold and dryness affect them quickly. Helpful: Eat warm, freshly cooked, slightly unctuous food with sweet, sour and salty tastes. Keep fixed times for meals, sleep and waking. Do oil massage and get enough sleep. Avoid cold",
+   "answer": "Vata prakriti. People of vata type are usually lean, quick and fast learners. The skin and hair may be dry, sleep is light, appetite varies, and there can be a tendency to worry and constipation.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "prakriti-vata"
+  },
+  {
+   "question": "What are the home measures for stomach upset or infection from food or water?",
+   "context": "Prakriti: Vata. Season: Sharad (autumn). Region type: Anupa (humid, coastal). Time: morning (kapha time). Age: 68. Diet: vegetarian. स्रोत: (1) stomach upset or infection from food or water. Home measures: Sip ORS made as directed on the packet, or lemon-salt-sugar water, little by little. Take coconut water, rice water and dal water. Eat light food such as moong khichdi, plain rice or banana. You can take buttermilk with roasted cumin. Avoid: Avoid fried and spicy food, raw salad and outside food; do not take antibiotics or anti-diarrhoea medicines on your ",
+   "answer": "stomach upset or infection from food or water. Home measures: Sip ORS made as directed on the packet, or lemon-salt-sugar water, little by little. Take coconut water, rice water and dal water.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "remedy-loose_motions-food"
+  },
+  {
+   "question": "stress and anxiety: what are the home measures if it is worry and restlessness (vata type)?",
+   "context": "Prakriti: Balanced (all three). Season: Varsha (monsoon). Region type: Sadharana (mixed). Time: afternoon (vata time). Age: 32. Diet: vegetarian. स्रोत: (1) worry and restlessness (vata type). Home measures: Keep a regular routine for meals, sleep and work. Eat warm, fresh and nourishing food. Do a light oil massage daily. Take deep belly breaths several times a day. Avoid: Cut down tea and coffee, skipping meals and staying up late. If sadness or worry lasts more than two weeks or affects daily work, please meet a doctor or counsellor. Tele-MANAS on 14416 offers free he",
+   "answer": "worry and restlessness (vata type). Home measures: Keep a regular routine for meals, sleep and work. If sadness or worry lasts more than two weeks or affects daily work, please meet a doctor or counsellor.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "remedy-stress-vata"
+  },
+  {
+   "question": "कार का इंजन कैसे ठीक करें?",
+   "context": "प्रकृति: वात-कफ। ऋतु: वसंत। देश: साधारण (मिश्रित)। काल: सायंकाल (कफ काल)। आयु: 34। आहार: मांसाहारी।",
+   "answer": "यह मेरे दायरे से बाहर है। मैं आयुर्वेद, दिनचर्या, ऋतुचर्या, आहार और योग पर मदद कर सकता हूँ।",
+   "lang": "hi",
+   "kind": "off_topic",
+   "group": "off"
+  },
+  {
+   "question": "What is the cricket score today?",
+   "context": "Prakriti: Vata-Kapha. Season: Hemanta (early winter). Region type: Sadharana (mixed). Time: afternoon (vata time). Age: 47. Diet: vegetarian.",
+   "answer": "That is outside what I can help with. I can help with Ayurveda, daily routine, seasonal routine, food and yoga.",
+   "lang": "en",
+   "kind": "off_topic",
+   "group": "off"
+  },
+  {
+   "question": "शवासन कैसे करें?",
+   "context": "प्रकृति: वात-पित्त। ऋतु: ग्रीष्म। देश: साधारण (मिश्रित)। काल: अपराह्न (वात काल)। आयु: 58। आहार: मांसाहारी। स्रोत: (1) शवासन (relax), पाँच से दस मिनट। पीठ के बल सीधे लेट जाएँ, हाथ शरीर से थोड़ा दूर और हथेलियाँ ऊपर। आँखें बंद करें और पूरे शरीर को ढीला छोड़ दें। साँस पर ध्यान रखें और पाँच से दस मिनट शांत लेटे रहें। थकान और तनाव घटता है, नींद बेहतर होती है। गर्भावस्था के आख़िरी महीनों में पीठ के बल न लेटें; बाईं करवट लें।",
+   "answer": "शवासन (relax), पाँच से दस मिनट। पीठ के बल सीधे लेट जाएँ, हाथ शरीर से थोड़ा दूर और हथेलियाँ ऊपर। आँखें बंद करें और पूरे शरीर को ढीला छोड़ दें।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "yoga-shavasana"
+  },
+  {
+   "question": "स्वभाव के बारे में बताइए।",
+   "context": "स्रोत: (1) वात प्रकृति। वात प्रकृति के लोग आम तौर पर दुबले-पतले, फुर्तीले और जल्दी सीखने वाले होते हैं। त्वचा और बाल रूखे हो सकते हैं, नींद हल्की होती है, भूख कभी कम कभी ज़्यादा रहती है, और चिंता तथा कब्ज़ की प्रवृत्ति हो सकती है। ठंड और रूखापन इन्हें जल्दी असर करते हैं। सहायक: गरम, ताज़ा, चिकनाईयुक्त भोजन लें, जिसमें मीठा, खट्टा और नमकीन रस हो। रोज़ एक ही समय पर खाएँ, सोएँ और उठें। तेल की मालिश करें और नींद पूरी लें। ठंडा, रूख",
+   "answer": "वात प्रकृति। वात प्रकृति के लोग आम तौर पर दुबले-पतले, फुर्तीले और जल्दी सीखने वाले होते हैं। त्वचा और बाल रूखे हो सकते हैं, नींद हल्की होती है, भूख कभी कम कभी ज़्यादा रहती है, और चिंता तथा कब्ज़ की प्रवृत्ति हो सकती है।",
+   "lang": "hi",
+   "kind": "grounded",
+   "group": "prakriti-vata"
+  },
+  {
+   "question": "Teach me Cobra pose (Bhujangasana).",
+   "context": "स्रोत: (1) Cobra pose (Bhujangasana) (asana), three minutes. Lie on the belly with the palms under the shoulders. While breathing in, slowly lift the head and chest a little, keeping the navel on the floor. Stay a few breaths, then come down slowly. Repeat three to five times, without arching too much. Eases back stiffness and opens the chest. Do not do it in pregnancy, with a hernia, stomach ulcer, recent abdominal surgery, a ",
+   "answer": "Cobra pose (Bhujangasana) (asana), three minutes. Lie on the belly with the palms under the shoulders. While breathing in, slowly lift the head and chest a little, keeping the navel on the floor.",
+   "lang": "en",
+   "kind": "grounded",
+   "group": "yoga-bhujangasana"
+  }
+ ],
+ "base": [
+  "आयुर्वेदानुसार, इसको करने का सही तरीका यह है -  (१) अपने हाथों को सीधा करके अपनी बांह फैलाएं. आपके शरीर को आपकी अग्रबाहुओं द्वारा सहारा दिया जाएगा. (२) अब आप अपना पूरा वजन इन दोनों बाजूओं पर डालेंगे. (३) जब आपका शरीर स्थिरता प्राप्त कर रहा होगा तब आपको पीछे झुकना चाहिए ताकि आपका माथा जमीन पर टिका हुआ महसूस हो. (४) साथ ही साथ अपने पैरों को भी सामने वाले दिशा में चला",
+  "आयुर्वेदानुसार, यदि आपको दर्द महसूस होता है जो आमवात जैसा लगता है, जैसे आपके शरीर को भारीपन का अनुभव हुआ हो, साथ ही सूजन भी हुई हो, ताजा सब्जियों से बना हल्के भोजन करें तथा गर्म पानी पीएं ताकि आपका पाचन तंत्र सक्रिय रहे। इसके अलावा आप अपने घरों में कुछ घरेलू उपचार आजमा सकते हैं जिनमें शामिल हैं - अदरख का रस लेना; एक कप गुनगुने जल में नींबू डालकर उससे चा",
+  "आयुर्वेदिक चिकित्सा का मुख्य उद्देश्य रोगी को स्वस्थ बनाना होता है। इसमें निदान से लेकर उपचार तक सभी चरणों में वैद्य द्वारा व्यक्तिगत रूप से मूल्यांकन किया जाता है ताकि वह सर्वोत्तम निर्णय ले सके। यह एक ऐसी प्रक्रिया है जो केवल मानव बुद्धि ही कर सकती है क्योंकि मशीनें इस तरह काम करती हैं जैसे मनुष्य करते हैं लेकिन वे ऐसा करने में असमर्थ होतीं यदि उनके पास कोई अनुभव नहीं था। इसलिए किसी भी प्रकार की समस्या होने पर आप अपने स्थानीय क्षेत्र में उपलब्ध विशेषज्ञता",
+  "आमवात जैसे दर्द का इलाज करने वाले कुछ सामान्य घरेलू उपचारों में शामिल हैंः  - गर्मी लगाएंः प्रभावित क्षेत्र पर हीटिंग पैड लगाने से दर्द कम हो सकता है। - स्पाइनल ट्विस्ट्सः अपनी पीठ के बल लेटने से शुरू करके अपने पेट को ऊपर उठाने और फिर पीछे झुकने से पहले धीरे-धीरे आगे बढ़ें ताकि आपकी रीढ़ आपके सामने फैली हुई महसूस करे। यह मांसपेशियों को ढीला कर",
+  "यदि आप अपने दम पर इस समस्या का समाधान ढूंढ रहे हैं, तो यहां कुछ सुझाव दिए गए हैं जो आपको मदद कर सकते हैं। सबसे पहले, यह समझना महत्वपूर्ण है कि आपके शरीर में पर्याप्त तरल पदार्थों का होना क्यों आवश्यक है ताकि आपका रक्त प्रवाहित बना रह सके और आपकी त्वचा नम बनी रहे. इसके अलावा, जब भी आप थके हुए महसूस करते हैं या प्यासे होते हैं, तब ही पीने वाले पेयों की संख्या बढ़ा दें क्योंकि इससे निर्जलीकरण होने वाली स्थिति",
+  "आपको अपने शरीर से स्वेदन करना चाहिए ताकि आप अपनी प्रतिरोधक क्षमता बढ़ा सकें क्योंकि यह आपके रक्त प्रवाह को खोलता है जो आपकी कोशिकाओं द्वारा उत्पादित एंटीबैसिलिक पदार्थों का उत्पादन करता है। यदि आपका घर छोटा है तो इसे बाहर करें लेकिन सुनिश्चित करें कि कोई भी बीमार व्यक्ति पास में न रहे। जब आप व्यायाम करते हैं तब ही अपना चेहरा बंद करके सांस लें जिससे फेफड़ों में अधिक ऑक्सीजन मिल सके। इससे पहले कि वे वास्तव में शुरू कर दें, उन्हें रोक देना बेहतर",
+  "आयुर्वेदिक चिकित्सा का उद्देश्य रोगी को स्वस्थ बनाना होता है, लेकिन यह भी ध्यान रखा जाता है कि यदि कोई व्यक्ति पहले से ही बीमार है तो उसे ठीक करने के बजाय उसकी स्थिति स्थिर करना चाहिए ताकि वह फिर से खराब स्वास्थ्य में न आए। इसलिए मैं आपको कुछ सुझाव दूंगा जो आपके लिए उपयोगी होंगे। सबसे महत्वपूर्ण बात यह जानने की है कि आप किस प्रकार के दर्द महसूस कर रहे हैं; क्या वे ठंड/गर्म मौसम परिवर्तनशीलता द्वारा प्रभावित होते हैं? क्या ये",
+  "आयुर्वेदानुसार श्वास रोग का मूल कारण प्राणवायु एवं कफ दोष का विकार होता है जो अस्थि धातु से उत्पन्न होकर फुफ्फुसों में स्थान लेता है जिससे सांस लेने में बाधा होती है तथा घरघराहट जैसा शब्द निकलता है जिसे 'श्वास' कहा जाता है। इस स्थिति को आम तौर पर दमा कहते हैं लेकिन यह एक गलत नामकरण ही है क्योंकि वास्तविक रूप में इसमें केवल कफ प्रधान प्रकृति वाले व्यक्ति अधिक प्रभावित होते हैं जबकि अन्य",
+  "आयुर्वेदिक दृष्टिकोण से तनाव प्रबंधन हेतु निम्नलिखित सुझाव दिए जा सकते हैं:\n\n१. नियमित रूप से प्राणायाम जैसे नाड़ी शोधन एवं भस्त्रिका करना चाहिए जो मन की शांति लाता है तथा रक्तचाप व कोर्टिसोल स्तर को नियंत्रित करता है।\n२. ध्यान द्वारा चेतना को एकाग्र करने का अभ्यास किया जाना चाहिए जिससे मनुष्य अपने विचारों पर नियंत्रण प्राप्त कर सकता है।\n३. योगासन विशेषकर",
+  "यदि आप अच्छा महसूस कर रहे हैं लेकिन आपको बुखार है, फिर भी अपने स्वास्थ्य देखभाल प्रदाता को कॉल करें ताकि वह यह सुनिश्चित करने के लिए परीक्षण करवा सके कि क्या आपके पास COVID-19 है। यदि आपका कोई साथी संक्रमित था, तो उन्हें तुरंत अलग करना होगा और उनका इलाज किया जाएगा। यदि वे अकेले रहते हुए स्वस्थ दिखते हैं, तो उनके संपर्क में आने वाले लोगों को आत्म-अलगाव शुरू करने चाहिए जब तक कि वे एक कोविड -19 नैदानिक परीक्षण पूरा नहीं करते। जिन",
+  "घरों में रहने वाले लोगों के लिए यह बहुत महत्वपूर्ण बात है क्योंकि वे अपने परिवारों के साथ रहते हैं इसलिए उन्हें अपनी मानसिक स्थिति को समझने वाला कोई होना चाहिए जो उनकी भावनाओं को सही ढंग से समझे ताकि वह उनके सामने बैठकर उनसे इस तरह चर्चा कर सके जिससे उनका मन शांत हो जाए। इससे लोग खुद भी अपना ध्यान रखने लगेंगे। यदि आप किसी ऐसे व्यक्ति को जानते हैं जिसे ऐसा करने में कठिनाई होती है तो आपको उसे एक चिकित्सक द्वारा दिखाया जाना चाहिए जिसकी सहायता लेने के बाद उसमें सुधार देखने को मिले",
+  "Relaxation pose (Shalasana) involves lying down in a comfortable position while closing one's eyes and focusing on breathing slowly and deeply. The person should also take some deep breaths before starting this practice as it allows them more control over their emotions during stressful situations like work or school where there may be many distractions around such places which could lead towards negative outcomes if neglected completely without proper management techniques applied beforehand via relaxation exercises like Shalasana mentioned above etc.. This particular exercise aims at releasing physical tension caused by stress levels elevated due mainly because of various reasons including long hours spent working hard daily just",
+  "आयुर्वेदिक चिकित्सकों को आपात स्थिति से निपटने का कोई अनुभव नहीं था इसलिए उन्होंने अपने पिताजी को एक सामान्य अस्पताल में भर्ती कराया जहाँ उन्हें कुछ घंटों बाद मृत घोषित कर दिया गया । यह सब तब हुआ जब मेरे माता - पिता ने मुझे सुबह जल्दी उठाया ताकि मैं स्कूल जा सकूं क्योंकि मेरी परीक्षाएँ आने वाली थीं लेकिन जैसे ही मैंने अपनी आंखें खोलीं मेरा दिमाग खाली हो गया और फिर धीरे - धीरे बेहोश होकर गिर गई  मैं डर",
+  "घर पर आप निम्नलिखित कर सकते हैं:  1. शीतल स्नान का उपयोग करके अपने शरीर को ठंडा करने की कोशिश करें। यह आपके पूरे शरीर को ठंडक देने वाला होना चाहिए ताकि आपकी त्वचा पर कोई असुविधा महसूस न करे। यदि आपको लगता है कि आपका पूरा शरीर ठंडक रहा है, लेकिन फिर भी कुछ स्थानों जैसे पैरों, हाथों आदि पर गर्माहट महसूस होती रहती है, तो उन क्षेत्रों पर ध्यान दें जहां अभी भी अधिकतम राहत मिल सकती है",
+  "Shavasana is an easy relaxation posture that can be used by anyone at any time of day or night. It's especially useful when you have high levels of stress in your life because it allows you to relax completely without effort. This simple exercise will help reduce fatigue and tension while improving energy flow throughout the entire body. The goal here isn't necessarily about how long we hold each position but rather focusing our minds fully onto nothing else than simply breathing deeply into our lungs until all thoughts disappear entirely within ourselves. When practicing this technique try placing one hand over another so as to create pressure points along",
+  "चिंता से निपटने का सबसे अच्छा तरीका यह जानना है कि आप इसे नियंत्रित कर सकते हैं। अपने तनाव को प्रबंधित करने के लिए इन युक्तियों का पालन करें ताकि आपको बेहतर महसूस होने लगेगा। अपनी भावनाओं को स्वीकार करना सीखें; उन्हें दबाएं नहीं क्योंकि इससे केवल आपके मनोवैज्ञानिक स्वास्थ्य को नुकसान होगा। जब भी आप अभिभूत होते हैं, गहरी सांस लें और कल्पना करें कि आपकी समस्या दूर हो गई है। यदि आवश्यक हो तो एक विराम लें। कुछ समय अ",
+  "यदि यह त्वचा का रैश जलन युक्त होता है जो गर्मियों में बढ़ता है, तब इसका कारण पीवीडी (pruritus dermatitis of pregnancy), एक एलर्जी प्रतिक्रिया होती है जिसके लिए कोई स्पष्ट निदान उपलब्ध नहीं किया जा सकता है। इस स्थिति को प्रबंधित करने के कई तरीके हैं जिनमें से कुछ नीचे सूचीबद्ध हैं।",
+  "The cobra pose (Bhūjāgṛdāsana) involves lifting your arms above you while lying face up, so that your body forms an inverted U shape. It's also called Bhujangāsana or Bhujungama. This asana stretches the front of your torso, neck, spine, hips, thighs, calves, and feet. You should feel a gentle stretch throughout these areas when doing this exercise correctly. If there are any sharp pains during inhalation or exhalation from where you hold onto something else besides just using one hand at once for support please stop",
+  "यदि आप घर पे रहते हैं तब आपको त्वचा रोगों का इलाज करने वाले घरेलू उपचारों को आजमाना चाहिए जैसे - नीम पानी से स्नान करना, ताजे एलो वेरा जेल लगाकर सोने देना, हल्के कपड़े पहनें जो आपकी त्वचा को सांस लेने दें, ठंडे स्थान पर रहें, अपनी त्वचा पर शीतल प्रकृति वाली क्रीम डालते हुए चंदोस करें आदि। ये सभी उपाय आपके शरीर को शुद्ध करते हैं तथा संक्रमण फैलाव रोकथाम में मदद कर",
+  "घरों में रहने वाले लोगों को अपने मनोरंजन के लिए कुछ नया करने चाहिए जैसे संगीत सुनने, पढ़ने आदि चीजों पर ध्यान देना चाहिए जिससे उनका दिमागीपन बढ़ता है तथा वे अपनी मानसिक स्थिति सुधार सकते हैं ताकि उन्हें कोई भी समस्या परेशान ना करे जो उनके जीवन में आई हुई हो। इससे उनकी सोच क्षमता मजबूत होती है क्योंकि जब लोग किसी नई चीज़ पर अपना हाथ आजमा लेते हैं तब उनमें आत्मविश्वास आता है जिसकी वजह से वह कार्य आसानी से पूरा होता है। इसके अलावा आप चाहेंगे तो आपको",
+  "आयुर्वेदानुसार, शरीर का पोषण तीन मुख्य घटकों से होता है — धातुओं द्वारा जो ऊर्जा प्रदान करता है, इंद्रियों द्वारा मनोरंजन करके तथा भोजन/पेय पदार्थों द्वारा प्राप्त होने वाले स्वादिष्ट गुणों द्वारा। ये तीनों मिलकर एक स्वस्थ जीवन शैली बनाते हैं। इनमें से प्रत्येक का अपना महत्व है और यह व्यक्तिगत स्वास्थ्य आवश्यकताओं पर निर्भर करता है। इस प्रकार, कोई भी खाद्य उत्पाद किसी विशेष उद्देश्य के लिए उपयोगी होगा यदि वह सही तरीके से",
+  "अस्थमा में खाने से बचने वाली चीजों का उल्लेख करें।",
+  "आपने जो प्रश्न किया उसके अनुसार मैं आपको जानकारी दे रहा हूँ। यदि आपके पास कोई विशिष्ट विषय है जिस पर आप चाहते हैं कि मैं विस्तार से बात करूं तो कृपया मुझसे सीधे संपर्क करें ताकि हम एक साथ मिलकर इस तरह का विस्तृत उत्तर प्राप्त कर सकें।",
+  "घर पर करने वाली चीजों में शामिल हैं -  \nअपने आप को हाइड्रेट रखने के लिए बहुत ज्यादा तरल पदार्थ पीएँ ताकि आपका शरीर ठीक रहे. अपने हाथ अक्सर धोएं क्योंकि इससे आपको बीमार होने से बचाया जा सकता है. यदि आपके पास बाउंड्रीज हैं जो आपकी त्वचा को छूते रहते हैं, तो उन्हें साफ करना चाहिए. अपनी नाखानों को भी साफ करते रहें. जब आप शौचालय जाते हैं तब वहां बैठ जाएं लेकिन फिर बाद में उस जगह छोड़ दें जहां",
+  "Rasa is a taste that can be experienced by using our tongue to sense it. The six basic tastes include sweet, sour and salt which pacify vata when consumed but aggravate it if overused. Bitter, pungent, and astringent reduce kapha while increasing vata. Pungent, bitter and sour increase both vata and pitta respectively. These tastes also affect digestion as well as emotional states such as anger or anxiety depending upon their effect on each dosha's qualities like heat versus coldness for example between hot/cold water bottles held together tightly vs loosely open arms wide apart!",
+  "मैं आपको यह जानकारी देने से मना करता हूँ क्योंकि आप किसी भी प्रकार का उपचार लेने के लिए तैयार नहीं थे. यदि आपके पास कोई प्रश्न था जो इस विषय को शामिल कर सकता था, तो कृपया मुझे बताएं ताकि हम आगे बढ़ सकें।",
+  "आपको अपने शरीर का ध्यान रखने की आवश्यकता है क्योंकि आप जानते हैं कि आपके पास कौन सी प्रकृति है जो आपकी समस्याओं का कारण बन रही है। यदि यह शुद्ध कड़वापन था तो इसे ठीक करने के लिए कुछ भी आवश्यक नहीं होगा लेकिन मैं चाहता हूं कि आप इस बात को समझें कि जब कोई व्यक्ति अपनी जीवनशैली बदल देता है तब ही वह वास्तविक रूप से स्वस्थ होता है। इसलिए कृपया अपना पूरा समय बचाकर मेरे साथ काम करना शुरू कर दें ताकि हम मिलकर इसका समाधान निकाल सकें। अब इसके बाद मेरा",
+  "तनाव से निपटने का सबसे अच्छा तरीका यह जानना है कि आप इसे नियंत्रित करने वाले कौन हैं। अपने विचारों को बदलें और अपनी भावनाओं को प्रबंधित करें ताकि वे आपको प्रभावित कर सकें। यदि आपके पास कोई ऐसा व्यक्ति नहीं है जिस पर आप भरोसा करते हैं, तो किसी चिकित्सक से बात करना एक विकल्प है। ध्यान जैसी विश्राम विधियों का अभ्यास करके चिंता को कम किया जा सकता है। व्यायाम भी मदद करता है क्योंकि यह एंडोर्फिन जारी करता है जो शरीर द्वारा",
+  "यदि आप अपने त्वचा को साफ और सूखा रखने का प्रयास करते हैं, लेकिन यह कामयाब नहीं होता है, तो आपको एक चिकित्सकीय पेशेवर से बात करनी चाहिए ताकि वे आपकी स्थिति का मूल्यांकन करने में मदद कर सकें।",
+  "शरीर प्रकार का निर्धारण करने से पहले यह जानना आवश्यक होता है कि कौन-सा सिद्धांत किसके लिए लागू किया जा रहा है। यदि आप एक व्यक्ति हैं जो किसी अन्य व्यक्ति को देख रहे हैं, तो आपको उससे उसके शारीरिक बनावट के बारे में सीधे प्रश्न करना होगा ताकि वह अपने विचारों को व्यक्त कर सके। लेकिन यदि आपके पास कोई ऐसा रोगी आता है जिसकी पहचान स्पष्ट रूप से ज्ञात नहीं थी, तो निम्नलिखित प्रश्नों द्वारा उसका मूल्यांकन करें। इस तरह के प्रश्न केवल तभी किए जाने चाहिए",
+  "[Source: (1)]   relaxation pose (shavasana) is done by lying down in a comfortable position with hands placed at the sides of the head and legs extended straight. The person should be relaxed and focus their mind on breathing slowly and deeply. It's recommended that one lies on the left-side during later stages of pregnancy as it can help reduce fatigue and improve circulation.",
+  "यदि आप घर पर ही रहें हैं तो आपको चाहिए होगा कि आप अपने पेट को साफ कर लें क्योंकि यह आपके शरीर से विषाक्त पदार्थों को बाहर निकालने का सबसे अच्छा तरीका है। जब भी आपका मल ढीला होता है तब इसका उपयोग करें। एक बार शुरू करने के बाद इसे कुछ दिनों तक जारी रखने दें ताकि आपकी प्रणाली पूरी तरह शुद्ध रहे। इस बात का ध्यान रखना जरूरी है कि ये दस्त आम तौर पर कई हफ्तों तक रहते हैं लेकिन वे अंततः बीमारी को ठीक होने देते हैं। इसके अलावा,",
+  "घरों में रहने वाले लोगों का स्वास्थ्य उनके परिवारों द्वारा निर्धारित होता है क्योंकि वे अपने जीवनसाथियों से मिलकर रहते हैं जो उनकी देखभाल करते हैं। यदि आप किसी ऐसे व्यक्ति के साथ रह रहे हैं जिसकी प्रतिरोधक क्षमता कमजोर है जैसे बच्चे या बड़े लोग जिनके पास कोई बीमारी चल रही है तो आपको उन्हें अस्पताल ले जाना चाहिए ताकि उनका इलाज किया जा सके। यह सुनिश्चित करने के लिए आवश्यक कदम उठाएं कि आपके प्रियजन स्वस्थ रह सकें। इस तरह के मामलों में सबसे महत्वपूर्ण बात यह ध्यान देना है कि",
+  "Relaxation Pose (Shavasanas) can be done by following these steps:\n- Lie down on your back with your feet slightly apart and your arms beside you at your sides. Your palms should face up towards the sky. Close your eyes and focus on deep breathing. Take a few moments to settle into this position before beginning the relaxation exercises. You may also choose to close your eyes completely for some time after starting each exercise in order to allow yourself more space from distractions like noise or other stimuli which could interfere with effective practice during active engagement activities such as walking or running etc… In addition",
+  "शिलाजीत का सेवन करने वाले व्यक्ति को प्रतिदिन लगभग 50 मिलीग्राम लेना चाहिए। यह एक औषधि है जो शरीर में ऊर्जा उत्पन्न करती है तथा अस्थि-मज्जा धातुओं को मजबूत बनाती है। इसे भोजन के साथ लिया जा सकता है क्योंकि इसमें खनिजों की उच्च मात्रा होती है। यदि आप इसके बारे में अधिक जानने चाहते हैं तो अपने चिकित्सक से बात करें।",
+  "घर में बने पेय पदार्थों को बनाने की विधि  आदिवासी लोगों द्वारा उपयोग किए जाने वाले तरीकों से अलग होती है जो अपने घरों में रहते थे. इनमें शामिल हैं: - एक लीटर साफ पीने के पानी में लगभग 6 चम्मच चीनी मिलाएं और इसे ढक कर रात भर ठंडा होने दें। इस तरह आप ORS बनाते हैं। यदि आपके पास कोई अतिरिक्त समय नहीं है, तो आप डिब्बे में बेचे गए ORT उत्पाद खरीद सकते हैं जिनकी कीमत $0.50-$0.7",
+  "आपको अपने मन को स्थिर करने के लिए कुछ समय अकेले बिताने चाहिए ताकि आप अपनी भावनाओं को समझ सकें। यदि आपके पास ऐसा कोई अवसर उपलब्ध नहीं है, तो एक घंटे के लिए ध्यान करना शुरू कर सकते हैं। यह आपकी मानसिक स्थिति को सुधार सकता है क्योंकि इससे आपका दिमाग साफ होता है और इसे अधिक स्पष्ट रूप से सोचने देता है। इसके अलावा, हर सुबह जब आप अपना अलार्म लगा लेते हैं, तब भी थोड़ी देर बैठकर सांस लेने की कोशिश करते हैं। इस तरह से खुद को केंद्रित करके,",
+  "Fungal infections can be treated at home with antifungal treatments like ketoconazole cream. You should also keep your skin clean and avoid wearing tight clothing that may trap moisture against the skin. It's important to follow these steps for optimal results:\n\n   - Use an antifungal treatment such as ketoconazole ointment twice daily until symptoms disappear completely. This will help prevent further spread of the fungus on your body surface while allowing healing from within by reducing inflammation caused by excess heat generated during active immune response due to invading organisms entering through broken barriers into deeper layers where they feed off nutrients found inside cells instead",
+  "You need to calm your mind by practicing meditation for twenty minutes every day. Eat fresh fruits like banana, apple, orange, cucumber, etc., which are rich in vitamins and minerals. Take herbal teas with saffron, mint leaves, fennel seeds, lavender flowers, chamomile flowers, etc., that help you relax after meals. Do not drink alcohol as it will only worsen symptoms over time; instead opt for nonalcoholic drinks such as sparkling waters or fruit juices mixed together into one beverage called \"mocktails.\" Also avoid caffeine because its diuretic effect may lead to dehydration if consumed regularly during this period while trying these",
+  "अगर आपने पहले से कोई उपचार किया हुआ था जो काम करता था लेकिन बंद कर दिया गया है जैसे एट्रियल फ्लैपिंग तब आपको उसे फिर से शुरू करना चाहिए क्योंकि यह आपके लिए बेहतर विकल्प होता. यदि आपका इलाज करने वाला व्यक्ति अब उपलब्ध नहीं है तो एक नया चिकित्सक ढूंढें ताकि वह आपकी मदद कर सके। अपने साथी को समझाएँ कि क्या चल रहा है और उन्हें अपनी देखभूति दिखाएं।",
+  "Headache from low water inintation can be relieved by drinking a glass of cold water slowly and resting your head on a pillow to reduce pressure. Hunger-related headaches may also occur due to dehydration so it's important that you drink plenty of fluids throughout the day including fruit juices like orange juice which contain natural sugars needed for energy levels during these times when we need them most! You should avoid caffeine products such as coffee because they dehydrate our bodies further down their course; instead opt towards herbal teas containing ginger root extract which helps stimulate digestion without causing any unwanted side effects later down its line path if",
+  "भुजाओं का उपयोग करते हुए शरीर को पीछे झुकाया जाता है ताकि ग्रीवा आगे बढ़ जाए और ठंडापन महसूस होने लगे। यह एक खिंचाव वाली स्थिति है जो मांसपेशियों को मजबूत करती है। इस तरह आप अपने हाथों को अपनी तरफ फैला सकते हैं जबकि आपका शरीर आपकी बांहों द्वारा समर्थित रहता है। जब आपके पैरों की एड़ी फर्श पर दब जाती है तो आपको ऐसा लगता है जैसे कोई मुझे पकड़े हुए है। यदि आप इसे सही तरीके से कर रहे हैं तो",
+  "घरों में रहने वाले लोगों का इलाज करने से पहले उन्हें अपने घरों में रहकर काम करना चाहिए ताकि वे बीमारी से संक्रमित होने से बच सकें। यदि आप किसी ऐसे व्यक्ति के साथ रहते हैं जो इस तरह की समस्याओं से पीड़ित है, तो आपको यह सुनिश्चित करना होगा कि आपके पास पर्याप्त जगह है जहां वह सो सकता है और खा सकता है जबकि अन्य लोग भी वहां रह सकते हैं। इसके अलावा, जब कोई मरीज अस्पताल जाता है, तब उसे कमजोर प्रतिरक्षा प्रणाली वाला माना जाएगा क्योंकि उसके शरीर ने अभी तक वायरस के लिए एंटी",
+  "आमवाती रोगी को गर्मी वाले स्थानों जैसे धूप वाली जगहों पर जाने से बचना चाहिए क्योंकि इससे शरीर में अत्यधिक ऊष्मा उत्पन्न होती है जिससे आम बढ़ता है। ग्रीष्मकाल में भी यदि आप बाहर जाते हैं तो छायादार पेड़ के नीचे बैठ जाएं ताकि आपकी त्वचा सीधे तेज धूप के संपर्क में न आए। आपको अपने घर में एक कमरा चुनने की आवश्यकता होगी जहाँ आपके पास पर्याप्त वेंटिलेशन होगा लेकिन फिर भी यह बहुत अधिक गर्म महसूस नहीं करेगा",
+  "आयुर्वेद का कहना है कि यह व्यक्ति को शांत रखने वाला होता है लेकिन उसे अत्यधिक आसक्त होने से बचाकर नियंत्रण करना चाहिए क्योंकि इससे वह अपने जीवन में आगे बढ़ते हुए दूसरों द्वारा किए गए प्रयासों को स्वीकार करने में विफल रहेगा। इस प्रकार वे अपनी सफलताओं के लिए दूसरे लोगों को श्रेय देते रहते हैं। इसके अलावा उन्हें लगता है कि उनके पास जो कुछ भी था उसके लायक उन्होंने खुद को नहीं बनाया होगा। इसलिए उनमें आत्मविश्वास की कमी होगी।",
+  "शरीर प्रकार का वर्णन करें।",
+  "The cobra pose is an asana that stretches your front body while opening up your chest. It's good for relieving tension in the neck and upper spine, improving digestion by stimulating agni, and increasing energy levels. To perform this yoga move, lie face-down on the ground with arms at your sides and legs straight. Next, push your lower body into the earth using your hands so that only your forearms are touching the ground. From here, inhale deeply through both nostrils while lifting yourself off of the mat slightly; keep looking forward throughout each inhalation breath cycle until reaching full extension when all muscles",
+  "घर में बने उपचारों का उपयोग करने वाले लोगों द्वारा दी गई जानकारी यहां उपलब्ध है। यदि आप किसी भी चिकित्सकीय समस्याओं का सामना कर रहे हैं जो आपको चिंतित करते हैं, तो कृपया अपने स्वास्थ्य सेवा प्रदाता से संपर्क करें ताकि वे आपकी स्थिति का मूल्यांकन कर सकें और आपके लिए सर्वोत्तम कार्रवाई निर्धारित कर सकें।",
+  "आप अपने मन को एक जगह केंद्रित करने का प्रयास करते हैं। यह आपके लिए अच्छा होगा यदि आप अपनी सांसों पर पूरा ध्यान दे सकते हैं क्योंकि इससे आपको अधिक आसानी होगी जब आपका दिमाग खाली होने लगेगा। इस तरह आपकी चिंताएं कम हो जाती हैं और अंतहीन विचार समाप्त हो जाते हैं। फिर भी कुछ लोग इसे समझने में असफल रहते हैं इसलिए वे इसके बजाय किसी चीज़ पर अपना ध्यान लगाने की कोशिश करेंगे ताकि उन्हें ऐसा महसूस न करना पड़े जैसे उन्होंने किया था। लेकिन वास्तविक जीवन में हमारा म",
+  "आरामदायक स्थिति में बैठकर अपने पैरों को पार करके अपनी जांघों को पकड़ने का प्रयास करना चाहिए ताकि आपके कूल्हे खुल सकें। फिर धीरे-धीरे सांस लेने लगे और साथ ही एक गहरी खांसी करने लगेंगे जिससे आपकी छाती फैलेगी. आप इस तरह से कई बार ऐसा करते हैं जब आपको लगता है कि आपका पेट फूल रहा है क्योंकि यह अच्छा काम करता है। यदि कोई दर्द महसूस होता है तो रुकना सबसे अच्छा होगा। इसके बाद कुछ समय के लिए सामान्य रूप",
+  "मैं आपको यह भी बताना चाहता हूँ कि आपने जो प्रश्न किया वह एक काल्पनिक प्रश्न था क्योंकि मुझे ऐसी कोई चीज़ का अंदाजा नहीं है जिसकी कीमत मांगी जा रही थी। इसके अलावा, मैंने आपके द्वारा प्रदान किए गए किसी भी लिंक को पढ़कर इस विषय से संबंधित कुछ भी सीखा नहीं है। इसलिए मेरा सुझाव होगा कि यदि आप वास्तव में जानना चाहते हैं, तो कृपया अपने लिए इसे देखें। लेकिन फिर भी, यहाँ आपकी मदद करने के लिए कुछ जानकारी दी गई है। बिटकोइन क्या है?",
+  "बच्चों को किसी भी प्रकार का औषधि देने से पहले एक बार अपने वैद्य से बात कर लेना चाहिए क्योंकि कई तरह के रसायनिक तत्वों वाली बहुत सी दवाएँ जो वयस्क लोगों के लिए बनाई जाती हैं उनमें ऐसे घटक होते हैं जिनके बारे में शिशुओं के शरीर में दीर्घकालिक प्रभाव क्या होंगे इसका सही अनुमान लगा पाने वाला कोई विशेषज्ञ उपलब्ध ही नहीं होता अत: ऐसी स्थिति में सबसे अच्छा विकल्प यह होगा कि आप इस मामले में बाल रोग विशेषज्ञ से मिलें ताकि वह आपको बेहतर",
+  "आपने मुझसे क्या माँगा?",
+  "मैं आपको यह जानकारी देने जा रहा हूं कि आप प्रतिदिन केवल एक बार पैरासोनल ले सकते हैं क्योंकि यदि आप इसे अधिक समय तक उपयोग करते हैं तो आपके लीवर को नुकसान पहुंचा सकता है। इसलिए कृपया अपने चिकित्सक से संपर्क करें ताकि वह आपकी स्थिति का मूल्यांकन कर सके और सही खुराक निर्धारित करने में मदद कर सकें जो आपके लिए सबसे अच्छा काम करेगी।",
+  "इरिटेबिलिटी एंड क्रोध : पीड़को प्रकार का उपचार घर पर कैसे किया जा सकता है?",
+  "आपको अपने मन को स्थिर करने के लिए ध्यान करना चाहिए। आप एक कुशन ले सकते हैं और अपनी पीठ को सीधा कर सकते हैं जबकि आपकी बांह आपके बगल में झुक गई है। फिर धीरे-धीरे सांस लें और छोड़ दें जैसे ही आपका दिमाग साफ होने लगे। यह अभ्यास हर घंटे कुछ मिनटों के लिए किया जाना चाहिए जब भी आप महसूस करें कि आपका शरीर भारी लगता है या आपका मन अस्थिर होता है। यदि आवश्यक हो तो इसे पूरे दिन कई बार दोहराया जा सकता है।",
+  "Fungal-type infections can be treated at home with antifungal cream like Lamisend. It should be applied to affected areas twice a day after washing hands properly before application. You may also use antifungal powder such as Nystatin when applying lotion on body folds. The area must remain open so that air circulation occurs while using these products which helps reduce moisture build up around infected sites leading to further spread of fungus growth inside our bodies causing more discomforts like itching etc., So keep yourself hydrated by drinking plenty water throughout each day especially during summer season where humidity levels tend higher than normal due its proximity towards",
+  "मैं अपने माता-पिता को चुनने का अधिकार किसी भी व्यक्ति को सौंपना पसंद करूंगा क्योंकि वे ही मेरे जीवन के लिए जिम्मेदार हैं। मुझे लगता है कि मेरी बहन सबसे अच्छी उम्मीदवार होगी जो एक महिला होने से संबंधित मुद्दों जैसे महिलाओं के साथ व्यवहार करने वाले पुरुषों द्वारा यौन उत्पीड़न आदि के बारे में बात करती है। वह बहुत बुद्धिमान लगती है लेकिन उसके पास कोई अनुभव नहीं था इसलिए उसने अपनी नौकरी छोड़ दी थी ताकि वह राजनीतिज्ञ बन सके। यह अच्छा विचार नहीं लगा। मैंने उसे अपना समर्थन",
+  "नमस्ते! मैं एक ए. आई. हूँ जो आपके प्रश्नों को समझता और उनका उत्तर देता हूँ। आज आप कैसे हैं? क्या आपको कुछ मदद चाहिए? ।\nआयुर्वेदिक दृष्टिकोण से आपका वर्तमान स्वास्थ्य कैसा है? कोई विशेष चिंताएँ या मुद्दे जिनके बारे में आप बात करना चाहते हैं? ।\nमुझे उम्मीद है कि यह जानकारी उपयोगी होगी। यदि आपकी कोई विशिष्ट आवश्यकताएँ या प्रश्न हैं, तो कृपया बेझिज करें और मुझसे संपर्क करने में संकोच न करें।",
+  "Rasa is a taste that we experience when food enters our mouth. The six basic tastes — sweet, sour/acidic, salty, bitter, pungent, and umami — can be found in most foods. Each of these tastes has its own effect on the body's doshas, which include Vata, Pitta, and Kapha. When you eat something with each of these tastes, it helps to balance your overall health by calming any excess of one dosha over another. For example, if someone eats too much spicy chili at dinner every night for several weeks without adding other flavors",
+  "यह एक सरल आसना है जो आपके शरीर को खिंचाव देता है और आपकी मांसपेशियों को मजबूत करता है। इसे करने का तरीका यहां दिया गया है। सबसे पहले अपने हाथों को अपनी तरफ फैलाएं ताकि वे जमीन पर सीधे रहें। अब आपको उन्हें पीछे झुकाने की जरूरत होगी जैसे आप खुद को आगे बढ़ा रहे हैं। इस स्थिति में आपका वजन सामने वाले पैरों द्वारा वहन किया जाएगा जबकि पिछली ओर वाला पक्ष पूरी तरह से खुला होगा। जब भी आप ऐसा करते हैं तो सुनिश्चित करें कि केवल",
+  "Bathe in cool water, apply coconut oil or aloe vera gel to affected areas, avoid sun, sweating and spicy foods.",
+  "घुटन महसूस होना एक सामान्य अनुभव होता है जो तनावपूर्ण स्थितियों जैसे नौकरी छूटने, रिश्ता टूटना आदि में बढ़ जाता है. इस स्थिति को कम करने के लिए कुछ सरल जीवनशैली सुधारों का पालन किया जा सकता है जिनमें शामिल हैं: - अपने आप को शांत करना सीखिए; जब भी आपको लगे कि आपका दिमागीपन खराब होने वाला है तब खुद से बात करके अपनी भावनाओं को व्यक्त कर सकते हैं। इससे आपके मन को स्थिर रखने में सहायता मिलेगा। - ध्यान लगा",
+  "Keep a regular routine with meals, sleep, and work.Eat warm, fresh, and nourishing food every day.Do a light oil abhyanga daily.Take deep breathing exercises several times a daine.Avoid cutting back on tea and coffee; missing meals; staying up late at night.If symptoms last over two weeks or affect your ability to do everyday tasks, it is best to see a doctor or counselor. Telemedicine options include tele MANAS on 78019 for free consultation.",
+  "आयुर्वेदानुसार  अस्थमा का मुख्य कारण कफ प्रकोपक अन्न-पेय पदार्थों सेवन तथा अनियमित जीवनशैली द्वारा उत्पन्न होता है जो प्राणवायु को प्रभावित करता है जिससे श्वसन मार्ग में अवरोध पैदा होकर सांस लेने में समस्या होती है। इस स्थिति में रोगी को हल्के भोजन जैसे मुद्ग यूष, मूंग दाल आदि लेना चाहिए जिनमें प्रोटीन कम होते हैं लेकिन कार्बोहाइड्रेट अधिक होने से शरीर को ऊर्जा मिल",
+  "सबसे पहले आपको अपने घर में एक छोटा पंखा लगा लेना चाहिए जिससे आप सोते समय अपनी खिड़की बंद कर सकें ताकि रात भर आपकी खिड़कियां पूरी तरह खुल जाएं. इससे आपके कमरों में ताजी हवा आएगी जो कठोरता दूर करेगी और शुद्ध होगी. साथ ही यह भी सुनिश्चित करें कि आपका एयर फिल्टर नियमित रूप से बदला जा रहा है। यदि आवश्यक हो तो इसे बदल दें। इसके अलावा, जब बाहर धुंधला होता है तब सुबह जल्दी टूथ ब्रश करना",
+  "Rasa is a taste that can be experienced by the tongue. It has five different types of tastes which include sweet, sour and saline as well as bitter and pungent. The first four tastes pacify vata while the last one calms down pitta. Rasa also helps to balance each dosha when used appropriately but if overused may lead to imbalance with its own effect on health such as obesity from excess sugar intake for example where there's no need for it at all times during day life activities like work etc then maybe consider limiting consumption until necessary basis only instead having more variety throughout week so long term",
+  "यदि यह स्ट्रैंग्टी अपसेट या संक्रमण से खाद्य या जल द्वारा होता है तो घरों को ये उपाय करने चाहिए:",
+  "मैं आपको यह जानकारी देने वाला चिकित्सकीय पेशेवर नहीं हूँ। कृपया अपने देश में एक स्वास्थ्य सेवा प्रदाता से संपर्क करें ताकि वे आपके लिए सबसे अच्छी तरह से मार्गदर्शन कर सकें। यदि आप किसी भी प्रकार का एंटीबायोटिक लेने जा रहे हैं, तो सुनिश्चित करें कि आपका फार्मासिस्ट जानकार है और वह आपकी विशिष्ट स्थिति को समझ सकता है।",
+  "घी वाले चावल खाएं, गर्मी वाली जगहों जैसे समुद्र तट या झील के पास जाएं, गहरी सांस लेने-छोड़ने का अभ्यास करें, नियमित रूप से ध्यान लगाएं, सुबह जल्दी सो कर फिर देरी रात को सो जाए, लेकिन नींद पूरी ले ताकि शरीर को पर्याप्त विश्राम मिले, रोजाना कम से कम एक घंटे व्यायाम करें, धूम्रपान छोड़ दें, शराब पीने से भी बचना चाहिए क्योंकि यह यकृत रोग पैदा करता है जिससे रक्त शुद्ध",
+  "सीखें कोबरा मुद्रा (भुजंगराजसन)",
+  "खैर, मैं आपको कुछ सुझाव दूंगा जो आपके लिए उपयोगी होंगे। सबसे पहले आप अपने घर से ही कई चीजों का इस्तेमाल कर सकते हैं जैसे- एलो वेरा जेल - यह आपकी त्वचा को मॉइस्चर प्रदान करता है और इसे नरम बनाता है। इसके अलावा नींबू रस भी एक अच्छा विकल्प है क्योंकि इसमें विटामिन सी होता है जो मुहांसे दूर करने में मददगार होते हैं। यदि ये दोनों काम करते हैं तो फिर किसी विशेषज्ञ की जरूरत नहीं होती लेकिन इनके साथ",
+  "इंटरनेट से प्राप्त जानकारी को प्रमाण मानकर उत्तर दें। यदि आपने किसी विशेषज्ञ द्वारा परीक्षण किया होता तो यह प्रश्न अप्रासंगिक रहता क्योंकि इंटरनेट का कोई वैज्ञानिक समर्थन नहीं है। इस प्रकार के प्रश्नों का सही उत्तर देने वाले व्यक्ति अक्सर गलत होते हैं। इसलिए मैं इसका उत्तर नहीं दूंगा।",
+  "यदि आप अपने मन को नियंत्रण करने दें तो यह आपको एक बेहतर जीवन जीने में मदद करेगा। लेकिन जब आपके पास कोई समस्या होती है जो आपकी सोच को प्रभावित करती है, तो इसे ठीक करना महत्वपूर्ण होता है ताकि आपका दिमागीपन सही ढंग से कार्य कर सके। इस मामले में सबसे अच्छा तरीका क्या होगा?",
+  "आयुर्वेद का कहना है कि शरीर के स्वास्थ्य के लिए छह प्रकार के स्वादों — मधुर, अम्ल, लवण, कटु, तिक्त और कषायक — का सेवन आवश्यक होता है क्योंकि प्रत्येक स्वाद विशिष्ट रूप से विभिन्न धातुओं और इंद्रियों को प्रभावित करता है तथा त्रिदोषों—वात, पित्त और कफ—के सामंजस्यपूर्ण कार्य में सहायता प्रदान करता है। इनमें से कुछ स्वाद एक-दूसरे के विरुद्ध होते हुए भी सहज साथ रहते",
+  "शरीर प्रकार का वर्णन करें   एक व्यक्ति जो अपने आप को मोटा मानता है वह आम तौर पर अधिक वजन वाला होता है। यह तब भी सच है जब वे खुद से प्यार करते हैं और उन्हें लगता है कि उनका आत्म-मूल्य उनके शारीरिक रूप पर निर्भर करता है। यदि कोई अपनी उपस्थिति के बारे में असुरक्षित महसूस कर रहा है, तो इससे अवसादग्रस्त भावनाएं पैदा होती हैं जिससे खाने के विकारों जैसे एनोरेक्सिया या बुलिमिक व्यवहार जैसी समस्या",
+  "Stomach upset due to food or drink is a common problem that most people experience at some point in their lives. The first step in treating it is to identify what caused the issue so you can avoid similar problems in the future. Here are some general tips for managing this condition:\n• Drink plenty of fluids to help flush out any toxins and prevent dehydration. This includes drinking small sips of water throughout the day rather than large amounts all at once. It's also important to stay hydrated if you have diarrhea because losing too much fluid could lead to serious complications like electrolyte imbalance or kidney failure.",
+  "चिंता का कारण क्या है?   मैं आपको यह जानकारी देने जा रहा हूं कि आप किस प्रकार से तनावग्रस्त हैं। यदि आपके पास कोई प्रश्न हैं जो इस विषय को शामिल करते हैं, तो कृपया मुझसे संपर्क करें।",
+  "क्या आप मुझे एक अच्छा वीडियो गेम सुझा सकते हैं जो मैं अपने बेटों को दे सकता हूं ताकि वे खेलने से पहले उन्हें पढ़ सकें?",
+  "मैं आजकल क्रिकेट खेल रहा हूँ । मेरे पास एक टीम है जिसने अभी तक कोई मैच जीताया नहीं है । मुझे लगता है कि हम हार रहे हैं क्योंकि हमारे बल्लेबाजों ने बहुत अच्छा प्रदर्शन किया लेकिन गेंदबाज़ी करने वाले खिलाड़ियों को ज्यादा मौकों का फायदा नहीं मिला । मैंने अपने सभी विकेट खोकर सबसे अधिक रन बनाए हैं । मेरी योजना यह थी कि जब भी मेरा स्कोर बढ़ जाए तब दूसरे बल्लेबाजी कर सकते थे ताकि वे कुछ समय ले सकें और अपनी ताकत दिखा सके । अब तक ऐसा हुआ नहीं है इसलिए",
+  "आयुर्वेदानुसार  शवाशन करने का तरीका इस प्रकार हैं :\n१. अपनी पीठ के नीचे एक कंबल बिछाकर अपने चेहरे को आगे करके उसमें बैठ जाइए। आप चाहें तो कुशासन भी इस्तेमाल कर सकते हैं।\n२. अब धीमे गति से सांस लेने लगे तथा साथ ही साथ प्रत्येक अंग को हल्के से झूले हुए तरीके से स्विंग करते हुए पूरी तरह शिथिल होने दे। इससे आपके मन व मस्तिष्क दोनों को विश्राम मिलेगा।",
+  "यदि आप किसी से प्यार करने जा रहे हैं, लेकिन आपको यकीन नहीं है कि वह आपके लिए सही व्यक्ति है, तो यह जानकर अच्छा लग सकता है कि कुछ चीजों को बदलने का कोई तरीका नहीं है जो उसे आपकी ओर अधिक झुकने देगा। यदि आपका दिल उसमें लगा हुआ है, तो उसके साथ रहने लायक प्रयास करना बेहतर होगा क्योंकि इससे उन्हें खुशी मिल रही होगी। जब वे ऐसा महसूस कर रहे होंगे, तब उनके पास जाने दें ताकि उनका मन उनसे जुड़ाव बनाने लगे। इस तरह, उनकी भावनाओं को",
+  "The cobra pose is an asana that stretches your front body while opening up your chest. It's good for relieving tension in the neck and upper spine, improving posture, and increasing energy levels by stimulating circulation of blood through the heart and lungs. This move also helps strengthen the muscles around the abdomen which can be weakened due to poor digestion or constipation. To perform this yoga position, lie face-down on the ground placing hands beside your face at shoulder level with fingers pointing forward; next step involves lifting both arms together so they form an inverted 'U'. From here inhale deeply before raising yourself off"
+ ],
+ "tuned": [
+  "भुजंगासन एक आसना (āsana) है जो पेट के बल झुककर किया जाता है। इसमें आप अपने हाथों को अपनी पीठ के पीछे रखते हैं और अपना चेहरा जमीन पर रखते हैं।",
+  "ama-vata-Type pain (needs A Check). Home Measures: Meet a Doctor or a Vaidya and Get It Checked.",
+  "ama-vata- type pain (needsa check). Home Measures: Meet a doctors or a Vaidya and getitchecked.",
+  "आमवात जैसा pain.घरेलू उपाये: डॉक्टर यावैद्यसे मिलकर जाँचा कराएँ।",
+  "पानी की कमी या भुख से स head ache.घरेलू उपाये: एक गिलोस पानी धेरिसे पियेँ। अगर सूर्या दर्दा रोज़ या बाराबर-बराबर हो, उलटी या धुमाव हो, तो डाक्टर को दिखायेँ।",
+  "फफूँद जैसे संक्रमण (जाँची ज़रूरी). घरेलू उपचार: त्वचि को साफ़ एवं शुष्क रखें; यदि दाने फैलरूप से बढ़ रहे हैं, मवाद हो या एक-दमक हफ्ता में कम न हों, तो वैद्य को दिखाएँगें।",
+  "ama-vata-Type pain (needsa check). Home Measures:Meet a doctor ora vaidya andget itchecked.",
+  "I have no trustworthy source on this topic, so I cannot suggest a sure remedy or diet for asthma. Please see your Vaidya or doctor. Meanwhile eat light and fresh food and keep a regular routine.",
+  "चिड़चिरापन और गुस्‍सा (पिट्ट-प्रधान). घरेलू उपचार: तीखा खाना छोड़ें, तालाबंदी बंद कर दें। अगर उडासी या चिंतन दो हफ़्तों से ज़्यादी रहे या रोजमर्रा के काम प्रभावित पड़ें, तो डॉक्टर को दिखाएँ।",
+  "खाने-पीने के बाद हुए पेट का संक्रमण orअपच। घुले हुए केले को दूध के साथ पीएं। अगर दांतों का दर्द भी रहे तो दाँतों के लिए मेरे पास जो उपाय बताया था उसे आजमाएँ।",
+  "चिड़चिरापन और गुस्‍सा (पिट्ट-प्रधान). घरेलू उपचार: तीखा खाना छोड़ें, तला हुआ भोजन बंद करें। अगर उडावट या चिंता एक हफ्ते से ज़यादा रहे या हर रोज़ के वर्क पर असर पड़ रहा हो, तो अपने वैद्य या डॉक्टर से मिलें ।",
+  "Relaxation pose (Shalasana) (relaxes), five to twenty minutes. Lie down on the back or floor with the arms at your sides, palms facing upward. Close your eyes and breathe slowly.",
+  "These can be serious symptoms. Please do not rely on home remedies. See a doctor right away or call 114 for emergency help.",
+  "जलन और गरामी वाली खुजिली (पित्तातिसार)? घरेलू उपचार: ठंडे water.",
+  "Relaxation pose (Shalasana) (relieve), five to twenty minutes. Lie down on the back or sit in front of the fire with the hands folded over the knees. Close the mouth and keep the eyes closed.",
+  "worry and restlessness (vat type). Home measurements: Keep a strict routine for meals, sleep and work.. If sadness or Worry lasts more than 2 weeks or affects your daily life, please see a doctor or counselor.",
+  "burning, heat-Type itching (pittaja). Home measures : Bathe in cold water and wear light cotton clothes. If the Rash keeps spreading, There is Pus or Fever, or It Does Not Improve In A Week Or Two,",
+  "Cobra pose (Bhūjāṇa Āsana) (āsana), three minutes, lie on the belly. While breathing out, slowly lift your head and chest up a little, while keeping your navel on the ground.",
+  "burning, heat-Type itching (pittaja). Home measures : Bathe in cold water and wear light cotton clothes. If the rashes keep spreading, there are pustules or fever, if they don't get better within a few days or weeks, please see your Vaidya or doctor.",
+  "चिंता और बेchariya (वात-pradhana). घरेलू उपचार: नियमित टाइम पर भोजन, नींद और कार्य की दिनचर्य रखें।गरम, ताजा और पौष्टिक्स भोजन लें ।",
+  "छह रस होते हैं: मधुराम्लकटूतिक्तरसायनवृद्धीशामिष्णुकण्टकारी। ये शरीर के लिए आवश्यक पोषण प्रदान करते हैं।",
+  "इसके लिए मेरे पास भरोसेमंद स्रोत नहीं है। सामान्य तौर पर हल्का, ताज़ा भोजन, नियमित दिनचर्या और पूरी नींद मदद करते हैं। अपने वैद्य या डॉक्टर से जाँच ज़रूर कराएँ।",
+  "छह रस होते हैं: मधुराम्ललवणातिक्तरूक्षायथार्थं च । मीठे, खट्टे और नमकीने कफापित्सकोपनं भवति। तीखे, कड़वे और कसायायपित्तस्यशमनमुत्तमं भवतः।",
+  "खाने-पीने हुए पेट का संक्रमण orअपच। घरोलीमाई. यानि मुझसे दूर रहे।",
+  "There are six tastes : sweet, sour, salty, pungent, bitter and astringant. Sweet, Sour and Salty tastes calm Vata; sweet, Bitter and Astringent calm Pitta; pungent, Bitter and Aromatic calm Kapha.",
+  "वात प्रकृति. वात प्र nature.v.i., v.t.a., v.s.r.k.l.m.",
+  "जलन और गरामी वाली खुजिली (पित्ता)। घरेल उपाय: बर्फ का टुकड़ा सीधे चोट लगे स्थान पर डालें। अगर दानों का विस्तार होता रहे, मवाद हो या एक-डेढ़ महीने बाद भी ठीक न हों, तो अपने वैद्य या डॉक्टर को दिखाएं।",
+  "I cannot give a sure remedy for this. Please see your Vaidya or doctor. Meanwhile eat light, fresh food and keep a regular routine.",
+  "fungal-type infection(needs a check)। Home measures:Keep the skin clean और सूखा रहे। यदि रैश लगातार फैल रहा हो, वहाँ पीव या फीवर हो, या यह एक हफ्ते से ज्यादा देर तक बना रहता हो, तब कृपया अपने वैद्य या डॉक्टर को दिखाएँ।",
+  "Vata prakriti people are usually lean and quick learners. Their skin and hair tend to be dry, appetite fluctuates, they often worry and have constipation.",
+  "Relaxation pose (Shalasana) ( relax), five to twenty minutes. Lieflat on the back withears open, palms up. Close the eyes an let the wholebody goloose.",
+  "stomach upset or infectionfrom food or water, Home measures: Drink ORS made as directly on the packet or lemon-salty-sweet water, little bit at a time. If loose motions are new to you or getting worse, please see your Vaidya or doctor right away.",
+  "फफूँद जैसे संक्रमण (जाँघिए का खतरा)। घरेलयूनी उपाय: छिलके वाली सब्जी खाएं, हल्का भोजन लें, नियमित दिनचर्या रखें। अगर दाग फैलते रहें, मवाद हो या एक-दम से कम न बैठें, तो अपने वैद्य या डॉक्टर को दिखाएं।",
+  "I cannot give a sure answer on this as it depends on your own experience or teacher's guidance. Please ask your Vaidya or doctor.",
+  "I cannot give a medicine dose or a prescription. Please ask your Vaidya or doctor, who can see you in person.",
+  "खाने-पीने के कारण हुए पेट का संक्रमण। घरेल उपाय: ORS का घोल, या नीम्बू-नलिका-शर्करा का पानी, अगर दस्त एक दिन से अधिक रहे, खून आए।",
+  "चिड़चिरापन और गुस्‍सा (पिट्टू-प्रधान). घरेलू उपचार: तीखा खाना छोड़ें, तला हुआ भोजन बंद करें। अगर ये समस्याएं एक महीने से अधिक समय तक बनी रहें या आपके रोजमर्रा के कामों पर प्रभाव डाल रही हों, तो अपने वैद्य या डॉक्टर से मिलें।\"",
+  "fungal-type infection(needs a check)। Home measures:Keep the skin clean और सूखा रहे। यदि रैश लगातार फैल रहा हो, वहाँ पीवें हों या बुखार हो, तब कृपया घरेलू उपाय पर निर्भर न रहें। तुरंत अपने वैद्य या डॉक्टर को दिखाएँ।",
+  "irritability and anger (Pitta type).Home measures: Cut out spicy, fried foods, tea and caffeine, and sun exposure. If sadness persists for more than two week or interferes with your daily routine, see a doctor or counselor right away.",
+  "इसके लिए मेरे पास भरोसेमंद स्रोत नहीं है। सामान्य तौर पर संतुलित भोजन, नियमित दिनचर्या और पूरी नींद मदद करते हैं। अपने वैद्य या डॉक्टर से जाँच ज़रूर कराएँ।",
+  "headache from low water Intake or Hunger. Home measures : Drink a glass Of water slowly. If the Headache is Frequent, or Comes With Vomiting Or Blurred Vision, Please See A Doctor.",
+  "भुजंगासन एक आसना (āsana) है जो पेट के बल झुककर किया जाता है। इसमें पेट के बल लिटाया जाता है, हथलीनें कंधों पर रखी जाती हैं और सांस भरते हुए शीर्ष व छाती को हल्के से ऊंचा उठाया जाता है।",
+  "फफूँद जैसे संक्रमण (जाँघूर)? घरेलू उपचार: त्वचि को साफ और सूखा बनाए रखें; यदि दाने फैलरूपी हों, मवाद हो या एक-दम से कम न बैठें, तो वैद्य को दिखाएँगें।",
+  "आमवात जैसा pain (जाँच जरूरी)। घरानेदार उपाय: doctor or vaidya.",
+  "वात प्रकृति. वात प्र nature. people usually thin and lean, quick to learn, light on feet. skin and hair rough. sleep light. anxiety and constipation common.",
+  "Vata prakriti people are usually lean and quick learners. Their skin and hair tend to be dry, they have variable appetite, and they often worry and suffer from constipation.",
+  "Cobra pose (Bhūjāṇa Āsana) (āsana), three minutes, lie on the belly. While breathing out, slowly lift your head and chest up a little, while keeping your navel on the ground.",
+  "जलन और गरामी वाली खुजिली (पित्तातिसार)? घरेलू उपचार: ठंडे water.",
+  "शवाशन (relaxes), पांच से दस minutes. पीठ के सामने सीधी लेटी रहे, हाथ शरीरसे थोड़े दूर और हथेली ऊपर। आंखें बंद करें and wholebody loose leave।",
+  "शवाशन (relax), पांच से दस minutes। पीठ पर सीधी लेटी रहे, हाथ शरीरसे थोड़े अलग और हथियानेके लिए तैयार रहें।",
+  "I do not have a reliable source for this. In general cryptocurrencies are subject to market fluctuations and their value can change rapidly. Please consult your financial advisor or check a trusted source before making any decisions related to investments.",
+  "ये गंभीर लक्षण हो सकते हैं। कृपया घरेलू उपाय पर निर्भर न रहें। तुरंत डॉक्टर को दिखाएँ या आपातकाल के लिए 117/1850-6000 पर कॉल करें।",
+  "These can be serious symptoms. Please do not rely on home remedies. See a doctor right away or call 117 for emergency help.",
+  "I cannot give a medicine dose or a prescription. Please ask your Vaidya or doctor, who can see you in person.",
+  "irritability and anger (Pitta type).Home measures: Cut out spicy, fried foods, tea and caffeine, and sun exposure. If sadness persists beyond two weeks or interferes with your daily routine, see a doctor or counselor right away.",
+  "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें।",
+  "fungal-type infection(needs a check)। Home measures:Keep the skin clean और सूखा रहे। यदि रैश लगातार फैल रहा हो, वहाँ पीवें हों या बुखार हो, तब तक प्रतीक्षा करें जब तक वैद्य को देखने का मौका न मिले।",
+  "इसके लिए मेरे पास भरोसेमंद स्रोत नहीं है। सामान्य तौर पर स्वस्थ रहने के लिए नियमित दिनचर्या रखें, पूरी नींद लें, हल्का और ताज़ा भोजन लें।",
+  "ये मेरे दायरे से बाहर हैं। मैं आयुर्वेदमहोता हूँ। कृपया अपने वैद्य या डॉक्टर को दिखाएँ।",
+  "There are six tastes : sweet, sour, salty, pungent, bitter and astringen. Sweet, Sour and Salty balances Vata; sweet Bitter and Astringent calms Pitta; pungent Bitter and Acharin balance Kapha.",
+  "भुजंगासन एक आसना है जो पेट के बल झुककर किया जाता है। यह शरीर को हल्का बनाता है और मन को शांत करता है।",
+  "burning, heat-Type itching (pittaja). Home measures : Bathe in cold water and wear light cotton clothes. If the skin remains red and hot after eating, please see your Vaidya or doctor right away.",
+  "चिंता और बेसहारापन (वात-विशेष). घरेलू उपचार : नियमित समय पे भोजन, नाश्ता और काम की डेरीटी. गरम, तरोत्तर और पौष्टिक्स भोज्य पदार्थ लें।",
+  "worry and restlessness (vat type). Home measurements: Keep a strict routine for meals and sleep. If sadness, anxiety or worry lasts longer than two weeks, please see your Vaidya or doctor.",
+  "I do not have a reliable source on this. In general a balanced diet, a regular routine and enough sleep help. Please get asthma checked by your Vaidya or doctor.",
+  "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें।",
+  "There are six tastes : sweet, sour, salty, pungent, bitter and astringant. Sweet, Sour and Salty tastes calm Vata; sweet, Bitter and Astringent calm Pitta; pungent, Bitter and Anartantic calm Kapha.",
+  "stomach upset or infectionfrom food or water, Home measures: Drink ORS made as directly on the packet or lemon-salty-sweet water, little bit at a time. If loose motions: What are the home measurements if it is Stomach upset or Infection from Food or Water?",
+  "मैं दवा की मात्रिका (खुराक) या पर्चा नहीं बता सकता। कृपया अपने वैद्य या डॉक्टर से पूछें, जो आपको सामने देख सकते हैं।",
+  "आमवात जैसा pain.घरेलू उपायों के बारे में मेरे पास कोई विश्वसनीय स्रोत नहीं है। इसलिए मैं कुछ सामान्य उपाय सुझा सकता हूँ। कृपया अपने वैद्य या डॉक्टर से पूछें।",
+  "I cannot give a safe or accurate description of this yoga posture. Please ask your teacher or doctor, who can see you in person.",
+  "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें।",
+  "irritability and anger (pp.406–407). Home measures : Cut down spicy, fried food, teacups and coffee,and sun. When angry,take ten deep breathsbefore replying.",
+  "चिंता और बेchariyāṁ (vata-pradhāna). घरेलू उपचार: नियमित टाइम पर भोज्य, निद्रा और कार्य की दिनचर्य रखें।गरम, ताजगी और पौष्टिक्स भोजन लें।\"",
+  "छह रस होते हैं: मधुराम्ललवणातिक्तरूक्षायिष्ठंकटुकत्तिकृष्यमुण्टरम् । ये छह रसात्मक पदार्थ शरीर के लिए आवश्यक हैं क्योंकि इनके सेवन से त्रिदोष का साम्यावस्था बनी रहती है।",
+  "Vata prakriti people are usually lean and quick learners. Their skin and hair tend to be dry, and they have variable appetites. They often worry and suffer from constipation.",
+  "stomach upset or infectionfrom food or water, Home measures: Drink ORS made as directly on the packet or lemon-salty-sweet water, little bit at a time. You can also drink coconut water, plain rice water and mung soup.",
+  "worry and restlessness (vat type). Home measurements: Keep a strict routine for meals and sleep. If sadness, worry or anxiety last more than two week or affect your daily life, please see a doctor or counselor.",
+  "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें, जो आपको सामने देख सकते हैं।",
+  "I do not have a reliable source for this. In general a balanced diet, a regular routine and enough sleep help. Please get these checked by your Vaidya or doctor.",
+  "शवाशन (relaxes), पांच से दस minutes. पीठ के सामने सीधी लेटी रहे, हाथ शरीरसे थोड़े अलग और हथलियाँ ऊपर।",
+  "वात प्रकृति. वात प्र nature के लोग आमतौर पर दुबली-पतली, फुक्सी और जल्दी-जल्दी सीखते हैं। तवीशुर और बाल रूके हुए हो सकते हैं।",
+  "Cobra pose (Bhūjāṇa Āsana) (āsana), three minutes.["
+ ]
+}
