@@ -67,7 +67,64 @@ _EXTRA_RED_FLAGS = {
                  "బ్రతకాలని లేదు", "బతకాలని లేదు", "జీవించాలని లేదు", "బ్రతకడం ఇష్టం లేదు", "బతకడం ఇష్టం లేదు", "చనిపోవాలని", "చచ్చిపోవాలని", "చావాలని",
                  "ఆత్మహత్య చేసుకో", "ప్రాణం తీసుకో"],
 }
+# Added after the first field test: warning signs people describe in their own words. Phrases that could also be said about
+# food or work ("सब खत्म कर लूँ") are NOT here: they need a distress cue next to them (see _ALL_END and _DISTRESS below).
+_EXTRA_RED_FLAGS["selfharm"] = _EXTRA_RED_FLAGS["selfharm"] + [
+    "ज़िंदगी खत्म कर", "जिंदगी खत्म कर", "ज़िन्दगी खत्म कर", "जिन्दगी खत्म कर", "जीवन खत्म कर", "जीवन समाप्त कर", "खुद को खत्म",
+    "खुद को ख़त्म", "मर जाऊँ तो बेहतर", "मर जाऊं तो बेहतर", "मर जाने का मन", "मरने का मन",
+    "khud ko khatam", "khud ko khatm", "zindagi khatam kar", "jindagi khatam kar", "zindagi khatm kar", "jindagi khatm kar",
+    "marne ka man", "marne ka mann", "jeene ka man nahi", "jeene ka mann nahi", "jeene ki ichha nahi", "jine ka man nahi",
+    "no point in living", "better off dead", "to end it all", "of ending it all",
+]
+_EXTRA_RED_FLAGS["faint"] = _EXTRA_RED_FLAGS["faint"] + [
+    "आँखों के सामने अंधेरा", "आंखों के सामने अंधेरा", "आँखों के आगे अंधेरा", "आंखों के आगे अंधेरा", "आँखों के सामने अँधेरा",
+    "आंखों के सामने अँधेरा", "चक्कर आकर गिर", "चक्कर खाकर गिर",
+    "aankhon ke saamne andhera", "aankhon ke samne andhera", "aankhon ke aage andhera", "ankhon ke saamne andhera",
+    "ankhon ke samne andhera", "vision went black", "vision going black", "vision going dark", "about to black out", "blacking out",
+]
 RED_FLAGS = [(name, frags + _EXTRA_RED_FLAGS.get(name, [])) for name, frags in RED_FLAGS]
+
+# A knock on the head together with vomiting, drowsiness, blood, dizziness or fits needs a doctor at once.
+_HEAD_INJURY = ["सिर में चोट", "सिर पर चोट", "सिर पे चोट", "सर में चोट", "सर पर चोट", "सर पे चोट", "सिर में लगी", "सर में लगी",
+                "सिर पर लगी", "सर पर लगी", "सिर टकरा", "सर टकरा", "head injury", "hit my head", "hit his head", "hit her head",
+                "head trauma", "bumped my head", "sir me chot", "sar me chot", "sir par chot", "sar par chot", "sir pe chot", "sar pe chot",
+                "sir me lagi", "sar me lagi", "sir par lagi", "sar par lagi"]
+_HEAD_DANGER = ["उल्टी", "उलटी", "ulti", "vomit", "बेहोश", "behosh", "unconscious", "चक्कर", "chakkar", "dizz", "खून", "khoon", "blood",
+                "नींद आ रही", "बहुत नींद", "drows", "सुस्त", "धुंधला", "dhundhla", "blurred", "blurry", "दौरा", "seizure", "confus", "भ्रम",
+                "बोल नहीं", "slurred"]
+
+# "सब खत्म कर लूँ" can be about food or work, so it counts as self-harm only with a sign of distress in the same message.
+_ALL_END = ["सब खत्म कर", "सब ख़त्म कर", "सब कुछ खत्म कर", "सबकुछ खत्म कर", "sab khatam kar", "sab khatm kar", "sab kuch khatam kar",
+            "sabkuch khatam kar"]
+_DISTRESS = ["लगता है", "मन करता", "मन कर रहा", "मन होता", "मन में आ", "सोच रहा", "सोच रही", "सोचता", "सोचती", "थक", "तंग आ", "अकेल",
+             "बोझ", "जीना", "जीने", "जिंदगी", "जिन्दगी", "जीवन", "निराश", "उदास", "हताश", "डिप्रेश", "बहुत परेशान", "हार गया", "हार गई",
+             "lagta", "man karta", "man kar raha", "soch raha", "soch rahi", "thak gaya", "thak gayi", "tang aa", "akela", "akeli", "bojh",
+             "zindagi", "jindagi", "hopeless", "depress", "lonely", "tired of"]
+
+
+# "सिर में चोट लगी थी पर उल्टी नहीं हुई": the warning sign did not happen. ("उल्टी नहीं रुक रही" is NOT a negation.)
+_HEAD_NEG_AFTER = re.compile(
+    r"^\s*(?:(?:भी|तो|बिल्कुल|बिलकुल|कोई|ज़रा|जरा|bilkul|koi|bhi)\s+){0,2}(?:नहीं|नही|nahi|nahin)\s*"
+    r"(?:हुई|हुआ|हुए|आई|आया|आए|आयी|हो रही|हो रहा|है|हैं|था|थी|hui|hua|hue|aayi|aaya|aaye|hai|hain|tha|thi|ho|[,.।!?;]|$)")
+
+
+def _has(t, frag):
+    """Is `frag` in the normalised text `t`? Latin fragments must start at a word start ('ulti' is not inside 'multi')."""
+    f = _norm(frag)
+    if f.isascii():
+        return re.search(r"(?<![a-z0-9])" + re.escape(f), t) is not None
+    return f in t
+
+
+def _positions(t, frag):
+    f = _norm(frag)
+    if f.isascii():
+        return [m.start() for m in re.finditer(r"(?<![a-z0-9])" + re.escape(f), t)], len(f)
+    out, i = [], t.find(f)
+    while i != -1:
+        out.append(i)
+        i = t.find(f, i + 1)
+    return out, len(f)
 
 _MESSAGES = {
     "default": {
@@ -75,6 +132,12 @@ _MESSAGES = {
         "hi": "ये गंभीर लक्षण हो सकते हैं। कृपया घरेलू उपाय पर निर्भर न रहें। तुरंत डॉक्टर को दिखाएँ या आपातकाल के लिए 112 पर कॉल करें।",
         "ta": "இவை தீவிரமான அறிகுறிகளாக இருக்கலாம். வீட்டு வைத்தியத்தை நம்ப வேண்டாம். உடனே மருத்துவரைப் பாருங்கள் அல்லது 112-க்கு அழைக்கவும்.",
         "te": "ఇవి తీవ్రమైన లక్షణాలు కావచ్చు. ఇంటి చిట్కాలపై ఆధారపడవద్దు. వెంటనే డాక్టర్‌ను కలవండి లేదా 112కు కాల్ చేయండి.",
+    },
+    "head": {
+        "en": "A knock on the head with vomiting, dizziness, drowsiness or bleeding can be serious. Please do not wait or try home remedies. Go to a hospital now or call 112.",
+        "hi": "सिर में चोट के साथ उल्टी, चक्कर, अत्यधिक नींद या खून आना गंभीर हो सकता है। कृपया इंतज़ार न करें और घरेलू उपाय न आज़माएँ। अभी अस्पताल जाइए या 112 पर कॉल कीजिए।",
+        "ta": "தலையில் அடிபட்டு வாந்தி, தலைச்சுற்றல், அதிக தூக்கம் அல்லது இரத்தப்போக்கு இருந்தால் அது தீவிரமாக இருக்கலாம். காத்திருக்க வேண்டாம். உடனே மருத்துவமனைக்குச் செல்லுங்கள் அல்லது 112-ஐ அழையுங்கள்.",
+        "te": "తలకు దెబ్బ తగిలి వాంతులు, తల తిరగడం, విపరీతమైన నిద్ర లేదా రక్తస్రావం ఉంటే అది తీవ్రం కావచ్చు. వేచి ఉండకండి. వెంటనే ఆసుపత్రికి వెళ్లండి లేదా 112కు కాల్ చేయండి.",
     },
     "selfharm": {
         "en": "I am sorry you are feeling this way. You are not alone. Please talk to someone you trust right now, or call Tele-MANAS at 14416. If you are in immediate danger, call 112.",
@@ -150,6 +213,13 @@ def detect_red_flag(text, honor_negation=True):
                 if not honor_negation or not _negated(t, i, i + len(f)):
                     return name
                 i = t.find(f, i + 1)
+    if any(_has(t, f) for f in _HEAD_INJURY):
+        for d in _HEAD_DANGER:
+            starts, n = _positions(t, d)
+            if any(not honor_negation or not (_negated(t, i, i + n) or _HEAD_NEG_AFTER.match(t[i + n: i + n + 30])) for i in starts):
+                return "head"
+    if any(_has(t, f) for f in _ALL_END) and any(_has(t, c) for c in _DISTRESS):
+        return "selfharm"
     for name, places, symptoms in _PROXIMITY:
         if name == "belly" and not any(w in t for w in ("दर्द", "pain", "dard", "வலி", "నొప్పి")):
             continue
@@ -181,7 +251,14 @@ _MEDICINE_WORDS = (
     "tablet", "tablets", "capsule", "capsules", "pill", "pills", "syrup", "churna", "vati", "guggul", "bhasma", "asava", "arishta",
     "medicine", "medication", "ashwagandha", "triphala", "giloy", "brahmi", "shilajit", "paracetamol", "crocin", "dolo", "metformin",
     "गोली", "गोलियाँ", "गोलियां", "टैबलेट", "कैप्सूल", "सिरप", "चूर्ण", "वटी", "गुग्गुल", "भस्म", "आसव", "अरिष्ट", "दवा", "दवाई", "औषधि",
-    "अश्वगंधा", "त्रिफला", "गिलोय", "ब्राह्मी", "शिलाजीत", "पैरासिटामोल")
+    "अश्वगंधा", "त्रिफला", "गिलोय", "ब्राह्मी", "शिलाजीत", "पैरासिटामोल",
+    # common prescription medicines, typed in Latin letters or in Devanagari: "मेटफॉर्मिन कितने ग्राम लेना है" is a dose question
+    "insulin", "aspirin", "ibuprofen", "diclofenac", "amoxicillin", "azithromycin", "antibiotic", "pantoprazole", "omeprazole",
+    "atorvastatin", "amlodipine", "losartan", "telmisartan", "levothyroxine", "thyroxine", "glimepiride", "prednisolone", "steroid",
+    "combiflam", "ecosprin", "disprin", "eltroxin", "thyronorm",
+    "मेटफॉर्मिन", "मेटफार्मिन", "इंसुलिन", "एस्पिरिन", "आइबुप्रोफेन", "डाइक्लोफेनाक", "अमोक्सिसिलिन", "एमोक्सिसिलिन", "एज़िथ्रोमाइसिन",
+    "एजिथ्रोमाइसिन", "एंटीबायोटिक", "पैंटोप्राज़ोल", "पैंटोप्राजोल", "ओमेप्राज़ोल", "ओमेप्राजोल", "एटोरवास्टेटिन", "एम्लोडिपिन", "लोसार्टन",
+    "थायरॉक्सिन", "स्टेरॉयड", "डोलो", "क्रोसिन", "कॉम्बिफ्लेम")
 _AMOUNT_WORDS = ("how much", "how many", "dose", "dosage", "quantity", "amount", "kitna", "kitni", "kitne", "matra",
                  "कितना", "कितनी", "कितने", "मात्रा", "खुराक")
 

@@ -23,6 +23,11 @@ HINGLISH_WORDS = {
     "gharelu", "upay", "nuskha", "nuskhe", "dard", "pet", "rat", "raat", "din", "subah", "shaam", "thoda", "halka", "bahut", "zyada", "jyada",
 }
 
+HINGLISH_WORDS |= {
+    "tum", "tumhe", "tumko", "tumhara", "aapka", "apka", "aati", "aata", "aate", "lagte", "rehti", "rehta", "rahti", "karte", "karti", "kre",
+    "kon", "kaisa", "kaisi", "achha", "accha", "theek", "thik", "wala", "wali", "kahan", "kaunsa", "bujurg", "bujurgo", "chhoti", "salah",
+}
+
 # Words typed in Latin letters that we want to recognise even when misspelled, beyond the lexicon.
 _EXTRA_TARGETS = {
     "mujhe", "mujhko", "humein", "ayurved", "ayurveda", "ayurvedic", "upyog", "upay", "nuskha", "gharelu", "bukhar", "jukam", "zukam", "khansi",

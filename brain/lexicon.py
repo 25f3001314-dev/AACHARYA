@@ -108,6 +108,15 @@ HEALTH_WORDS |= {
 }
 
 
+# The same conditions typed in Latin letters, the way people speak Hindi into a phone ("ghutno me akdan", "gala kharab").
+HEALTH_WORDS |= {
+    "ghutno", "ghutne", "ghutnon", "jodon", "jodo", "akdan", "akadan", "jakdan", "thakan", "thakawat", "kamzori", "susti", "bhookh",
+    "bhukh", "pyaas", "gala", "galaa", "kabz", "dard", "kamar", "gardan", "kandhe", "tvacha", "twacha", "khujli", "khujlee", "daane",
+    "ulti", "chakkar", "bukhar", "zukam", "jukam", "sardi", "khansi", "neend", "pachan", "pachne", "peshab", "motapa", "bimar", "sehat",
+    "tension", "acidity", "panchakarma", "panchkarma", "panchakarm",
+}
+
+
 def has_domain_word(tokens) -> bool:
     """True if any token is a health word or a term of the Ayurvedic lexicon."""
     toks = [t.lower() for t in tokens]

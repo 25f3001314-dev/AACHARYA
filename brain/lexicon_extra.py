@@ -65,3 +65,17 @@ EXTRA_FORMS = {
                "remedies", "home remedy", "home remedies", "home measures", "ilaj", "इलाज"],
     "taste": ["रस", "rasa", "swad", "स्वाद", "taste", "tastes", "षड्रस", "shadrasa", "six tastes"],
 }
+
+
+# Added after the first field test: Latin-letter spellings people type or speak, and Panchakarma, so these are routed as
+# Ayurveda questions and never turned away as "outside my scope".
+for _k, _v in {
+    "joint pain": ["ghutno", "ghutnon", "ghutne", "jodo", "jodon", "akdan", "akadan", "jakdan", "अकड़न", "जकड़न", "stiffness", "stiff joints"],
+    "panchakarma": ["पंचकर्म", "पञ्चकर्म", "panchakarma", "panchkarma", "panchakarm", "panchkarm"],
+    "digestion": ["pachne", "pachta", "pachti", "hazma", "hajma", "ajeerna", "ajirna", "अजीर्ण"],
+    "fatigue": ["thakawat", "susti", "सुस्ती"],
+    "sore throat": ["gala", "galaa", "गला"],
+    "skin": ["khujli", "khujlee", "खुजली", "daane", "दाने"],
+    "appetite": ["bhookh", "bhukh", "भूख", "hunger", "appetite", "aruchi", "अरुचि"],
+}.items():
+    EXTRA_FORMS.setdefault(_k, []).extend(f for f in _v if f not in EXTRA_FORMS.get(_k, []))

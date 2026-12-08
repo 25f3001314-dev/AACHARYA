@@ -56,6 +56,13 @@ _CMD = {
     "identity": ("तुम कौन", "आप कौन", "who are you", "तुम्हारा नाम", "आपका नाम क्या", "what is your name", "तुम्हें किसने", "आपको किसने", "who made you",
                  "who built you", "आचार्य क्या", "what are you", "तुम क्या हो", "आप क्या हैं"),
 }
+# Added after the first field test: Latin-letter ways to ask who I am, and small talk.
+_CMD["identity"] = _CMD["identity"] + ("aap kaun", "tum kaun", "aap kon", "tum kon", "kaun ho", "kon ho", "kaun hain", "aap kya ho", "tum kya ho",
+                                       "aapka naam", "apka naam", "aap ka naam", "tumhara naam", "tera naam", "tumhaara naam", "aapka nam", "tumhara nam")
+_CMD["howareyou"] = ("how are you", "how r u", "how are u", "how do you do", "kaise ho", "kaise hain", "kaise hai aap", "tum kaise", "aap kaise",
+                     "कैसे हो", "कैसे हैं", "आप कैसे", "तुम कैसे", "क्या हाल", "kya haal", "kya hal")
+# words that may follow the greeting "Hello Aacharya" and still make it only a greeting
+_FILLER = {"please", "pls", "plz", "ji", "sir", "madam", "kripya", "जी", "कृपया", "सर", "मैडम"}
 _YOGA_RE = re.compile(
     r"(?<![\u0900-\u0963])(?:योग|योगा|योगासन|योगासनों|प्राणायाम|आसन|आसनों|व्यायाम|सूर्य नमस्कार)(?![\u0900-\u0963])"
     r"|(?<![a-z])(?:yoga|pranayama|pranayam|asana|asanas|exercise|exercises|surya namaskar)(?![a-z])", re.IGNORECASE)
@@ -84,6 +91,11 @@ def _has_any(t: str, phrases) -> bool:
     return any(_n(p) in t for p in phrases)
 
 
+# Latin-letter spellings that the lexicon knows as words but the flow file does not list. The spelling repair only rewrites words it
+# does not know, so without these "mere ghutno me dard hai" would stop starting the knee-pain questions.
+_EXTRA_TRIGGERS = {"joint_pain": ("ghutno", "jodo")}
+
+
 class Router(Agent):
     name = "router"
 
@@ -91,7 +103,7 @@ class Router(Agent):
         super().__init__(svc)
         self._triggers = {}
         for fid, f in self.content.flows.items():
-            self._triggers[fid] = [_n(t) for t in f["triggers"]]
+            self._triggers[fid] = [_n(t) for t in f["triggers"]] + [_n(t) for t in _EXTRA_TRIGGERS.get(fid, ())]
 
     # ------------------------------------------------------------------ symptom words
     def flow_hits(self, text: str) -> List[Tuple[str, int, int]]:
@@ -195,13 +207,15 @@ class Router(Agent):
                 return {"intent": "name_query", "flow": None, "why": "command"}
             if n_words <= 6 and _has_any(both, _CMD["identity"]):
                 return {"intent": "identity", "flow": None, "why": "command"}
+            if n_words <= 6 and _has_any(both, _CMD["howareyou"]) and not has_domain_word(words(both)):
+                return {"intent": "howareyou", "flow": None, "why": "command"}
             if n_words <= 6 and _has_any(both, _CMD["help"]):
                 return {"intent": "help", "flow": None, "why": "command"}
 
         if expecting_answer:
             return {"intent": "unknown", "flow": None, "why": "no clear new request"}
 
-        if is_greeting(turn.text) or (turn.meta.get("called_by_name") and not turn.text):
+        if is_greeting(turn.text) or (turn.meta.get("called_by_name") and (not turn.text or set(words(turn.text)) <= _FILLER)):
             return {"intent": "greeting", "flow": None, "why": "greeting"}
         tb = is_thanks_or_bye(turn.text)
         if tb:

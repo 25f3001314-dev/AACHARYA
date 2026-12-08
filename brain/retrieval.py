@@ -319,6 +319,8 @@ class HybridRetriever:
             tags = {t.lower() for t in by_id[pid].tags}
             if boost:                                   # the person's own prakriti and the current season: a nudge
                 scores[pid] += min(0.2, 0.08 * len(tags & boost))
+            if "prakriti" in tags and not (asked_doshas or asked & {"prakriti", "dosha", "tridosha"}):
+                scores[pid] -= 0.25                     # a body-type profile does not answer a question that never asks about body types
             if asked:                                   # what the question itself names: a clear signal
                 scores[pid] += min(0.45, 0.35 * len(tags & asked & _SEASON_TAGS) + 0.12 * len(tags & asked - _SEASON_TAGS))
                 if asked_doshas and "prakriti" in tags and tags & _DOSHAS:

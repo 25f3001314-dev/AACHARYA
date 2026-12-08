@@ -280,6 +280,8 @@ class Brain:
             return self.profile.greet(turn)
         if intent == "thanks":
             return turn.say(ph("thanks", wl), kind="smalltalk")
+        if intent == "howareyou":
+            return turn.say(ph("howareyou", wl), kind="smalltalk")
         if intent == "bye":
             return turn.say(ph("bye", wl), kind="smalltalk")
         if intent == "help":

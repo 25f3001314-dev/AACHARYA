@@ -23,6 +23,13 @@ _HINGLISH = {
     "ko", "ka", "ki", "ke", "se", "kaise", "kyun", "kyu", "hoon", "raha", "rahi", "rahe", "karo", "karna",
     "batao", "bataiye", "chahiye", "kuch", "bahut", "thoda", "dard", "bukhar", "neend", "khansi", "haan",
     "pet", "sar", "kitna", "kitni", "lena", "khana", "paani", "subah", "raat",
+    # more spellings of the same words, and words people use when they talk to a person
+    "mughe", "muje", "mujko", "mujhko", "mjhe", "nhi", "nai", "aati", "aata", "aate", "lagta", "lagti", "lagte", "rehti", "rehta",
+    "rahti", "karte", "karti", "karein", "kare", "kre", "krna", "sakte", "skte", "sakta", "sakti", "hota", "hoti", "hote", "kaun", "kon",
+    "tum", "tumhe", "tumko", "tumhara", "aapka", "apka", "bujurg", "bujurgo", "btao", "bta", "upay", "ghutno", "ghutne", "akdan",
+    "pachne", "pachta", "thakan", "bhookh", "kabz", "khrab", "kharab", "dahi", "doodh", "haldi", "wala", "wali", "liye", "malish",
+    "pachan", "kaisa", "kaisi", "kab", "kahan", "kaunsa", "achha", "accha", "theek", "thik", "chhoti", "salah", "bimari", "dawai",
+    "aur", "lekin", "magar", "jaldi", "abhi", "agar", "dard",
 }
 
 

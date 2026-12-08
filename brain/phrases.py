@@ -12,6 +12,9 @@ P = {
         "hi": "नमस्ते! मैं आचार्य हूँ, आपका आयुर्वेद सहायक। आपको जानकर मैं सलाह आपके हिसाब से दे सकूँगा। आपका नाम क्या है?",
         "en": "Namaste! I am Aacharya, your Ayurveda companion. If I know you a little, I can give advice that suits you. What is your name?"},
     "thanks": {"hi": "आपका स्वागत है। कुछ और पूछना हो तो बताइए।", "en": "You are welcome. Ask me anything else you like."},
+    "howareyou": {
+        "hi": "मैं ठीक हूँ, धन्यवाद। आप कैसे हैं? दिनचर्या, आहार या योग पर कुछ पूछना हो तो बताइए।",
+        "en": "I am doing well, thank you. How are you? Ask me about daily routine, food or yoga whenever you like."},
     "ok_care": {"hi": "ठीक है। अपना ध्यान रखिए।", "en": "All right. Take care of yourself."},
     "bye": {"hi": "ठीक है, ध्यान रखिए। फिर मिलते हैं।", "en": "Take care. See you again."},
     "help": {

@@ -62,7 +62,7 @@ Each question lists the passage that should answer it (or none, for off-topic qu
 
 ### 3.3 Software tests
 
-488 automated tests (about 37 s, no network, no GPU) cover: the prakriti test (59 questions), all 13 symptom flows
+554 automated tests (about 30 s, no network, no GPU) cover: the prakriti test (59 questions), all 13 symptom flows
 (including every warning-sign question), the router, name and age parsing, the safety layer (warning signs, self-harm, negation, dose and
 drug filters, in four languages), retrieval and tiers, the knowledge agent with a failing, slow and
 misbehaving model, translation failure, 4 languages, the bridge's HTTP routes, the training data, the notebook's prompt format,
@@ -73,6 +73,15 @@ Bugs the tests found and we fixed during this phase include: the model's dose an
 off-topic; a typed Hinglish question with misspellings ("aswganda", "mughe halka bukhar hai") being
 refused or answered "I do not know" (now spell-repaired and routed to the fever flow); ages and diets being accepted as names; emergencies in Tamil and Telugu depending on a translation call; a
 "this season" question returning a generic passage; and "see a doctor" being trimmed away from a remedy answer.
+
+A field test on 8 Dec 2026 (questions typed the way people really type, many of them in romanised Hindi) found more, all
+fixed and covered by `tests/test_final_fixes.py`: "Hello Aacharya please" being refused as out of scope (the name was
+stripped and only "please" was left); "aap kaun ho" and "tum kaise ho" not understood; romanised Hindi ("mughe neend nhi
+aati", "ghutno me akdan rehti h") being read as English and answered in English or refused; a body-type (prakriti)
+profile being returned for a digestion question; a dose question that spelt the drug in Devanagari ("मेटफॉर्मिन कितने
+ग्राम") being turned away as "outside my scope" instead of getting the dose message; and three safety gaps: a knock on the head with vomiting, vision going
+dark with severe dizziness, and "आजकल लगता है सब खत्म कर लूँ, बहुत अकेलापन है" were not treated as warning signs. The
+new rules need a cue next to the phrase, so "खाना सब खत्म कर लूँ" or "spend it all" do not raise an alarm.
 
 ### 3.4 Speed
 
@@ -211,6 +220,35 @@ The adapter is small (86 MB) and the run is repeatable from the notebook. The ra
 `training/runs/2026-11-30_kaggle_eval_results.json` (first scoring) and
 `training/runs/2026-12-07_colab_eval_results_v2_no_penalty.json` (second).
 
+### Third run: adapter A on a leak-free split (Dec 2026, Kaggle T4)
+
+The first two runs shared one weakness: the 83 test questions came from the same pool as the training rows, so
+paraphrases of a test question could sit in training. For the third run the test set was fixed first and the rest was
+built around it:
+
+* **TEST** = the same 83 questions as before (62 answer-from-sources, 6 unrelated passage, 4 no source, 4 warning sign,
+  4 off-topic, 3 refusal), picked out of the original 803 by index.
+* **DEV** = 58 further questions, for choosing settings.
+* **Training pool** = 2,578 rows (at most 3 paraphrases per source passage, 18 cut-off rows dropped, and the 36 rows that
+  were too close to a TEST or DEV question dropped).
+
+Settings: QLoRA 4-bit (nf4), r=16, alpha 32, dropout 0.05 on all seven projection modules, 2 epochs, learning rate 2e-4,
+batch 2 x 8 accumulation, 322 steps, about 36 minutes on one T4. Scoring used greedy decoding with the repetition
+penalty at 1.0 and no n-gram ban, as in the second run.
+
+| | Rules-based score on TEST (83) |
+|---|---|
+| Earlier adapter (second run) | 80 |
+| **Adapter A, first account** | **82** |
+| Adapter A, rerun from scratch on a new account | 81 (answers from sources 61 of 62; "unrelated passage" 5 of 6; the other kinds all correct) |
+
+The one-point difference between the two runs of the same recipe is most likely run-to-run variation on 83 questions
+(a new account and machine, so small numeric differences are possible), and we do not read it as a change in quality.
+We also do not read 82 against 80 as proof that A is better. What this test shows is that the model stays inside the
+format and the sources we gave it. The questions are written from our own corpus, so it does not show that the Ayurveda
+is right, or that the model copes with questions written by someone else. A larger set from outside the team is still
+the missing test.
+
 ## 8. Impact
 
 * **Access:** speaking, not typing; Hindi first; a small device that a
@@ -233,7 +271,7 @@ We have no usage data and make no claims about user outcomes.
 3. **Grounding is lexical** (word overlap), not semantic.
 4. **Tamil and Telugu answers depend on translation quality.**
 5. **Not tested on the real device with the bridge.** Firmware compiles; contract tested from source.
-6. **The fine-tune is not deployed yet** (§7): it scored 80 of 83 on a small held-out set built from our own corpus once the repetition penalty was off; it still has to be merged and served, and tested with questions written by someone else.
+6. **The fine-tune is small and checked only on our own questions** (§7): adapter A scored 82 of 83 (81 of 83 on a rerun) on a set built from our own corpus. It runs next to the base model on the Hugging Face Space and has not been merged. It still has to be tested with questions written by someone else. Warning signs, doses and out-of-scope questions are answered by the rule layer before any model, so they do not depend on this score.
 7. **Wake word not built.**
 8. **Battery:** the enclosure plan mixes an 18650 cell and a 1000 mAh LiPo; this has to be settled before any prototype
    is closed up.
