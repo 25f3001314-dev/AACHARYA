@@ -101,12 +101,19 @@ class Hit:
     score: float
     coverage: float
     anchored: bool = False      # a question word is one of the passage's own keywords or tags (not just a stray word in its text)
+    n_concepts: int = 0         # how many different things the question asks about (a long, specific question has more)
+    off_topic: bool = False     # the passage is about something else (a remedy for another complaint), whatever words it shares
 
 
 def tier_for(best: Optional[Hit], strong: float, minimum: float) -> str:
-    """strong: the passage answers the question; weak: related; none: nothing usable. A passage that only matches by
-    accident (no question word is one of its keywords or tags) is never better than 'none'."""
-    if best is None or not best.anchored:
+    """strong: the passage answers the question; weak: related; none: nothing usable.
+
+    Three ways a passage fails to be a real answer, each seen in the field:
+      not anchored  it only matches by accident: no question word is one of its own keywords or tags
+      off topic     it is advice for a different complaint ("चक्कर" remedy found by a diabetes question)
+      thin          it shares only a little of what was asked: related information, never a confident answer
+    """
+    if best is None or not best.anchored or best.off_topic:
         return "none"
     if best.coverage >= strong:
         return "strong"
@@ -214,7 +221,7 @@ class BM25Index:
             if score > 0:
                 present = set(canon_for(t) or t for t in tf)
                 hits.append(Hit(self.passages[i], score, sum(weight[c] for c in concepts & present) / total_w,
-                                anchored=bool(concepts & self.handles[i])))
+                                anchored=bool(concepts & self.handles[i]), n_concepts=len(concepts)))
         hits.sort(key=lambda h: h.score, reverse=True)
         return hits[:k]
 
@@ -290,19 +297,25 @@ class HybridRetriever:
     def mode(self) -> str:
         return "bm25+ngram+dense" if self.dense else "bm25+ngram"
 
-    def search(self, query: str, k: int = 3, boost_tags=()) -> List[Hit]:
-        """Top-k passages. `boost_tags` (prakriti, season, topic) nudge matching passages up, never in from nowhere."""
+    def search(self, query: str, k: int = 3, boost_tags=(), asked_flows=None) -> List[Hit]:
+        """Top-k passages. `boost_tags` (prakriti, season, topic) nudge matching passages up, never in from nowhere.
+
+        `asked_flows`: the complaints this question is about, as the router reads it. Home-remedy passages belong to one
+        complaint each, so when the set is given, remedies for every other complaint are dropped: a question about
+        diabetes must not be answered with the remedy for dizziness that happens to mention sugar.
+        """
         pool = max(k * 4, 12)
         bm = self.bm25.search(query, k=pool)
         ng = self.ngram.search(query, k=pool)
         if not bm and not ng:
             return []
         top_bm = bm[0].score if bm else 1.0
-        scores, cov, anchor = {}, {}, {}
+        scores, cov, anchor, nc = {}, {}, {}, {}
         for h in bm:
             scores[h.passage.id] = 0.7 * (h.score / top_bm)
             cov[h.passage.id] = h.coverage
             anchor[h.passage.id] = h.anchored
+            nc[h.passage.id] = h.n_concepts
         for h in ng:
             scores[h.passage.id] = scores.get(h.passage.id, 0.0) + 0.3 * h.score
             cov.setdefault(h.passage.id, 0.0)
@@ -327,7 +340,16 @@ class HybridRetriever:
                     # "pitta prakriti": the pure pitta passage, not the vata-pitta or pitta-kapha one
                     scores[pid] -= 0.06 * len((tags & _DOSHAS) ^ asked_doshas)
         ranked = sorted(scores.items(), key=lambda kv: kv[1], reverse=True)[:k]
-        return [Hit(by_id[i], s, cov.get(i, 0.0), anchored=anchor.get(i, False)) for i, s in ranked]
+        hits = [Hit(by_id[i], s, cov.get(i, 0.0), anchored=anchor.get(i, False), n_concepts=nc.get(i, 0),
+                    off_topic=self._off_topic(by_id[i], asked_flows)) for i, s in ranked]
+        return [h for h in hits if not h.off_topic]
+
+    @staticmethod
+    def _off_topic(p: Passage, asked_flows) -> bool:
+        """A home-remedy passage is written for one complaint, named by its first tag ('dizziness', 'cold_cough')."""
+        if asked_flows is None or p.kind != "remedy" or not p.tags:
+            return False
+        return p.tags[0].lower() not in asked_flows
 
     def _asked_tags(self, query: str) -> set:
         concepts = {canon_for(t) or t for t in self.bm25.query_terms(query)}

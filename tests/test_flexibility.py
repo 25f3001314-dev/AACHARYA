@@ -48,7 +48,7 @@ def test_the_name_statement_looks_only_at_its_own_sentence():
 
 
 def yn(answer):
-    return lambda system, user: json.dumps({"answer": answer}) if "yes|no|skip|repeat|other" in system else ""
+    return lambda system, user: json.dumps({"answer": answer}) if "yes|no|skip|stop|repeat|other" in system else ""
 
 
 def test_gemini_reads_an_answer_the_rules_cannot(talk):
@@ -80,3 +80,50 @@ def test_gemini_recognises_small_talk_the_word_lists_miss(talk):
     b = make_brain(llm=FakeLLM(answer=grounded), gemini=FakeGemini(handler))
     r = talk(b, "f8", "ज़रा बताओ तुम्हारी ख़ासियत क्या है")
     assert r.kind == "help"
+
+
+# ---------------------------------------------------------------------------------------------- leaving a flow
+@pytest.mark.parametrize("said", ["छोड़ो।", "इसको रहने दें।", "छोड़ दो यार", "बस रुको"])
+def test_saying_leave_it_stops_the_prakriti_test(talk, said):
+    b = make_brain()
+    talk(b, "f9", "मेरी प्रकृति क्या है?", "हाँ")
+    r = talk(b, "f9", said)
+    assert r.kind == "paused" and b.store.get_session("f9")["mode"] == "idle"
+
+
+def test_a_skipped_question_still_moves_on(talk):
+    b = make_brain()
+    talk(b, "f10", "मेरी प्रकृति क्या है?", "हाँ")
+    i = b.store.get_session("f10")["ptest"]["i"]
+    r = talk(b, "f10", "पता नहीं।")
+    assert r.kind == "ptest_q" and b.store.get_session("f10")["ptest"]["i"] == i + 1
+
+
+def test_the_hint_no_longer_offers_a_word_that_means_stop(talk):
+    b = make_brain()
+    talk(b, "f11", "मेरी प्रकृति क्या है?", "हाँ")
+    r = talk(b, "f11", "हम्म पता नहीं क्या कहूँ शायद कभी कभी ऐसा लगता है")
+    assert "'छोड़ो'" not in r.text
+
+
+def test_gemini_lets_a_real_question_asked_mid_test_be_answered(talk):
+    def handler(system, user):
+        if "kind" in system and "JSON" in system:
+            return json.dumps({"on_topic": True, "kind": "health", "question": "सर्दियों में क्या खाना चाहिए"}, ensure_ascii=False)
+        if "yes|no|skip|stop|repeat|other" in system:
+            return json.dumps({"answer": "other"})
+        return ""
+    b = make_brain(llm=FakeLLM(answer=grounded), gemini=FakeGemini(handler))
+    talk(b, "f12", "मेरी प्रकृति क्या है?", "हाँ")
+    r = talk(b, "f12", "अच्छा ये बताइए इस मौसम में क्या खाना ठीक रहेगा")
+    assert r.kind in ("answer", "answer_weak") and r.citations
+    assert any(s["agent"] == "router" and s["step"] == "interrupt" for s in r.trace)
+
+
+def test_a_mumbled_answer_mid_test_is_not_turned_into_a_question(talk):
+    g = FakeGemini(yn("yes"))
+    b = make_brain(llm=FakeLLM(answer=grounded), gemini=g)
+    talk(b, "f13", "मेरी प्रकृति क्या है?", "हाँ")
+    i = b.store.get_session("f13")["ptest"]["i"]
+    r = talk(b, "f13", "हाँ जी शायद")
+    assert r.kind == "ptest_q" and b.store.get_session("f13")["ptest"]["i"] == i + 1

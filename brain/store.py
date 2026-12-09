@@ -26,6 +26,7 @@ class Store:
                 CREATE TABLE IF NOT EXISTS translations (key TEXT PRIMARY KEY, text TEXT);
                 CREATE TABLE IF NOT EXISTS turns (id INTEGER PRIMARY KEY AUTOINCREMENT, device_id TEXT, ts REAL,
                     user_text TEXT, reply_text TEXT, kind TEXT, lang TEXT, trace TEXT);
+                CREATE INDEX IF NOT EXISTS turns_by_device ON turns(device_id, id);
             """)
             self.db.commit()
 
@@ -90,9 +91,13 @@ class Store:
                             (device_id, time.time(), user_text, reply_text, kind, lang,
                              json.dumps(trace, ensure_ascii=False) if self.log_turns else ""))
             if self.history_max > 0:
-                self.db.execute("DELETE FROM turns WHERE device_id=? AND id NOT IN "
-                                "(SELECT id FROM turns WHERE device_id=? ORDER BY id DESC LIMIT ?)",
-                                (device_id, device_id, self.history_max))
+                # Find the newest turn that is past the cap for THIS device and delete everything older. With the
+                # index below this costs a seek, not a scan: an earlier version used "id NOT IN (SELECT ...)", which
+                # read the whole table on every single turn and made the server slower the more people used it.
+                cut = self.db.execute("SELECT id FROM turns WHERE device_id=? ORDER BY id DESC LIMIT 1 OFFSET ?",
+                                      (device_id, self.history_max)).fetchone()
+                if cut:
+                    self.db.execute("DELETE FROM turns WHERE device_id=? AND id<=?", (device_id, cut[0]))
             self.db.commit()
 
     def history(self, device_id, limit=30):

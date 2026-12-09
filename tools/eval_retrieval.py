@@ -17,6 +17,14 @@ from brain.content import Content, load_passages  # noqa: E402
 from brain.retrieval import HybridRetriever, tier_for  # noqa: E402
 
 
+def _flow_matcher(settings, content):
+    """The same reading of "which complaint is this about" that the brain uses, so the measurement matches the product."""
+    from brain.agents.base import Services
+    from brain.agents.router import Router
+    router = Router(Services(settings=settings, content=content, store=None, retriever=None, llm=None, sarvam=None, ptest=None))
+    return lambda q: {f[0] for f in router.flow_hits(q)}
+
+
 def matches(pid: str, expect) -> bool:
     return any(pid == e or (e.endswith("-") and pid.startswith(e)) for e in expect)
 
@@ -26,10 +34,11 @@ def evaluate(settings=None, k=3, veg=False, path="retrieval_eval.json"):
     content = Content(settings.data_dir)
     passages = load_passages(settings, content)
     retriever = HybridRetriever(passages, settings.dense_model or None)
+    flows_of = _flow_matcher(settings, content)
     items = json.load(open(os.path.join(HERE, "..", "tests", path), encoding="utf-8"))["items"]
     rows, rr, h1, h3, n_pos, tier_ok = [], 0.0, 0, 0, 0, 0
     for it in items:
-        hits = retriever.search(it["q"], k=k)
+        hits = retriever.search(it["q"], k=k, asked_flows=flows_of(it["q"]))
         ids = [h.passage.id for h in hits]
         tier = tier_for(hits[0] if hits else None, settings.strong_coverage, settings.min_coverage)
         rank = next((i + 1 for i, pid in enumerate(ids) if matches(pid, it["expect"])), None) if it["expect"] else None

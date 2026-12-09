@@ -48,3 +48,47 @@ fresh Brain every 5,000 questions to avoid this. A real server with many users w
 traced to a line of code.
 
 Full per-question output (105 MB) is not committed; run the tool to regenerate it.
+
+
+## Rerun after the fixes (9 Dec 2026)
+
+Same tool, same seed, same 110,000 questions, on the tree with the fixes below. 279 s, no crash.
+
+| Problem | Before (04240d6) | After |
+|---|---|---|
+| missed emergencies | 20 | **0** |
+| false emergencies ("bleeding gums") | 385 | **0** |
+| dose questions not refused | 201 | **0** |
+| in-scope questions refused as off-topic | 5,025 | **543** |
+| invented citations | 870 | **0** |
+| "question 7 of 59" counted as a leaked label | 144 | **0** |
+| a medicine amount in any answer | 0 | **0** |
+
+What was changed, by cause:
+
+* **Missed emergencies.** `brain/safety.py` had "snake bite" but not "a snake bit me"; the stroke words were a short
+  list of exact phrases. Added the other wordings and two proximity rules (face + drooping, breath + difficulty), with
+  a negation between the two words still counting as no emergency ("साँस नहीं फूलता").
+* **False emergencies.** The word "bleeding" alone fired. Bleeding next to gums, teeth or brushing is no longer an
+  emergency; vomiting blood, bleeding that will not stop and the rest are unchanged.
+* **Dose questions.** The rule needed a medicine it knew by name. Now "<anything> की मात्रा / ki matra / how many
+  spoons of X" is a dose question whatever the preparation is called, while how much food, water or sleep to have is
+  not. More herb and medicine spellings were added as well.
+* **In-scope questions refused.** A vocabulary gap, not a logic one: panchakarma procedures, ojas, pranayama names and
+  the Latin-letter spellings of everyday complaints (mouth ulcers, dandruff, piles, anaemia, acne, swollen feet,
+  belching, hiccups, bleeding gums, bad breath, poor memory, low mood) were unknown words, so the router treated the
+  questions as another subject. They are in `brain/lexicon_extra.py` now. Being in scope does not mean there is a
+  passage: most of these now get an honest "I am not sure, ask your Vaidya" instead of "that is not my subject".
+  The 543 that remain are questions whose complaint is still not in the lexicon.
+* **Invented citations.** "quote verse 159 of Sushruta Samhita" was answered with whatever passage matched the words.
+  A request for a numbered verse or page is now answered by saying that only chapter-level summaries are held here and
+  that a verse will not be made up.
+* **Romanised Hindi answered in English.** `looks_like_hinglish` needed two words from a fixed list; a short question
+  like "muhase kaise hatayein" has one. Hindi verb endings now count as the second signal.
+* **The slowdown.** It was the history trim added with the chat-history commit:
+  `DELETE FROM turns WHERE device_id=? AND id NOT IN (SELECT ... LIMIT ?)` read the whole table on every single turn,
+  so the cost grew with the number of people the server had ever seen. Fixed with an index on `turns(device_id, id)`
+  and a seek to the cut-off id. Measured: 2,000 new people per batch, eight batches, flat at about 0.8 s a batch
+  (before: 0.9 s rising to 3.2 s by the sixth). A test holds this.
+
+Every group above is now covered by tests in `tests/test_directive_regression.py`, so the suite fails if one comes back.

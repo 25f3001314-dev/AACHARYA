@@ -127,7 +127,10 @@ class KnowledgeAgent(Agent):
         if flow_hint:
             boost.append(flow_hint)
         query = self._with_current_season(turn, turn.wtext or turn.text)
-        hits = self.svc.retriever.search(query, k=self.settings.top_k + 3, boost_tags=boost)
+        asked_flows = {f[0] for f in self.svc.router.flow_hits(f"{turn.text} {turn.wtext}")}
+        if flow_hint:
+            asked_flows.add(flow_hint)
+        hits = self.svc.retriever.search(query, k=self.settings.top_k + 3, boost_tags=boost, asked_flows=asked_flows)
         dropped = 0
         if prof.get("diet") == "veg":
             kept = [h for h in hits if "nonveg" not in h.passage.tags and not has_nonveg(h.passage.text_for(wl))]
@@ -138,6 +141,7 @@ class KnowledgeAgent(Agent):
         cov = best.coverage if best else 0.0
         tier = tier_for(best, self.settings.strong_coverage, self.settings.min_coverage)
         info = {"tier": tier, "coverage": round(cov, 2), "anchored": bool(best and best.anchored), "diet_dropped": dropped,
+                "flows": sorted(asked_flows),
                 "hits": [{"id": h.passage.id, "score": round(h.score, 3), "coverage": round(h.coverage, 2)} for h in hits]}
         return hits, tier, info
 
@@ -235,6 +239,9 @@ class KnowledgeAgent(Agent):
         both = f"{turn.text} {turn.wtext}"
         toks = words(both)
         if has_domain_word(toks) or len(expand_query_tokens(toks)) > len(toks):
+            return True
+        low = both.lower()
+        if any(w in low for w in self.svc.router.SOURCE_WORDS):     # "चरक संहिता में क्या कहा है" is our own subject
             return True
         return bool(self.svc.router.flow_hits(both))
 

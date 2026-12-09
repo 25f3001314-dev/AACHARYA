@@ -33,9 +33,18 @@ _HINGLISH = {
 }
 
 
+# Endings that are Hindi verb forms and almost never whole English words: "hatayein", "banaye", "karun", "khayein".
+_HINGLISH_ENDS = ("ayein", "aiye", "ayenge", "ayega", "oge", "unga", "ungi", "enge", "karun", "karoon", "iyega", "wala", "wali",
+                  "ayen", "aaye", "aayi", "aye", "jaiye", "lijiye", "dijiye", "hatao", "bachao", "hun", "hoon", "yein", "aun")
+
+
 def looks_like_hinglish(text: str) -> bool:
     toks = [t for t in re.findall(r"[a-z]+", (text or "").lower())]
-    return len({t for t in toks if t in _HINGLISH}) >= 2
+    marks = {t for t in toks if t in _HINGLISH}
+    # A short romanised question may carry only one word from the list ("muhase kaise hatayein"): the verb ending is
+    # the second signal. Without this the answer came back in English to someone writing Hindi.
+    marks |= {t for t in toks if len(t) >= 5 and t.endswith(_HINGLISH_ENDS)}
+    return len(marks) >= 2
 
 
 def detect_lang(text: str, default: str = "hi") -> str:

@@ -106,8 +106,9 @@ _UNDERSTAND = (
 _ANSWER_KIND = (
     "A voice assistant asked a question and the person answered, maybe in Hindi, English or romanised Hindi, maybe with speech "
     "recognition mistakes. Decide what the answer means: \"yes\" (agrees), \"no\" (refuses or disagrees), \"skip\" (does not know "
-    "or wants to skip), \"repeat\" (asks to hear the question again), or \"other\" (says something else, such as a new question). "
-    "Reply with JSON only: {\"answer\": \"yes|no|skip|repeat|other\"}"
+    "or wants to skip this one question), \"stop\" (wants to stop, cancel or leave the whole thing: 'leave it', 'enough', 'forget it'), "
+    "\"repeat\" (asks to hear the question again), or \"other\" (says something else, such as a new question). "
+    "Reply with JSON only: {\"answer\": \"yes|no|skip|stop|repeat|other\"}"
 )
 _FALLBACK = (
     "You are Aacharya, an Ayurveda assistant. Answer ONLY from the numbered sources given; do not add anything that is not in "
@@ -185,7 +186,7 @@ class Enhancer:
             a = json.loads(_FENCE.sub("", raw or "").strip()).get("answer")
         except Exception:  # noqa: BLE001
             a = None
-        a = a if a in ("yes", "no", "skip", "repeat") else None
+        a = a if a in ("yes", "no", "skip", "stop", "repeat") else None
         turn.log("gemini", "answer_kind", answer=a or "other", scrubbed=n1 + n2, ms=int((time.perf_counter() - t0) * 1000))
         return a
 

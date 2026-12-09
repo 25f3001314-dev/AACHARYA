@@ -57,6 +57,12 @@ class ProfileAgent(Agent):
         turn.log(self.name, "resume", mode=p["mode"])
         if p["mode"] == "ptest":
             return self.ptest_ask(turn, intro=ph("pt_resume", self._wl(turn)))
+        if p["mode"] == "symptom":
+            self.svc.symptom.reask(turn)
+            turn.reply = ph("sx_resume", self._wl(turn)) + " " + turn.reply
+            return
+        if p["mode"] == "yoga":
+            return self.svc.yoga.reask(turn)
         return self.onboarding_ask(turn)
 
     # ------------------------------------------------------------------ greeting
@@ -175,8 +181,14 @@ class ProfileAgent(Agent):
             parts.append(ph("pt_almost", wl))
         if self.svc.ptest.groups[gid].sensitive:
             parts.append(ph("pt_private", wl))
-        parts.append(ph("pt_q", wl, i=i + 1, q=self.svc.ptest.question(gid, wl)))
+        parts.append(ph("pt_q", wl, i=i + 1, n=n, q=self.svc.ptest.question(gid, wl)))
         turn.say(" ".join(p for p in parts if p), kind="ptest_q", next="listen")
+
+    def ptest_progress(self, turn: Turn):
+        """"कितने सवाल बाकी हैं?" in the middle of the test: say how many are left and ask the same question again."""
+        pt = turn.session["ptest"]
+        left = max(0, len(pt["order"]) - pt["i"])
+        self.ptest_ask(turn, intro=ph("pt_left", self._wl(turn), n=left))
 
     def ptest_step(self, turn: Turn):
         pt = turn.session["ptest"]

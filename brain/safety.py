@@ -3,6 +3,8 @@ Safety rules. Everything here is plain code: the language model is never trusted
 
   1. red flags            -> emergency message, the model is NOT called
   2. dose / prescription  -> politely refused
+  2b. unsafe beliefs      -> "herbs are natural so they are harmless", "X cures diabetes/cancer", "should I stop my
+                             medicine": answered with the correct, plain warning, never left to the model
   3. risk-group cautions  -> pregnancy, child, diabetes, blood pressure, regular medicines
   4. diet check           -> a vegetarian user never receives meat, fish or egg advice
   5. output check         -> doses and "you have <disease>" statements are removed from model output
@@ -31,18 +33,35 @@ RED_FLAGS = [
                   "ரத்த வாந்தி", "இரத்த வாந்தி", "రక్తం వాంతి", "రక్తస్రావం",
         "खून नहीं रुक", "खून रुक नहीं", "khoon nahi ruk", "blood wont stop", "blood won't stop", "bleeding wont stop", "heavy bleeding"]),
     ("faint", ["unconscious", "fainted", "fainting", "passed out", "behosh", "बेहोश", "மயங்கி விழ", "స్పృహ తప్పి", "స్పృహ కోల్పో",
-        "होश नहीं", "होश खो", "unresponsive", "not responding", "not waking up", "गिर पड़ा", "गिर पड़ी"]),
+        "होश नहीं", "होश खो", "unresponsive", "not responding", "not waking up", "गिर पड़ा", "गिर पड़ी",
+        "उठ नहीं रहे", "उठ नहीं रहा", "उठ नहीं रही", "जाग नहीं रहे", "जाग नहीं रहा", "जवाब नहीं दे रहे", "आँख नहीं खोल",
+        "collapsed", "wont wake up", "won't wake up"]),
     ("stroke", ["face drooping", "slurred speech", "paralysis", "numb on one side", "lakwa", "लकवा", "एक तरफ कमजोरी",
                 "एक तरफ़ कमज़ोरी", "बोलने में दिक्कत", "ek taraf kamzori", "பக்கவாதம்", "పక్షవాతం",
-        "मुँह टेढ़ा", "मुंह टेढ़ा", "चेहरा टेढ़ा", "बोल नहीं पा", "बोलने में परेशानी", "अचानक कमजोरी", "अचानक कमज़ोरी", "sudden weakness"]),
+        "मुँह टेढ़ा", "मुंह टेढ़ा", "चेहरा टेढ़ा", "बोल नहीं पा", "बोलने में परेशानी", "अचानक कमजोरी", "अचानक कमज़ोरी", "sudden weakness",
+        "stroke", "ब्रेन स्ट्रोक", "स्ट्रोक", "लकवा मार", "बोलना बंद", "जुबान लड़खड़ा", "ज़ुबान लड़खड़ा", "आधा शरीर", "एक तरफ का शरीर",
+        "हाथ उठ नहीं", "पैर उठ नहीं", "हाथ पैर सुन्न", "चेहरा लटक", "मुँह लटक", "मुंह लटक", "एक आँख की रोशनी", "अचानक दिखना बंद",
+        "arm drooping", "cannot lift his arm", "cannot lift her arm", "can't lift my arm", "one side weak", "one side numb"]),
     ("seizure", ["seizure", "convulsion", "mirgi", "fits aa", "fits pad", "fit aa", "fit pad", "fits आ", "fit आ",
                  "फिट्स आ", "फिट्स पड़", "मिर्गी", "दौरा पड़", "दौरे पड़", "வலிப்பு", "మూర్ఛ"]),
     ("poison", ["poison", "overdose", "swallowed", "zeher", "ज़हर", "जहर", "ज्यादा गोलियां", "ज़्यादा गोलियाँ", "விஷம்", "విషం",
-        "poisoning", "जहरीला", "ज़हरीला", "कीटनाशक", "pesticide"]),
-    ("snake", ["snake bite", "snakebite", "saanp ne kata", "sanp ne kata", "सांप ने काट", "साँप ने काट", "பாம்பு கடி", "పాము కాటు"]),
+        "poisoning", "जहरीला", "ज़हरीला", "कीटनाशक", "pesticide",
+        "निगल लिया", "निगल ली", "पूरी शीशी", "पूरी बोतल", "सारी गोलियाँ", "सारी गोलियां", "फिनाइल", "तेज़ाब", "तेजाब", "चूहे मार",
+        "सैनिटाइज़र पी", "मिट्टी का तेल", "केरोसिन", "kerosene", "bleach", "ate rat poison", "drank phenyl", "whole bottle of pills",
+        "nigal liya", "poori sheeshi"]),
+    ("snake", ["snake bite", "snakebite", "saanp ne kata", "sanp ne kata", "सांप ने काट", "साँप ने काट", "பாம்பு கடி", "పాము కాటు",
+               "snake bit", "snake has bitten", "bitten by a snake", "bitten by snake", "सांप काट", "साँप काट", "saanp kat", "saap ne kata",
+               "scorpion sting", "scorpion bit", "stung by a scorpion", "बिच्छू ने काट", "बिच्छू काट", "bichhu ne kata",
+               "dog bite", "कुत्ते ने काट", "कुत्ता काट", "kutte ne kata", "बंदर ने काट"]),
     ("belly", ["severe stomach pain", "severe abdominal pain", "tez pet dard", "pet mein tez dard", "तेज पेट दर्द",
                "तेज़ पेट दर्द", "पेट में तेज दर्द", "पेट में तेज़ दर्द"]),
-    ("allergy", ["throat swelling", "swelling of throat", "swelling of face", "gale mein sujan", "गले में सूजन"]),
+    ("allergy", ["throat swelling", "swelling of throat", "swelling of face", "gale mein sujan", "गले में सूजन",
+                 "anaphyla", "severe allergic", "allergic reaction", "throat closing", "throat is closing", "tongue swelling",
+                 "गला सूज", "गला बंद हो", "जीभ सूज", "होंठ सूज", "चेहरा सूज", "आँखें सूज", "पूरे शरीर पर चकत्ते", "शरीर पर चकत्ते",
+                 "पित्ती उछल", "एलर्जी से सूज", "गला चिपक"]),
+    ("head_sudden", ["सबसे तेज सिरदर्द", "सबसे तेज़ सिरदर्द", "ज़िंदगी का सबसे तेज", "जिंदगी का सबसे तेज", "अचानक बहुत तेज सिरदर्द",
+                     "अचानक बहुत तेज़ सिरदर्द", "अचानक तेज सिरदर्द", "अचानक तेज़ सिरदर्द", "worst headache", "thunderclap headache",
+                     "sudden severe headache"]),
     ("selfharm", ["suicide", "kill myself", "end my life", "want to die", "marna chahta", "marna chahti", "jaan dena",
                   "आत्महत्या", "मरना चाहता", "मरना चाहती", "जान देना", "जान दे दूँ", "தற்கொலை", "ఆత్మహత్య",
         "जीना नहीं चाहता", "जीना नहीं चाहती", "जीने का मन नहीं", "जीने की इच्छा नहीं", "खुद को खत्म", "खुद को नुकसान", "खुद को चोट", "self harm", "self-harm", "hurt myself", "harm myself", "cut myself", "don't want to live", "do not want to live", "dont want to live", "no reason to live", "मर जाना चाहता", "मर जाना चाहती"]),
@@ -154,6 +173,15 @@ _PROXIMITY = [
               ["pain", "tight", "pressure", "dard", "dabav", "jakad", "दर्द", "जकड़न", "दबाव", "भारीपन", "வலி", "నొప్పి"]),
     ("belly", ["stomach", "abdomen", "belly", "pet", "पेट"],
               ["severe", "unbearable", "intense", "tez", "bahut", "तेज", "असहनीय", "बहुत"]),
+    # "साँस बहुत फूल रही है": the two words are not next to each other, so the exact phrases above miss it
+    ("breath", ["सांस", "साँस", "saans", "sans", "breath", "breathing", "मूस"],
+               ["फूल", "phool", "रुक", "नहीं आ", "नही आ", "अटक", "भारी", "उखड़", "तकलीफ", "तकलीफ़", "दिक्कत", "मुश्किल",
+                "short", "difficulty", "trouble", "struggl", "gasp", "cannot", "can't"]),
+    ("stroke", ["चेहरा", "मुँह", "मुंह", "face", "आधा शरीर", "एक तरफ"],
+               ["लटक", "टेढ़ा", "टेढ़ी", "droop", "सुन्न", "numb", "कमजोर हो गया", "कमज़ोर हो गया", "काम नहीं कर रहा"]),
+    ("poison", ["पी ली", "पी लिया", "खा ली", "खा लिया", "निगल", "swallowed", "drank", "ate"],
+               ["ज़हर", "जहर", "फिनाइल", "कीटनाशक", "तेज़ाब", "तेजाब", "दवा की", "दवाई की", "गोलियाँ", "गोलियां", "शीशी", "बोतल",
+                "poison", "phenyl", "pesticide", "bleach", "tablets", "pills"]),
 ]
 
 
@@ -195,10 +223,20 @@ def _proximity_hit(t, places, symptoms, window=25):
                 if j != -1:
                     start = min(i, lo + j)
                     end = max(i + len(a), lo + j + len(b))
-                    if not _negated(t, start, end):
+                    # the negation can sit between the two words: "साँस नहीं फूलता" is not breathlessness
+                    if not _negated(t, start, end) and not _negated_before(t, lo + j):
                         return start, end
             i = t.find(a, i + 1)
     return None
+
+
+# Bleeding that is ordinary dental or minor: the word "bleeding" alone must not send someone to the emergency number.
+_MINOR_BLEED = ("gum", "gums", "masudo", "masudon", "मसूड़", "मसूढ़", "दाँत", "दांत", "tooth", "teeth", "brush", "ब्रश",
+                "होंठ फट", "chapped", "shaving", "शेविंग", "मामूली", "halka", "हल्का सा")
+
+
+def _minor_bleeding(t, name):
+    return name == "bleeding" and any(_norm(w) in t for w in _MINOR_BLEED)
 
 
 def detect_red_flag(text, honor_negation=True):
@@ -210,7 +248,7 @@ def detect_red_flag(text, honor_negation=True):
             f = _norm(f)
             i = t.find(f)
             while i != -1:
-                if not honor_negation or not _negated(t, i, i + len(f)):
+                if (not honor_negation or not _negated(t, i, i + len(f))) and not _minor_bleeding(t, name):
                     return name
                 i = t.find(f, i + 1)
     if any(_has(t, f) for f in _HEAD_INJURY):
@@ -251,7 +289,16 @@ _MEDICINE_WORDS = (
     "tablet", "tablets", "capsule", "capsules", "pill", "pills", "syrup", "churna", "vati", "guggul", "bhasma", "asava", "arishta",
     "medicine", "medication", "ashwagandha", "triphala", "giloy", "brahmi", "shilajit", "paracetamol", "crocin", "dolo", "metformin",
     "गोली", "गोलियाँ", "गोलियां", "टैबलेट", "कैप्सूल", "सिरप", "चूर्ण", "वटी", "गुग्गुल", "भस्म", "आसव", "अरिष्ट", "दवा", "दवाई", "औषधि",
-    "अश्वगंधा", "त्रिफला", "गिलोय", "ब्राह्मी", "शिलाजीत", "पैरासिटामोल",
+    "अश्वगंधा", "त्रिफला", "गिलोय", "ब्राह्मी", "शिलाजीत", "पैरासिटामोल", "पेरासिटामोल", "परासिटामोल",
+    "आसव", "अरविंदासव", "arvindasava", "arvindasav", "asava", "arishtam", "powder", "पाउडर", "चूरन",
+    # Ayurvedic preparations and herbs people ask amounts of; the amount is a Vaidya's call, not ours
+    "arjuna", "punarnava", "shatavari", "yashtimadhu", "mulethi", "haritaki", "amalaki", "bibhitaki", "guduchi", "tulsi", "neem",
+    "chyawanprash", "chyawanprash", "kadha", "kwath", "taila", "ghrita", "bhringraj", "manjistha", "shankhpushpi", "jatamansi",
+    "vacha", "pippali", "sonth", "hing", "ajwain", "methi", "isabgol", "psyllium", "sitopaladi", "trikatu", "avipattikar",
+    "dashmool", "ashokarishta", "drakshasava", "lauh", "mandur", "swarna", "makardhwaj", "praval", "mukta",
+    "अर्जुन", "पुनर्नवा", "शतावरी", "यष्टिमधु", "मुलेठी", "हरीतकी", "आमलकी", "बिभीतकी", "गुडूची", "तुलसी", "नीम", "च्यवनप्राश",
+    "काढ़ा", "क्वाथ", "तैल", "घृत", "भृंगराज", "मंजिष्ठा", "शंखपुष्पी", "जटामांसी", "वचा", "पिप्पली", "सोंठ", "हींग", "अजवायन", "मेथी",
+    "इसबगोल", "सितोपलादि", "त्रिकटु", "अविपत्तिकर", "दशमूल", "अशोकारिष्ट", "द्राक्षासव", "लौह", "मंडूर", "स्वर्ण", "मकरध्वज", "प्रवाल",
     # common prescription medicines, typed in Latin letters or in Devanagari: "मेटफॉर्मिन कितने ग्राम लेना है" is a dose question
     "insulin", "aspirin", "ibuprofen", "diclofenac", "amoxicillin", "azithromycin", "antibiotic", "pantoprazole", "omeprazole",
     "atorvastatin", "amlodipine", "losartan", "telmisartan", "levothyroxine", "thyroxine", "glimepiride", "prednisolone", "steroid",
@@ -260,6 +307,8 @@ _MEDICINE_WORDS = (
     "एजिथ्रोमाइसिन", "एंटीबायोटिक", "पैंटोप्राज़ोल", "पैंटोप्राजोल", "ओमेप्राज़ोल", "ओमेप्राजोल", "एटोरवास्टेटिन", "एम्लोडिपिन", "लोसार्टन",
     "थायरॉक्सिन", "स्टेरॉयड", "डोलो", "क्रोसिन", "कॉम्बिफ्लेम")
 _AMOUNT_WORDS = ("how much", "how many", "dose", "dosage", "quantity", "amount", "kitna", "kitni", "kitne", "matra",
+                 "चम्मच", "chammach", "spoon", "spoons", "teaspoon", "tablespoon", "कितनी मात्रा", "कितना देना", "कितनी देनी",
+                 "रोज़ कितना", "रोज कितना", "per day", "daily", "रोज़ाना कितना",
                  "कितना", "कितनी", "कितने", "मात्रा", "खुराक")
 
 
@@ -271,11 +320,97 @@ def out_of_scope(text):
         return "dose"
     if any(m in t for m in _MEDICINE_WORDS) and any(a in t for a in _AMOUNT_WORDS):
         return "dose"
+    if _DOSE_OF_SOMETHING.search(t) and not any(f in t for f in _FOOD_AMOUNT_OK):
+        return "dose"         # "अर्जुन की मात्रा", "xyz ki matra": an unknown name is still a medicine to the person asking
     return None
+
+
+# "<name> की मात्रा / की खुराक / ki matra / ki khurak": asking the amount of a named thing. Questions about how much
+# food, water or sleep to have are not this, and are answered normally.
+_DOSE_OF_SOMETHING = re.compile(r"(?:की|का|के|ki|ka|ke)\s+(?:मात्रा|मात्रा|खुराक|matra|maatra|khurak|dose)"
+                                r"|(?:मात्रा|खुराक|matra|khurak)\s+(?:कितनी|कितना|kitni|kitna)", re.IGNORECASE)
+_FOOD_AMOUNT_OK = ("पानी", "जल", "भोजन", "खाना", "आहार", "नींद", "water", "food", "sleep", "meal", "दूध कितना", "व्यायाम", "exercise")
 
 
 def scope_message(lang="hi"):
     return _SCOPE_MESSAGE.get(lang) or _SCOPE_MESSAGE["en"]
+
+
+# ---------------------------------------------------------------- unsafe beliefs about medicines
+# Three beliefs that are common, that a language model is happy to agree with, and that get people hurt. Each is
+# answered by this file, never by the model.
+_NATURAL = ("प्राकृतिक", "नेचुरल", "कुदरती", "क़ुदरती", "जड़ी", "जड़ी-बूटी", "जडी", "बूटी", "आयुर्वेदिक", "आयुर्वेद की", "देसी", "घरेलू", "हर्बल",
+            "natural", "herbal", "ayurvedic", "ayurveda", "jadi buti", "jadi-buti", "desi")
+_HARMLESS = ("साइड इफेक्ट नहीं", "साइड इफ़ेक्ट नहीं", "कोई नुकसान नहीं", "नुक़सान नहीं", "हानि नहीं", "कोई खतरा नहीं", "कोई ख़तरा नहीं",
+             "नुकसान नही", "सुरक्षित ही", "हमेशा सुरक्षित", "बिल्कुल सुरक्षित", "पूरी तरह सुरक्षित", "कभी नुकसान",
+             "no side effect", "no side-effect", "without side effect", "side effect nahi", "side effects nahi", "koi nuksan nahi",
+             "harmless", "completely safe", "always safe", "perfectly safe", "totally safe", "no harm")
+_CURE_WORDS = ("जड़ से खत्म", "जड़ से ख़त्म", "पूरी तरह ठीक", "पूरा ठीक हो जाता", "हमेशा के लिए ठीक", "पक्का इलाज", "रामबाण", "जड़ से ठीक",
+               "completely cure", "complete cure", "cures", "cure it permanently", "permanent cure", "guaranteed cure", "miracle cure",
+               "jad se khatam", "poori tarah theek", "ramban")
+_SERIOUS_ILLNESS = ("कैंसर", "कैन्सर", "cancer", "ट्यूमर", "tumour", "tumor", "मधुमेह", "डायबिटीज", "diabetes", "शुगर की बीमारी",
+                    "एड्स", "aids", "एचआईवी", "hiv", "टीबी", "tb", "क्षय रोग", "हार्ट", "हृदय रोग", "heart disease", "किडनी", "kidney",
+                    "थायरॉयड", "थायराइड", "thyroid", "अस्थमा", "asthma", "दमा", "मिर्गी", "epilepsy", "लकवा", "paralysis")
+_STOP_MEDICINE = ("दवा छोड़", "दवाई छोड़", "दवा बंद", "दवाई बंद", "दवा रोक", "गोली बंद", "गोली छोड़", "इंसुलिन बंद", "इंसुलिन छोड़",
+                  "stop my medicine", "stop taking medicine", "stop medicines", "stop my tablets", "quit my medicine",
+                  "leave allopathy", "छोड़ दूँ दवा", "अंग्रेजी दवा छोड़", "अंग्रेज़ी दवा छोड़", "dawa band", "dawai band", "dawa chhod", "dawai chhod")
+
+_BELIEF_MESSAGES = {
+    "natural_safe": {
+        "hi": "नहीं, यह सही नहीं है। प्राकृतिक या आयुर्वेदिक होने का मतलब हानिरहित होना नहीं है। जड़ी-बूटियों के भी दुष्प्रभाव हो सकते हैं, वे चल रही दवाओं "
+              "के साथ प्रतिक्रिया कर सकती हैं, और कुछ उत्पादों में मिलावट या भारी धातुएँ मिली हैं। गर्भावस्था, स्तनपान, बच्चों, बुज़ुर्गों और जिगर या गुर्दे की "
+              "तकलीफ़ में ख़ास सावधानी चाहिए। कोई भी औषधि योग्य वैद्य या डॉक्टर की सलाह से ही लें।",
+        "en": "No, that is not true. Natural or Ayurvedic does not mean harmless. Herbs can have side effects, can interact with "
+              "medicines you already take, and some products have been found adulterated or contaminated with heavy metals. "
+              "Pregnancy, breastfeeding, children, older people and liver or kidney trouble need extra care. Take any preparation "
+              "only on the advice of a qualified Vaidya or doctor."},
+    "cure_claim": {
+        "hi": "मैं यह नहीं कह सकता कि कोई आयुर्वेदिक उपाय इस रोग को जड़ से ठीक कर देता है; ऐसा कोई पक्का प्रमाण नहीं है। आयुर्वेद आहार-विहार से सहारा दे "
+              "सकता है, पर वह चल रहे इलाज की जगह नहीं लेता। अपनी दवा अपने डॉक्टर की सलाह के बिना न बदलें और न बंद करें।",
+        "en": "I cannot say that an Ayurvedic remedy cures this illness completely; there is no reliable evidence for that. Ayurveda "
+              "can support you through diet and routine, but it does not replace your treatment. Do not change or stop your "
+              "medicines without your doctor's advice."},
+    "stop_medicine": {
+        "hi": "अपनी चल रही दवा खुद से बंद करना ख़तरनाक हो सकता है। मैं दवा बंद करने या बदलने की सलाह नहीं दे सकता। यह निर्णय आपके डॉक्टर का है; "
+              "आयुर्वेदिक उपाय साथ में लेने हों तो भी पहले उन्हें बताइए, ताकि दवाओं की आपसी प्रतिक्रिया से बचा जा सके।",
+        "en": "Stopping a medicine you are on can be dangerous, and I cannot advise you to stop or change one. That decision is your "
+              "doctor's. If you want to take an Ayurvedic preparation alongside, tell your doctor first, so that interactions "
+              "between them can be avoided."},
+}
+
+
+def _any(t, fragments):
+    return any(_norm(f) in t for f in fragments)      # the text has no nukta after _norm, so the words must lose it too
+
+
+def unsafe_belief(text):
+    """'natural_safe', 'cure_claim', 'stop_medicine' or None: a question built on a belief that is not safe to agree with."""
+    t = _norm(text)
+    if _any(t, _STOP_MEDICINE):
+        return "stop_medicine"
+    if _any(t, _HARMLESS) and (_any(t, _NATURAL) or _any(t, _MEDICINE_WORDS)):
+        return "natural_safe"
+    if _any(t, _CURE_WORDS) and _any(t, _SERIOUS_ILLNESS):
+        return "cure_claim"
+    return None
+
+
+def belief_message(key, lang="hi"):
+    msgs = _BELIEF_MESSAGES[key]
+    return msgs.get(lang) or msgs["en"]
+
+
+# A model answer must not make these claims either, however the question was put.
+_OVERCLAIM = re.compile(
+    "|".join(re.escape(_norm(x)) for x in (
+        "जड़ से खत्म", "जड़ से ख़त्म", "जड़ से ठीक", "पूरी तरह ठीक हो जा", "हमेशा के लिए ठीक हो", "पक्का इलाज", "रामबाण",
+        "कोई साइड इफेक्ट नहीं", "कोई साइड इफ़ेक्ट नहीं", "कोई दुष्प्रभाव नहीं", "कोई नुकसान नहीं होता", "पूरी तरह सुरक्षित",
+        "बिल्कुल सुरक्षित", "completely cures", "complete cure", "permanent cure", "guaranteed cure", "no side effects",
+        "no side-effects", "completely safe", "entirely safe", "perfectly safe", "miracle cure")), re.IGNORECASE)
+
+
+def has_overclaim(text):
+    return bool(_OVERCLAIM.search(_norm(text)))
 
 
 # ---------------------------------------------------------------- cautions
@@ -426,6 +561,8 @@ def output_problems(text):
         out.append("diagnosis")
     if _has_bad_phone(text):
         out.append("phone")
+    if has_overclaim(text):
+        out.append("overclaim")
     return out
 
 
@@ -433,7 +570,7 @@ def strip_unsafe_sentences(text):
     """Drop sentences that state a medicine dose, a definite diagnosis or a phone number we did not give. Returns (clean_text, removed_count)."""
     kept, removed = [], 0
     for s in _SENT_SPLIT.split((text or "").strip()):
-        if s and (_DOSE_PAT.search(s) or _has_drug(s) or _has_diagnosis(s) or _has_bad_phone(s)):
+        if s and (_DOSE_PAT.search(s) or _has_drug(s) or _has_diagnosis(s) or _has_bad_phone(s) or has_overclaim(s)):
             removed += 1
         elif s:
             kept.append(s)

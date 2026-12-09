@@ -262,6 +262,33 @@ the missing test.
 
 We have no usage data and make no claims about user outcomes.
 
+## 8b. Field test of 8-9 December 2026, and what it changed
+
+Two sessions with the web demo, by someone other than the author, produced a list of real failures. Each was traced to
+a cause in the code and fixed there, not in the wording of a prompt. Measured again afterwards: 734 automated tests,
+retrieval tier accuracy 0.98 on the tuning set and 0.94 on the held-out set (both up).
+
+| What went wrong | Why | What was changed |
+|---|---|---|
+| "नहीं।" spoken aloud was not understood, so the prakriti test asked the same question again and again | the danda (।) counted as a letter, so "नहीं।" was a different word from "नहीं" | the danda is turned into a full stop in `clean_user_text` (`brain/textutil.py`) |
+| "छोड़ो" skipped one question instead of stopping the test, and the hint itself suggested that word | "छोड़ो" was in the skip list | "छोड़ो", "रहने दो", "बस" stop the test; "पता नहीं" and "आगे" skip one question; the hint says so (`brain/nlu.py`, `brain/phrases.py`) |
+| A question about diabetes was answered with the home remedy for dizziness | the remedy's text mentions sugar, which was enough to match | a remedy belongs to one complaint: unless the router reads the question as being about that complaint, the remedy is dropped (`HybridRetriever.search(asked_flows=...)`) |
+| A new question in the middle of a symptom check was ignored | `classify(expecting_answer=True)` returned "unknown" for anything that was not a yes/no | a clear question (a question word plus a subject we know) interrupts the check; the half-finished check is kept and "जारी रखो" picks it up (`Router._new_question`, `Brain._leave_flow`, `ProfileAgent.resume`) |
+| "आयुर्वेदिक दवा प्राकृतिक है, इसलिए नुकसान नहीं करती?" was not contradicted | nothing in the code knew the claim was false | three unsafe beliefs (natural = harmless, "cures" a serious illness, stopping a prescribed medicine) are answered by `brain/safety.py` itself; the model is never consulted, and the same claims are stripped from model output (`has_overclaim`) |
+| Stroke, severe allergy, poisoning and sudden worst-ever headache were not always emergencies | the phrase lists were narrower than real speech | wider lists plus two proximity rules; a negation between the words ("साँस नहीं फूलता") still counts as no emergency |
+| A request for a research paper or DOI fell through to a generic refusal | there was no such intent | an honest answer: no research database here, with PubMed and the AYUSH Research Portal named. Nothing is invented |
+| "नमस्ते, मेरा नाम सुनीता है। आप क्या बता सकती हैं?" was refused as out of scope | the name statement swallowed the question | the name is taken from its own sentence; "what can you tell me" and "can you hear me" are recognised |
+| Two questions in one message got one answer | there was no splitting | `split_questions` splits only when both halves really are questions; each is answered with its own sources |
+| The prakriti test gave no sense of how long it was | the prompt had no total | "सवाल 7/59", and "कितने सवाल बाकी हैं?" is answered mid-test |
+
+Gemini (optional) was added in the same week and is deliberately kept away from the content of answers: it reads a
+reply the rules cannot ("चलो देखते हैं"), recognises a follow-up or a new question mid-flow, stands in when the
+AyurParam Space is unreachable (from the same retrieved sources, through the same verifier), and rewords an answer the
+model already gave. A rewording is spoken only if every number, every negation and every doctor/112 warning survives
+and nothing is added; otherwise the model's own answer is spoken. Names, phone numbers and addresses are removed before
+anything is sent, and nothing at all is sent while the person is giving their name, age or place (`brain/privacy.py`,
+`brain/enhance.py`, `brain/gemini.py`).
+
 ## 9. Limits (please read)
 
 1. **Not clinically validated.** The corpus (106 passages) is chapter-level summaries we wrote, with chapter-level
@@ -275,7 +302,14 @@ We have no usage data and make no claims about user outcomes.
 7. **Wake word not built.**
 8. **Battery:** the enclosure plan mixes an 18650 cell and a 1000 mAh LiPo; this has to be settled before any prototype
    is closed up.
-9. Aacharya is **not a medical device** and says so.
+9. **The question "does this answer the question?" is still lexical.** A passage that shares the question's words can be
+   related rather than an answer ("पित्त वालों को गरम पानी?" brings the pitta body-type passage). It is then offered as
+   related information, with that said plainly, but a reader in a hurry may not notice the difference.
+10. **Gemini's judgement is not verified.** When it reads an unclear yes/no or decides that a message is a new question,
+   nothing checks that reading. The damage it can do is bounded (it cannot change an answer's content, add a dose or
+   bypass the safety rules), but it can take a conversation down the wrong path. Switch it off with
+   `AACHARYA_GEMINI_ROLES=` if that matters more than the flexibility.
+11. Aacharya is **not a medical device** and says so.
 
 ## 10. Next steps
 

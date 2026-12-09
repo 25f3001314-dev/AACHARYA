@@ -8,7 +8,7 @@ YESNO = {
     "हाँ": "yes", "हां जी": "yes", "जी हाँ": "yes", "yes": "yes", "haan": "yes", "बिल्कुल": "yes", "ठीक है": "yes", "है": "yes",
     "होता है": "yes", "कभी कभी होता है": "yes", "नहीं": "no", "नहीं नहीं": "no", "जी नहीं": "no", "no": "no", "nahi": "no",
     "बिल्कुल नहीं": "no", "नहीं होता": "no", "हाँ मुझे पिछले तीन दिन से बुखार है": "yes", "नहीं मुझे ऐसा कुछ नहीं लगता": "no",
-    "हाँ नींद नहीं आती": "yes", "हाँ नहीं": None, "मुझे नहीं पता": "skip", "पता नहीं": "skip", "छोड़ो": "skip", "बाद में": "stop",
+    "हाँ नींद नहीं आती": "yes", "हाँ नहीं": None, "मुझे नहीं पता": "skip", "पता नहीं": "skip", "छोड़ो": "stop", "इसको रहने दें": "stop", "आगे": "skip", "बाद में": "stop",
     "रुको": "stop", "stop": "stop", "बस": "stop", "फिर से बोलो": "repeat", "दोबारा": "repeat", "क्या": "repeat",
     "क्या कहा": "repeat", "kya": "repeat", "repeat please": "repeat",
     # a new question or a statement is NOT an answer, even though it contains क्या / है / ठीक / न

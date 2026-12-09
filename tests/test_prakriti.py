@@ -87,6 +87,6 @@ def test_whole_test_through_the_conversation_saves_the_result(talk):
 def test_skipping_everything_ends_without_a_wrong_label(talk):
     b = make_brain()
     onboard(b, talk, "pt2")
-    r = answer_ptest(b, "pt2", "छोड़ो")
+    r = answer_ptest(b, "pt2", "पता नहीं")
     assert r.kind == "ptest_result"
     assert not b.get_profile("pt2").get("prakriti")

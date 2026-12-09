@@ -79,3 +79,55 @@ for _k, _v in {
     "appetite": ["bhookh", "bhukh", "भूख", "hunger", "appetite", "aruchi", "अरुचि"],
 }.items():
     EXTRA_FORMS.setdefault(_k, []).extend(f for f in _v if f not in EXTRA_FORMS.get(_k, []))
+
+
+# Added after the 110,000-question stress test (9 Dec 2026): words that sent real Ayurveda questions away with
+# "this is outside my scope". Panchakarma procedures, classical concepts, and the Latin-letter spellings people
+# actually type for everyday complaints.
+for _k, _v in {
+    "panchakarma": ["वमन", "विरेचन", "बस्ती", "वस्ति", "नस्य", "रक्तमोक्षण", "स्नेहन", "स्वेदन", "शिरोधारा", "vaman", "vamana", "virechan",
+                    "virechana", "basti", "vasti", "nasya", "raktamokshana", "snehana", "swedana", "shirodhara", "shirodhra",
+                    "पूर्वकर्म", "पश्चातकर्म", "purvakarma", "paschatkarma"],
+    "ojas": ["ओज", "ओजस", "ओजस्", "ojas", "oja", "तेजस", "tejas", "प्राण", "prana", "व्याधिक्षमत्व", "vyadhikshamatva", "immunity", "रोग प्रतिरोधक"],
+    "pranayama": ["कपालभाति", "कपालभांति", "kapalbhati", "kapalbhanti", "अनुलोम", "विलोम", "anulom", "vilom", "anulom vilom", "भस्त्रिका",
+                  "bhastrika", "उज्जायी", "ujjayi", "शीतली", "sheetali", "भ्रामरी", "bhramari", "नाड़ी शोधन", "nadi shodhan"],
+    "mouth ulcer": ["मुँह के छाले", "मुंह के छाले", "छाले", "muh ke chale", "muh me chale", "munh ke chhale", "mouth ulcer", "mouth ulcers",
+                    "canker sore", "मुखपाक", "mukhpak"],
+    "dandruff": ["रूसी", "रुसी", "डैंड्रफ", "rusi", "roosi", "dandruff", "डैंड्रफ़", "खुश्की", "khushki"],
+    "piles": ["बवासीर", "अर्श", "पाइल्स", "bawaseer", "bavaseer", "bawasir", "arsha", "piles", "hemorrhoid", "hemorrhoids", "भगंदर"],
+    "nosebleed": ["नकसीर", "नाक से खून", "naksir", "nakseer", "naak se khoon", "nosebleed", "nose bleed", "epistaxis"],
+    "anaemia": ["खून की कमी", "रक्ताल्पता", "पांडु", "khoon ki kami", "khun ki kami", "anaemia", "anemia", "pandu", "haemoglobin", "hemoglobin"],
+    "digestion": ["अपच", "apach", "apachan", "badhazmi", "बदहज़मी", "बदहजमी", "indigestion", "gas", "गैस", "एसिडिटी", "acidity", "अम्लपित्त",
+                  "amlapitta", "पेट फूल", "pet phool", "bloating"],
+    "acne": ["मुँहासे", "मुहासे", "मुंहासे", "कील", "muhase", "muhaase", "munhase", "pimple", "pimples", "acne", "युवान पिडिका", "yuvan pidika"],
+    "swelling": ["सूजन", "पैरों में सूजन", "sujan", "soojan", "pairon mein sujan", "swelling", "swollen feet", "शोथ", "shotha", "edema", "oedema"],
+    "energy": ["एनर्जी", "energy", "स्फूर्ति", "sphurti", "ताक़त", "ताकत", "takat", "taqat", "stamina", "बल", "strength", "चुस्ती", "chusti"],
+    "hair fall": ["बाल झड़", "बाल गिर", "baal jhad", "bal jhadna", "hair fall", "hair loss", "खालित्य", "khalitya", "गंजापन", "ganjapan"],
+    "eyes": ["आँखों में जलन", "आंखों में जलन", "ankhon mein jalan", "eye strain", "आँख", "आंख", "ankh", "aankh", "eyes", "नेत्र", "netra"],
+    "obesity": ["मोटापा", "वजन कम", "वज़न कम", "motapa", "wajan kam", "vajan kam", "weight loss", "obesity", "स्थौल्य", "sthaulya"],
+    "immunity": ["रोग प्रतिरोधक क्षमता", "इम्यूनिटी", "immunity", "immune", "प्रतिरक्षा", "pratiraksha"],
+}.items():
+    EXTRA_FORMS.setdefault(_k, []).extend(f for f in _v if f not in EXTRA_FORMS.get(_k, []))
+
+# Everyday complaints the 110,000-question run showed being turned away as "outside my scope", mostly when asked in
+# English. Being in scope does not mean we have a passage for them; it means the person gets an honest "I am not sure"
+# instead of "that is not my subject".
+for _k, _v in {
+    "belching": ["डकार", "dakar", "belch", "belching", "burp", "burping", "उद्गार", "udgara"],
+    "hiccups": ["हिचकी", "hichki", "hiccup", "hiccups", "hikka", "हिक्का"],
+    "vomiting": ["उल्टी", "उलटी", "वमन", "ulti", "ultee", "vomit", "vomiting", "nausea", "जी मिचला", "ji michla", "मतली", "matli"],
+    "anger": ["क्रोध", "गुस्सा", "krodh", "gussa", "anger", "irritability", "चिड़चिड़ा", "chidchida", "short temper"],
+    "sinus": ["साइनस", "sinus", "sinusitis", "नाक बंद", "naak band", "blocked nose", "stuffy nose", "प्रतिश्याय", "pratishyaya"],
+    "bleeding gums": ["मसूड़ों से खून", "मसूढ़ों से खून", "bleeding gums", "gum bleeding", "masudo se khoon", "masudon se khoon",
+                      "masude", "masudon", "मसूड़े", "मसूड़ों", "gums", "gum", "दंत", "दाँत", "दांत", "daant", "teeth", "tooth"],
+    "memory": ["याददाश्त", "स्मृति", "yaddasht", "smriti", "memory", "poor memory", "forgetful", "भूलने", "bhoolne", "concentration", "एकाग्रता"],
+    "low mood": ["उदासी", "मन उदास", "udasi", "feeling low", "low mood", "sad", "दुखी", "dukhi", "मन नहीं लगता", "man nahi lagta"],
+    "stress": ["तनाव", "चिंता", "tanav", "chinta", "stress", "anxiety", "worried", "घबराहट", "ghabrahat", "बेचैनी", "bechaini"],
+    "mouth smell": ["मुँह की बदबू", "मुंह से बदबू", "मुँह से बदबू", "muh ki badbu", "munh ki badbu", "muh se badbu", "badbu", "बदबू",
+                    "bad breath", "mouth smell", "halitosis", "मुखदुर्गंध", "मुख दुर्गंध"],
+    "cracked heels": ["एड़ी फट", "edi phat", "cracked heels", "फटी एड़ियाँ", "पैर फट"],
+    "sweating": ["पसीना", "pasina", "sweating", "excessive sweat", "अधिक पसीना"],
+    "urination": ["पेशाब", "मूत्र", "peshab", "urine", "urination", "बार-बार पेशाब", "burning urination", "जलन पेशाब"],
+    "menstrual": ["माहवारी", "पीरियड", "मासिक धर्म", "mahavari", "period", "periods", "menstrual", "रजोधर्म", "अनियमित माहवारी"],
+}.items():
+    EXTRA_FORMS.setdefault(_k, []).extend(f for f in _v if f not in EXTRA_FORMS.get(_k, []))

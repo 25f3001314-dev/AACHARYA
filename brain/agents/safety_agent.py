@@ -9,8 +9,9 @@ Safety agent. Three moments in every turn:
 None of this is delegated to the language model.
 """
 from ..phrases import ph
-from ..safety import (DISCLAIMER, caution_flags, caution_message, detect_red_flag, diet_fallback, has_nonveg,
-                      out_of_scope, output_problems, red_flag_message, scope_message, strip_unsafe_sentences)
+from ..safety import (DISCLAIMER, belief_message, caution_flags, caution_message, detect_red_flag, diet_fallback,
+                      has_nonveg, out_of_scope, output_problems, red_flag_message, scope_message,
+                      strip_unsafe_sentences, unsafe_belief)
 from ..textutil import sentences
 from .base import Agent, Turn
 
@@ -61,6 +62,13 @@ class SafetyAgent(Agent):
         if out_of_scope(turn.text) or (turn.wtext != turn.text and out_of_scope(turn.wtext)):
             turn.say(scope_message(turn.lang), kind="refusal_dose", next="idle", native=True)
             turn.log(self.name, "pre", result="dose_request")
+            return
+        belief = unsafe_belief(turn.text) or (unsafe_belief(turn.wtext) if turn.wtext != turn.text else None)
+        if belief:
+            # Never leave these to the model: it tends to agree with whatever the question assumes.
+            self._end_flows(turn)
+            turn.say(belief_message(belief, turn.lang), kind="correction", next="idle", native=True)
+            turn.log(self.name, "pre", result="unsafe_belief", belief=belief)
             return
         turn.log(self.name, "pre", result="ok")
 

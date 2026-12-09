@@ -16,7 +16,7 @@ _NO = {
     "नहीं", "नही", "ना", "न", "नहिं", "नही", "कभी नहीं", "बिल्कुल नहीं", "nahi", "nahin", "nahi", "na", "no", "nope", "not", "never",
     "இல்லை", "இல்ல", "வேண்டாம்", "కాదు", "లేదు", "వద్దు", "లేదండి",
 }
-_SKIP = {"छोड़ो", "छोड़िए", "छोड़", "छोड़ें", "आगे", "अगला", "पता नहीं", "मालूम नहीं", "skip", "next", "pass", "pata nahi", "chhodo", "chhod do", "don't know", "not sure",
+_SKIP = {"आगे", "अगला", "पता नहीं", "मालूम नहीं", "skip", "next", "pass", "pata nahi", "don't know", "not sure",
          "தெரியாது", "తెలియదు"}
 _REPEAT = {"दोबारा", "फिर से", "फिरसे", "दोहराइए", "दोहराओ", "समझ नहीं आया", "repeat", "dobara", "phir se", "மீண்டும்", "మళ్ళీ"}
 _REPEAT_SHORT = {"क्या", "kya", "again", "pardon", "sorry"}      # "क्या?" alone means "say that again"; inside a question it means "what"
@@ -25,7 +25,7 @@ _YES_FILLER = {"है", "सही", "ठीक", "ok", "okay", "sure", "correc
 _YES_VERB = {"होता", "होती", "होते", "हूँ", "हूं"}                                                    # at most 4 words ("कभी कभी होता है")
 _YES_WEAK = _YES_FILLER | _YES_VERB
 _POLITE = {"जी", "ji", "jee", "बिल्कुल", "बिलकुल", "bilkul"}      # "जी नहीं", "बिल्कुल नहीं" are noes
-_STOP = {"रुकिए", "रुको", "रुक", "बंद", "बंद करो", "बस", "बाद में", "अभी नहीं", "रहने दो", "cancel", "stop", "later", "quit", "exit", "bas", "ruko", "rukiye",
+_STOP = {"छोड़ो", "छोड़िए", "छोड़", "छोड़ें", "chhodo", "chodo", "chhod", "छोड़ना", "रहने", "रुकिए", "रुको", "रुक", "बंद", "बंद करो", "बस", "बाद में", "अभी नहीं", "रहने दो", "cancel", "stop", "later", "quit", "exit", "bas", "ruko", "rukiye",
          "baad mein", "baad me", "nahi chahiye", "रहने दीजिए", "நிறுத்து", "ఆపు"}
 
 _NUM_HI = {
@@ -69,7 +69,8 @@ def parse_yesno(text: str) -> Optional[str]:
                              ("पता नहीं", "skip"), ("मालूम नहीं", "skip"), ("नहीं पता", "skip"), ("नहीं मालूम", "skip"), ("pata nahi", "skip"),
                              ("nahi pata", "skip"), ("don't know", "skip"),
                              ("समझ नहीं आया", "repeat"), ("फिर से", "repeat"), ("phir se", "repeat"), ("रहने दो", "stop"),
-                             ("रहने दीजिए", "stop")):
+                             ("रहने दीजिए", "stop"), ("रहने दें", "stop"), ("रहने दे", "stop"), ("छोड़ दो", "stop"), ("छोड़ दीजिए", "stop"),
+                             ("छोड़ दें", "stop"), ("chhod do", "stop"), ("rehne do", "stop"), ("rahne do", "stop")):
             if f" {phrase} " in t:
                 return kind
     first = toks[0]
@@ -126,6 +127,34 @@ def parse_age(text: str) -> Optional[int]:
             total += _ONES[w]
             seen = True
     return total if seen and 1 <= total <= 120 else None
+
+
+# Two questions in one breath: "सर्दियों में क्या खाना चाहिए और ऋतुचर्या क्या होती है?"
+_Q_MARK = ("क्या है", "क्या होता", "क्या होती", "क्या हैं", "कैसे", "क्यों", "कौन", "कब", "कहाँ", "कहां", "क्या खा", "क्या पी", "क्या कर",
+           "बताइए", "बताओ", "बताएँ", "बताएं", "समझाइए", "फायदे", "फ़ायदे", "लाभ", "उपाय", "what is", "what are", "how ", "why ",
+           "which ", "when ", "tell me", "explain", "benefit")
+_SPLIT_JOIN = re.compile(r"\s+(?:और|तथा|एवं|aur|and)\s+")
+
+
+def split_questions(text: str, limit: int = 2) -> list:
+    """One message, the questions inside it. Returns [text] unless it really holds two separate questions, because
+    splitting a single sentence in half would answer neither."""
+    t = re.sub(r"\s+", " ", (text or "").strip())
+    if not t:
+        return []
+    parts = [p.strip() for p in re.split(r"(?<=[?？])\s+", t) if p.strip()]
+    if len(parts) < 2:
+        parts = [p.strip() for p in _SPLIT_JOIN.split(t) if p.strip()]
+    if len(parts) < 2:
+        return [t]
+    good = []
+    for p in parts:
+        low = p.lower()
+        if len(words(p)) >= 3 and any(m in low for m in _Q_MARK):
+            good.append(p)
+    if len(good) < 2:
+        return [t]
+    return good[:limit]
 
 
 _NAME_PREFIX = re.compile(

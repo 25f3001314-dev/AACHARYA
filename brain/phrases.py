@@ -15,6 +15,24 @@ P = {
     "howareyou": {
         "hi": "मैं ठीक हूँ, धन्यवाद। आप कैसे हैं? दिनचर्या, आहार या योग पर कुछ पूछना हो तो बताइए।",
         "en": "I am doing well, thank you. How are you? Ask me about daily routine, food or yoga whenever you like."},
+    "pt_left": {"hi": "{n} सवाल और बाकी हैं।", "en": "{n} questions to go."},
+    "flow_paused": {
+        "hi": "पहले वाली जाँच रोक दी है; जब कहें, \"जारी रखो\" कहकर वहीं से आगे बढ़ा दूँगा।",
+        "en": "I have paused the earlier check; say \"continue\" whenever you want to pick it up again."},
+    "sx_resume": {"hi": "ठीक है, वहीं से आगे बढ़ते हैं।", "en": "All right, let us carry on from where we stopped."},
+    "no_verse": {
+        "hi": "मेरे पास ग्रंथों का पूरा मूल पाठ नहीं है, इसलिए मैं किसी पेज या श्लोक संख्या का पाठ नहीं सुना सकता; अंदाज़े से श्लोक गढ़ना गलत होगा। "
+              "मेरे पास अध्याय-स्तर के सारांश हैं और उन्हीं के आधार पर मैं विषय समझा सकता हूँ। किस विषय पर जानना है?",
+        "en": "I do not have the full text of the classical works, so I cannot read out a page or a numbered verse, and making "
+              "one up would be worse. What I have are chapter-level summaries, and I can explain a topic from those. Which "
+              "topic would you like?"},
+    "no_research": {
+        "hi": "मेरे पास शोध-पत्रों (research papers) का डेटाबेस नहीं है, इसलिए मैं किसी अध्ययन, लेखक या DOI का हवाला नहीं दे सकता; "
+              "अंदाज़े से नाम या नंबर बताना गलत होगा। मैं आयुर्वेद के शास्त्रीय ग्रंथों के सारांश से जवाब दे सकता हूँ और हर जवाब के साथ स्रोत बताता हूँ। "
+              "वैज्ञानिक अध्ययन के लिए PubMed या AYUSH Research Portal देखिए।",
+        "en": "I do not have a database of research papers, so I cannot give you a study, its authors or a DOI; inventing one "
+              "would be worse than saying so. I can answer from summaries of the classical Ayurvedic texts and name the source "
+              "each time. For clinical studies, look at PubMed or the AYUSH Research Portal."},
     "hearing": {"hi": "जी, मैं आपकी बात समझ पा रहा हूँ। बताइए, क्या पूछना है?", "en": "Yes, I can follow you. What would you like to ask?"},
     "ok_care": {"hi": "ठीक है। अपना ध्यान रखिए।", "en": "All right. Take care of yourself."},
     "bye": {"hi": "ठीक है, ध्यान रखिए। फिर मिलते हैं।", "en": "Take care. See you again."},
@@ -77,11 +95,11 @@ P = {
     "pt_start": {
         "hi": "ठीक है, शुरू करते हैं। अपनी आम, लंबे समय की आदतों के हिसाब से जवाब दीजिए, आज की किसी अस्थायी हालत के हिसाब से नहीं। 'हाँ', 'नहीं' या 'छोड़ो' कहिए।",
         "en": "Let us begin. Answer by your usual, long-standing nature, not by a temporary condition today. Say yes, no, or skip."},
-    "pt_q": {"hi": "सवाल {i}: {q}", "en": "Question {i}: {q}"},
-    "pt_private": {"hi": "यह एक निजी सवाल है, आप चाहें तो 'छोड़ो' कह सकते हैं।", "en": "This is a personal question; you may say skip."},
+    "pt_q": {"hi": "सवाल {i}/{n}: {q}", "en": "Question {i}/{n}: {q}"},
+    "pt_private": {"hi": "यह एक निजी सवाल है, आप चाहें तो 'पता नहीं' कह सकते हैं।", "en": "This is a personal question; you may say skip."},
     "pt_half": {"hi": "आधा रास्ता पूरा हो गया।", "en": "Halfway there."},
     "pt_almost": {"hi": "बस कुछ ही सवाल बाकी हैं।", "en": "Only a few questions are left."},
-    "pt_unclear": {"hi": "कृपया हाँ या नहीं में बताइए। चाहें तो 'छोड़ो' कहिए।", "en": "Please answer yes or no. You can also say skip."},
+    "pt_unclear": {"hi": "कृपया हाँ या नहीं में बताइए। सवाल छोड़ना हो तो 'पता नहीं' कहिए, रोकना हो तो 'रुको' कहिए।", "en": "Please answer yes or no. Say skip to pass this question, or stop to end the test."},
     "pt_paused": {
         "hi": "ठीक है, परीक्षण यहीं रोक देता हूँ। जब चाहें 'प्रकृति परीक्षण जारी रखो' कहिए।",
         "en": "All right, I will pause the test here. Say 'continue the prakriti test' whenever you like."},

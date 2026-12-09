@@ -40,7 +40,7 @@ from .content import Content, load_passages, local_now, ritu_for
 from .enhance import Enhancer
 from .gemini import Gemini
 from .llm import make_llm
-from .nlu import extract_name_statement
+from .nlu import extract_name_statement, split_questions
 from .phrases import ph
 from .prakriti import PrakritiTest
 from .retrieval import HybridRetriever
@@ -74,6 +74,7 @@ class Brain:
         self.profile = ProfileAgent(svc)
         self.symptom = SymptomAgent(svc)
         self.yoga = YogaAgent(svc)
+        svc.symptom, svc.yoga = self.symptom, self.yoga
         self.knowledge = KnowledgeAgent(svc)
         self.enhancer.vocab_fn = self.knowledge._vocab
         self._locks = defaultdict(threading.Lock)
@@ -256,14 +257,36 @@ class Brain:
         turn.log("router", "route", **decision)
         self._route(turn, decision)
 
+    def _answer_each(self, turn: Turn, parts):
+        """Two questions in one message get two answers, one after the other, each with its own sources."""
+        asked, replies, kinds = turn.wtext, [], []
+        for i, part in enumerate(parts):
+            turn.wtext = part
+            turn.done = False
+            turn.reply = ""
+            self.knowledge.answer(turn)
+            if turn.reply:
+                replies.append(turn.reply.strip())
+                kinds.append(turn.kind)
+            turn.log("knowledge", "part", n=i + 1, question=part[:60], kind=turn.kind)
+        turn.wtext = asked
+        if not replies:
+            return
+        best = "answer" if "answer" in kinds else kinds[0]
+        turn.say(" ".join(replies), kind=best)
+
     def _leave_flow(self, turn: Turn, mode: str):
-        if mode in ("onboard", "ptest"):
-            turn.session["paused"] = {"mode": mode, "state": turn.session.pop(mode)}
-        else:
-            turn.session.pop(mode, None)
+        """A new question never cancels what we were doing: the half-finished check is kept so that "जारी रखो" can
+        pick it up again (the person is told so once, by _route)."""
+        state = turn.session.pop(mode, None)
+        if state:
+            turn.session["paused"] = {"mode": mode, "state": state}
         turn.session["mode"] = "idle"
+        turn.meta["left_flow"] = mode
 
     def _continue_flow(self, turn: Turn, mode: str):
+        if mode == "ptest" and self.router.asks_progress(turn):
+            return self.profile.ptest_progress(turn)
         {"onboard": self.profile.onboarding_step, "ptest": self.profile.ptest_step,
          "symptom": self.symptom.step, "yoga": self.yoga.step}[mode](turn)
 
@@ -302,6 +325,10 @@ class Brain:
             return turn.say(ph("thanks", wl), kind="smalltalk")
         if intent == "howareyou":
             return turn.say(ph("howareyou", wl), kind="smalltalk")
+        if intent == "no_verse":
+            return turn.say(ph("no_verse", wl), kind="refusal_scope", next="listen")
+        if intent == "research":
+            return turn.say(ph("no_research", wl), kind="refusal_scope")
         if intent == "hearing":
             return turn.say(ph("hearing", wl), kind="smalltalk", next="listen")
         if intent == "introduce":
@@ -341,6 +368,13 @@ class Brain:
                 ritu = ritu_for(turn.now.date())
                 return turn.say(ph("weather_now", wl, ritu=ritu[wl if wl in ("hi", "en") else "en"]), kind="refusal_scope")
             return turn.say(ph("out_of_scope", wl), kind="refusal_scope")
-        self.knowledge.answer(turn, d.get("flow"))
+        parts = split_questions(turn.wtext or turn.text) if not d.get("flow") else [turn.wtext or turn.text]
+        if len(parts) > 1:
+            self._answer_each(turn, parts)
+        else:
+            self.knowledge.answer(turn, d.get("flow"))
+        if turn.meta.get("left_flow") in ("symptom", "ptest") and turn.reply and not turn.native:
+            turn.reply = turn.reply.rstrip() + " " + ph("flow_paused", wl)       # nothing is lost, and they choose when
+            return
         if turn.kind in ("answer", "answer_weak", "answer_general"):
             self.profile.offer_onboarding(turn)

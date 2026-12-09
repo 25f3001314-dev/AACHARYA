@@ -56,6 +56,13 @@ _CMD = {
              "क्या क्या जानकारी", "क्या जानकारी दे", "कौन सी जानकारी", "कौन-सी जानकारी", "क्या बता सकते", "क्या बताएँगे", "क्या बताएंगे", "क्या बताओगे",
              "क्या सहायता", "किस प्रकार सहायता", "कैसे सहायता", "कैसे मदद", "किस तरह मदद", "what information", "what can you tell", "what do you know",
              "kya kya bata", "kya kar sakte", "kya kar sakti"),
+    "progress": ("कितने सवाल", "कितने प्रश्न", "कितनी देर और", "और कितने", "कितना बाकी", "कितने बाकी", "कितने और सवाल",
+                 "how many questions", "how many more", "how long will this take", "how much is left", "kitne sawal",
+                 "kitne aur", "kitne baki"),
+    "research": ("रिसर्च पेपर", "शोध पत्र", "शोध-पत्र", "research paper", "research papers", "क्लिनिकल ट्रायल", "clinical trial",
+                 "clinical study", "वैज्ञानिक अध्ययन", "वैज्ञानिक प्रमाण", "scientific evidence", "scientific study", "doi",
+                 "pubmed", "जर्नल", "journal", "कौन सी स्टडी", "कोई स्टडी", "studies show", "अध्ययन का हवाला", "पेपर का लिंक",
+                 "citation of a study", "कोई रिसर्च"),
     "hearing": ("आवाज़ सुन", "आवाज सुन", "सुन पा रहे", "सुन सकते", "सुनाई दे", "सुन रहे हैं", "सुन रहे हो", "can you hear", "do you hear", "are you listening",
                 "सुन रहा है", "awaaz sun", "sun pa rahe", "sun rahe ho"),
     "identity": ("तुम कौन", "आप कौन", "who are you", "तुम्हारा नाम", "आपका नाम क्या", "what is your name", "तुम्हें किसने", "आपको किसने", "who made you",
@@ -87,7 +94,8 @@ _OFFTOPIC_WORDS = {
     "क्रिकेट", "आईपीएल", "ipl", "मैच", "फुटबॉल", "football", "cricket", "हॉकी", "hockey", "olympics", "ओलंपिक", "fifa",
     "फिल्म", "फ़िल्म", "movie", "movies", "film", "गाना", "गाने", "song", "songs", "सिनेमा", "netflix", "joke", "jokes", "चुटकुला", "चुटकुले",
     "शायरी", "shayari", "lyrics",
-    "bitcoin", "crypto", "stock", "stocks", "सेंसेक्स", "sensex", "nifty", "निफ्टी", "शेयर बाजार",
+    "bitcoin", "crypto", "stock", "stocks", "सेंसेक्स", "sensex", "nifty", "निफ्टी", "शेयर बाजार", "शेयर", "शेयरों", "स्टॉक",
+    "निवेश", "म्यूचुअल", "mutual", "trading", "ट्रेडिंग", "loan", "लोन", "बीमा", "insurance",
     "python", "javascript", "coding", "कोडिंग", "software", "सॉफ्टवेयर", "capital", "राजधानी", "translate", "अनुवाद", "homework", "essay", "निबंध",
 }
 
@@ -214,6 +222,10 @@ class Router(Agent):
                 return {"intent": "identity", "flow": None, "why": "command"}
             if n_words <= 6 and _has_any(both, _CMD["howareyou"]) and not has_domain_word(words(both)):
                 return {"intent": "howareyou", "flow": None, "why": "command"}
+            if self._asks_for_a_verse(both):
+                return {"intent": "no_verse", "flow": None, "why": "asked for a numbered verse or page"}
+            if _has_any(both, _CMD["research"]):
+                return {"intent": "research", "flow": None, "why": "asked for a study or a DOI"}
             if n_words <= 9 and _has_any(both, _CMD["hearing"]) and not has_domain_word(words(both)):
                 return {"intent": "hearing", "flow": None, "why": "command"}
             if n_words <= 10 and _has_any(both, _CMD["help"]):
@@ -242,7 +254,7 @@ class Router(Agent):
         toks = set(words(_n(text)))
         if toks & _WEATHER_NOUN and (toks & _WEATHER_STATE or (len(toks) <= 5 and toks & _WEATHER_NOW)):
             return "weather"
-        if toks & _OFFTOPIC_WORDS and not has_domain_word(toks):
+        if toks & _OFFTOPIC_WORDS and not has_domain_word(toks - _OFFTOPIC_WORDS):
             return "other"
         return None
 
@@ -263,6 +275,61 @@ class Router(Agent):
             cur = (turn.session.get("symptom") or {}).get("id")
             if mode != "symptom" or d["flow"] != cur:
                 return d
-        if d["intent"] in ("help", "identity", "hearing", "prakriti_query", "name_query") and mode not in ("onboard",):
+        # These are asked in words nobody's name, age or city contains, so they are safe to honour during onboarding too:
+        # a questionnaire must never trap the person inside it.
+        if d["intent"] in ("help", "identity", "hearing", "research", "prakriti_query", "name_query"):
             return d
+        if d["intent"] == "unknown" and mode != "onboard":
+            return self._new_question(turn) or self._gemini_interrupt(turn)
         return None
+
+    # The person was asked something and said something else entirely. A questionnaire must never trap anybody:
+    # "चरक संहिता का संदर्भ समझाइए" in the middle of a symptom check is a new question, not an answer to it.
+    # the classical works, so that "चरक संहिता का संदर्भ समझाइए" is recognised as a question about our own subject
+    SOURCE_WORDS = ("चरक", "सुश्रुत", "अष्टांग", "हृदय संहिता", "संहिता", "शास्त्र", "श्लोक", "ग्रंथ", "charaka", "charak", "sushruta",
+                    "ashtanga", "samhita", "shloka", "sloka", "verse", "classical text", "संदर्भ", "reference")
+
+    _ASKING = ("?", "क्या है", "क्या होता", "क्या होती", "कैसे", "क्यों", "कौन सा", "कौन-सा", "बताइए", "बताओ", "बताएँ", "बताएं", "समझाइए",
+               "समझाओ", "explain", "tell me", "what is", "what are", "how ", "why ", "के बारे में", "किसके लिए", "किस लिए", "किसलिए")
+
+    # "सुश्रुत संहिता के अध्याय 159 का पूरा श्लोक सुनाओ": we hold summaries, not the verses, and will not invent one.
+    _VERSE_ASK = ("श्लोक", "शलोक", "sloka", "shloka", "verse", "पेज", "page", "पृष्ठ", "अध्याय", "chapter", "सूत्र", "sutra")
+
+    def _asks_for_a_verse(self, both: str) -> bool:
+        if not _has_any(both, self.SOURCE_WORDS) or not _has_any(both, self._VERSE_ASK):
+            return False
+        return bool(re.search(r"[0-9०-९]", both))
+
+    def asks_progress(self, turn) -> bool:
+        """"और कितने सवाल बाकी हैं?" during the prakriti test."""
+        return _has_any(_n(f"{turn.text} {turn.wtext}"), _CMD["progress"])
+
+    def _new_question(self, turn) -> Optional[dict]:
+        both = _n(f"{turn.text} {turn.wtext}")
+        toks = words(both)
+        if len(toks) < 3 or not _has_any(both, self._ASKING):
+            return None                                  # a short, flat reply is an answer, however odd it looks
+        if not (has_domain_word(toks) or self.flow_hits(both) or _has_any(both, self.SOURCE_WORDS)):
+            return None                                  # not about anything we know: let the flow ask again
+        hits = self.flow_hits(both)
+        return {"intent": "knowledge", "flow": hits[0][0] if hits else None, "why": "a question, not an answer"}
+
+    def _gemini_interrupt(self, turn) -> Optional[dict]:
+        """In the middle of a flow the person said something that is not an answer to our question. Gemini decides
+        whether it is a real new question ("यह अभ्यास किस चीज़ के लिए है?") rather than a mumbled answer. It only
+        chooses the path; the question is still answered from our own sources, and safety has already run."""
+        enh = getattr(self.svc, "enhancer", None)
+        if not (enh and enh.active("understand")):
+            return None
+        toks = words(f"{turn.text}")
+        if len(toks) < 3 or len(toks) > 25:                 # one or two words is a mumbled answer, a speech ending is noise
+            return None
+        u = enh.understand(turn, turn.wtext or turn.text, turn.session.get("last_bot", ""))
+        if not u or not u.get("on_topic") or u.get("kind") not in ("health", "help"):
+            return None
+        if u["kind"] == "help":
+            return {"intent": "help", "flow": None, "why": "gemini: asking what I can do"}
+        turn.meta["asked_as"] = turn.wtext
+        turn.wtext = u["question"]
+        hits = self.flow_hits(u["question"])
+        return {"intent": "knowledge", "flow": hits[0][0] if hits else None, "why": "gemini: a new question, not an answer"}

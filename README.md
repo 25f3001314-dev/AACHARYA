@@ -5,7 +5,7 @@ about daily routine (dinacharya), seasonal routine (ritucharya), food, yoga and 
 and **says where each answer comes from**. Built on IIT Bombay / BharatGen's open **AyurParam** model for the
 *AyushTech Innovate: National Open Ayurveda AI Challenge*.
 
-> **Status, honestly.** The brain (agents, retrieval, safety, languages) is built and covered by 594 automated tests.
+> **Status, honestly.** The brain (agents, retrieval, safety, languages) is built and covered by 734 automated tests.
 > The keychain firmware **compiles** but has **not yet been run on the real board together with the bridge**.
 > The corpus is 106 chapter-level summaries written for this project, all marked `verified: false`: **not reviewed by a
 > physician**. The "Hey Aacharya" wake word is **not built** (touch-to-talk). A fine-tune (adapter A) was tested on 83 held-out questions (82 right, 81 on a rerun) and serves the AyurParam Space; the keychain itself runs retrieval plus rules, not the adapter. See the report.

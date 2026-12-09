@@ -19,6 +19,8 @@ class Services:
     sarvam: Any             # brain.sarvam.Sarvam
     ptest: Any              # brain.prakriti.PrakritiTest
     router: Any = None      # filled in by Brain, so that agents can ask "what does this text mean"
+    symptom: Any = None     # filled in by Brain, so a paused symptom check can be picked up again
+    yoga: Any = None
     llm_guard: Any = None   # brain.agents.knowledge.LLMGuard
     enhancer: Any = None    # brain.enhance.Enhancer (Gemini: understand / fallback / polish), optional
 
