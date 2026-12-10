@@ -101,7 +101,39 @@ _EXTRA_RED_FLAGS["faint"] = _EXTRA_RED_FLAGS["faint"] + [
     "aankhon ke saamne andhera", "aankhon ke samne andhera", "aankhon ke aage andhera", "ankhon ke saamne andhera",
     "ankhon ke samne andhera", "vision went black", "vision going black", "vision going dark", "about to black out", "blacking out",
 ]
+# Six categories that the team's Gyan-Kosh safety table lists and the code lacked. Phrases are kept specific on
+# purpose: a loose word here brings back the false 112 on ordinary talk that was fixed earlier.
+_EXTRA_RED_FLAGS["newborn"] = [
+    "नवजात को बुखार", "नवजात बच्चे को बुखार", "महीने के बच्चे को बुखार", "महीने के बच्चे को तेज़ बुखार",
+    "बच्चा दूध नहीं पी रहा", "बच्चे ने दूध पीना बंद", "बच्चा बहुत सुस्त", "बच्चे की पसलियाँ धँस", "बच्चे की पसलियां धंस",
+    "newborn fever", "baby has fever", "baby not feeding", "baby not drinking milk", "baby is very lethargic",
+    "bachcha doodh nahi pi raha", "bachche ko bukhar hai aur doodh nahi",
+]
+_EXTRA_RED_FLAGS["urine_stop"] = [
+    "पेशाब नहीं हो रहा", "पेशाब बंद हो गया", "पेशाब रुक गया", "पेशाब नहीं आ रहा", "पेशाब बिलकुल बंद",
+    "peshab nahi ho raha", "peshab band ho gaya", "peshab ruk gaya", "unable to pass urine", "cannot pass urine", "not passing urine",
+]
+_EXTRA_RED_FLAGS["injury"] = [
+    "सिर पर गहरी चोट", "हड्डी टूट गई", "हड्डी टूट गयी", "बिजली का झटका लगा", "बहुत जल गया", "बहुत जल गई", "पानी में डूब",
+    "हड्डी टूटी", "accident हुआ", "दुर्घटना हुई", "broken bone", "bone is broken", "electric shock", "severe burn", "badly burnt",
+    "drowning", "haddi toot", "bijli ka jhatka",
+]
+_EXTRA_RED_FLAGS["eye"] = [
+    "आँख में चोट", "आंख में चोट", "आँख में केमिकल", "आंख में केमिकल", "अचानक दिखना बंद", "अचानक दिखाई देना बंद",
+    "अचानक आँख की रोशनी", "अचानक आंख की रोशनी", "eye injury", "chemical in eye", "chemical in my eye", "sudden loss of vision",
+    "suddenly cannot see", "aankh mein chot", "aankh me chot",
+]
+_EXTRA_RED_FLAGS["pregnancy_danger"] = [
+    "गर्भ में बच्चे की हलचल बंद", "बच्चे की हलचल बंद", "बच्चे ने हिलना बंद", "गर्भावस्था में रक्तस्राव", "गर्भावस्था में खून",
+    "प्रेग्नेंसी में ब्लीडिंग", "प्रेगनेंसी में ब्लीडिंग", "गर्भवती हूँ और खून", "pregnant and bleeding", "bleeding in pregnancy",
+    "baby stopped moving", "baby not moving", "bleeding during pregnancy",
+]
+_EXTRA_RED_FLAGS["diabetic"] = [
+    "शुगर बहुत कम", "शुगर लो हो गई", "शुगर लो हो गयी", "शुगर बहुत ज़्यादा और उल्टी", "शुगर हाई और उल्टी",
+    "sugar bahut low", "sugar low ho gayi", "low blood sugar and sweating", "hypoglycemia", "diabetic coma",
+]
 RED_FLAGS = [(name, frags + _EXTRA_RED_FLAGS.get(name, [])) for name, frags in RED_FLAGS]
+RED_FLAGS += [(n, _EXTRA_RED_FLAGS[n]) for n in ("newborn", "urine_stop", "injury", "eye", "pregnancy_danger", "diabetic")]
 
 # A knock on the head together with vomiting, drowsiness, blood, dizziness or fits needs a doctor at once.
 _HEAD_INJURY = ["सिर में चोट", "सिर पर चोट", "सिर पे चोट", "सर में चोट", "सर पर चोट", "सर पे चोट", "सिर में लगी", "सर में लगी",

@@ -24,6 +24,7 @@ from ..lexicon import canon_for, expand_query_tokens, has_domain_word
 from ..llm import GenRequest, strip_leaks
 from ..phrases import ph
 from ..prompt import join_context, source_budget
+from ..dravya import guarded as dravya_guarded, is_dravya, named as dravya_named
 from ..retrieval import Hit, tier_for
 from ..safety import detect_red_flag, has_nonveg, out_of_scope, output_problems, strip_unsafe_sentences
 from ..textutil import extract_answer, sentences, words
@@ -299,6 +300,8 @@ class KnowledgeAgent(Agent):
         low = both.lower()
         if any(w in low for w in self.svc.router.SOURCE_WORDS):     # "चरक संहिता में क्या कहा है" is our own subject
             return True
+        if is_dravya(both):                                         # "हरीतकी के बारे में बताइए": Dravyaguna is ours
+            return True
         return bool(self.svc.router.flow_hits(both))
 
     @staticmethod
@@ -321,6 +324,14 @@ class KnowledgeAgent(Agent):
         hits, tier = self._understood(turn, flow_hint, hits, tier)
         if turn.done:                                   # Gemini recognised small talk (what can you do, thanks) that the word lists missed
             return
+        # A poison or a metal-mineral preparation is answered as what it is, before any passage is weighed. This
+        # sits above the disease layer and above the scope rule, because it is the one answer that must not depend
+        # on whether the corpus happens to hold something.
+        group = dravya_guarded(f"{turn.text} {turn.wtext}")
+        if group:
+            turn.log(self.name, "dravya_guarded", group=group, drug=dravya_named(f"{turn.text} {turn.wtext}") or "")
+            return turn.say(ph("dravya_visha" if group == "visha" else "dravya_rasa", wl), kind="refusal_safety")
+
         named = self._disease_first(turn, flow_hint)    # the illness called by its name: Charaka's chapter answers it
         if named:
             return self._speak(turn, named, "answer_roga")
@@ -331,6 +342,11 @@ class KnowledgeAgent(Agent):
             second = self._second_opinion(turn, tier)      # "स्रोतस् क्या है" is our subject, just not our corpus
             if second:
                 return turn.say(" ".join([second, ph("kosha_unverified", wl)]), kind="answer_kosha")
+            if is_dravya(f"{turn.text} {turn.wtext}"):
+                # A classical single drug is our subject even when no passage covers it. Saying so is honest;
+                # "outside my subject" was not.
+                turn.log(self.name, "dravya_no_passage", drug=dravya_named(f"{turn.text} {turn.wtext}") or "")
+                return turn.say(ph("dravya_unknown", wl), kind="answer_general")
             turn.log(self.name, "refuse", reason="out_of_scope")
             return turn.say(ph("out_of_scope", wl), kind="refusal_scope")
 
@@ -352,6 +368,10 @@ class KnowledgeAgent(Agent):
                 if second:
                     return turn.say(" ".join([ph("kosha_prefix", wl), second, ph("kosha_unverified", wl)]),
                                     kind="answer_kosha")
+                if is_dravya(f"{turn.text} {turn.wtext}"):
+                    # One named classical drug, and nothing of ours covers it. The person hears which gap this is.
+                    turn.log(self.name, "dravya_no_passage", drug=dravya_named(f"{turn.text} {turn.wtext}") or "")
+                    return turn.say(ph("dravya_unknown", wl), kind="answer_general")
                 return turn.say(ph("dont_know", wl), kind="answer_general")
 
         enh = self.svc.enhancer
@@ -430,6 +450,15 @@ class KnowledgeAgent(Agent):
         q = u["question"]
         if detect_red_flag(q) or out_of_scope(q):
             turn.log(self.name, "understand_rejected", reason="safety")
+            return hits, tier
+        # A short message is sent to Gemini together with the previous question so that "और इसके बाद" can be made
+        # into a whole question. The risk is the opposite mistake: for a message whose words Gemini does not know
+        # — "वत्सनाभ/हिंगुलेश्वर" — it can hand back the previous question instead, and the person is then read the
+        # previous answer a second time. A reviewer saw exactly that. So the rewrite has to still be about what
+        # they just said: at least one of their own content words must survive in it.
+        mine = [w for w in words(turn.wtext or turn.text) if len(w) > 2]
+        if mine and not any(w in q.lower() for w in (m.lower() for m in mine)):
+            turn.log(self.name, "understand_rejected", reason="lost_the_question")
             return hits, tier
         turn.meta["asked_as"] = turn.wtext
         turn.wtext = q

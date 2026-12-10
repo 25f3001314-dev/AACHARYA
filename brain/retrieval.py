@@ -83,6 +83,17 @@ class Passage:
     license: str = ""
     verified: bool = False
     url: str = ""
+    # Words the question must contain for this passage to be offered at all. A passage written about one kind of
+    # person — a student, a child — shares all the ordinary food and routine words with the rest of the corpus, so
+    # on body text alone it drifts into questions that never mentioned that person. "ghee kitna khana chahiye" was
+    # answered from the student passage because it names ghee in passing. Empty for nearly every passage.
+    requires: List[str] = field(default_factory=list)
+
+    def wanted(self, query: str) -> bool:
+        if not self.requires:
+            return True
+        q = (query or "").lower()
+        return any(w.lower() in q for w in self.requires)
 
     def text_for(self, lang: str) -> str:
         return (self.text_hi or self.text) if lang == "hi" else (self.text or self.text_hi)
@@ -375,7 +386,7 @@ class HybridRetriever:
         ranked = sorted(scores.items(), key=lambda kv: kv[1], reverse=True)[:k]
         hits = [Hit(by_id[i], s, cov.get(i, 0.0), anchored=anchor.get(i, False), n_concepts=nc.get(i, 0),
                     off_topic=self._off_topic(by_id[i], asked_flows), unknown_subject=unknown) for i, s in ranked]
-        return [h for h in hits if not h.off_topic]
+        return [h for h in hits if not h.off_topic and h.passage.wanted(query)]
 
     @staticmethod
     def _off_topic(p: Passage, asked_flows) -> bool:

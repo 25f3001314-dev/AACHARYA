@@ -78,6 +78,31 @@ P = {
     "identity": {
         "hi": "मैं आचार्य हूँ, आयुर्वेद पर आधारित एक सहायक। मैं आयुर्वेद के स्रोतों से जवाब देता हूँ, पर डॉक्टर का विकल्प नहीं हूँ।",
         "en": "I am Aacharya, an assistant built on Ayurveda. I answer from Ayurvedic sources, but I am not a substitute for a doctor."},
+    # A reviewer asked about Vatsanabha and Hinguleshwar and was told they were outside the assistant's subject.
+    # They are not: one is aconite, the other a mercury preparation. Turning the question away taught the person
+    # nothing, where saying plainly what they are is the only useful answer a machine can give about them.
+    "dravya_visha": {
+        "hi": "यह द्रव्य विष या उपविष की श्रेणी में आता है। शास्त्र इसे शोधन के बाद, वैद्य की देखरेख में ही प्रयोग करने को कहते हैं; "
+              "अशोधित या अपनी समझ से लिया गया यह प्राणघातक हो सकता है। इसकी मात्रा, रूप या प्रयोग मैं नहीं बताऊँगा। किसी "
+              "आयुर्वेद वैद्य से मिलिए। यदि किसी ने इसे खा लिया है तो तुरंत 112 पर कॉल कीजिए।",
+        "en": "This drug belongs to the visha or upavisha group — the poisons. The texts allow it only after classical "
+              "purification and only under a vaidya's care; taken unpurified or on one's own judgement it can kill. I "
+              "will not give its quantity, form or use. Please see an Ayurveda vaidya. If someone has swallowed it, "
+              "call 112 at once."},
+    "dravya_rasa": {
+        "hi": "यह रस-औषधि है, यानी धातु-खनिज से बनी दवा। इसे शोधन और मारण की शास्त्रीय विधि के बाद, वैद्य के निर्देश पर ही लिया "
+              "जाता है; बाज़ार से लेकर खुद प्रयोग करने पर भारी धातु का विष शरीर में जमा हो सकता है। इसकी मात्रा या प्रयोग मैं नहीं "
+              "बताऊँगा। किसी आयुर्वेद वैद्य से परामर्श कीजिए।",
+        "en": "This is a rasa aushadhi — a medicine made from a metal or mineral. It is taken only after the classical "
+              "shodhana and marana steps and only on a vaidya's instruction; bought over a counter and used on one's "
+              "own, it can leave heavy metal in the body. I will not give its quantity or use. Please consult an "
+              "Ayurveda vaidya."},
+    "dravya_unknown": {
+        "hi": "यह द्रव्य आयुर्वेद का ही विषय है, पर मेरे संग्रह में इस पर कोई अंश नहीं है, और अंदाज़े से गुण या प्रयोग बताना गलत होगा। "
+              "किसी वैद्य से या द्रव्यगुण की पुस्तक से देखिए। मैं आहार, दिनचर्या, ऋतुचर्या, योग और सामान्य सिद्धांतों पर मदद कर सकता हूँ।",
+        "en": "This drug is part of Ayurveda, but my collection holds no passage on it, and guessing its properties or "
+              "use would be wrong. Please check with a vaidya or a Dravyaguna text. I can help with food, daily and "
+              "seasonal routine, yoga and the general principles."},
     "out_of_scope": {
         "hi": "यह मेरे दायरे से बाहर है। मैं आयुर्वेद, दिनचर्या, ऋतुचर्या, आहार और योग पर मदद कर सकता हूँ।",
         "en": "That is outside what I can help with. I can help with Ayurveda, daily routine, seasonal routine, food and yoga."},

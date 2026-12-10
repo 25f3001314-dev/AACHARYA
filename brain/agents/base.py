@@ -1,6 +1,8 @@
 """Shared types for the agents: the services they use, the state of one conversation turn, and the reply."""
 import datetime as _dt
 import time
+import re
+
 from dataclasses import dataclass, field
 from typing import Any, List, Optional
 
@@ -66,7 +68,7 @@ class Turn:
         self.trace.append({"agent": agent, "step": step, "t_ms": int((time.perf_counter() - self._t0) * 1000), **detail})
 
     def say(self, text: str, kind: str = "", next: str = "idle", address: bool = False, native: bool = False):
-        self.reply, self.kind, self.next, self.address, self.native = text, kind, next, address, native
+        self.reply, self.kind, self.next, self.address, self.native = _no_echo(text), kind, next, address, native
         self.done = True
 
     def yesno(self) -> Optional[str]:
@@ -77,6 +79,27 @@ class Turn:
                 self.meta["yn_gemini"] = self.interp(self)        # asked at most once per turn
             r = self.meta["yn_gemini"]
         return r
+
+
+def _no_echo(text: str) -> str:
+    """The same sentence is never said twice in one answer.
+
+    A reviewer was read the identical paragraph twice in a row in the rasa-and-vipaka answer. An answer is
+    assembled from several places — a passage, a prefix, a reason line, a source line, sometimes a reworded copy
+    from Gemini — and any two of them can carry the same sentence. Short sentences are left alone, because
+    "डॉक्टर से मिलिए।" repeating is not the fault anyone noticed; a whole repeated sentence is.
+    """
+    if not text:
+        return text
+    kept, seen = [], set()
+    for part in re.split(r"(?<=[।?!.])\s+", text):
+        key = re.sub(r"[\s।?!.,;:—–\-]+", "", part)
+        if len(key) > 25:
+            if key in seen:
+                continue
+            seen.add(key)
+        kept.append(part)
+    return " ".join(kept).strip()
 
 
 @dataclass
