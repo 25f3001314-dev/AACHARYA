@@ -6,6 +6,8 @@ Everything is asked one question at a time, by voice, and every step can be skip
 """
 import re
 
+from typing import Optional
+
 from ..nlu import clean_place, desha_for, parse_age, parse_name
 from ..phrases import ph
 from .base import Agent, Turn
@@ -102,11 +104,57 @@ class ProfileAgent(Agent):
             return turn.say(ph("greet_first", self._wl(turn)), kind="onboard", next="listen")
         return self.onboarding_ask(turn)
 
+    _ASK_KEY = {"name": "onb_ask_name", "age": "onb_ask_age", "diet": "onb_ask_diet", "place": "onb_ask_place"}
+
     def onboarding_ask(self, turn: Turn):
         ob = turn.session["onboard"]
-        wl = self._wl(turn)
-        key = {"name": "onb_ask_name", "age": "onb_ask_age", "diet": "onb_ask_diet", "place": "onb_ask_place"}[ob["step"]]
-        turn.say(ph(key, wl), kind="onboard", next="listen", address=(ob["step"] != "name"))
+        key = self._ASK_KEY[ob["step"]]
+        turn.say(ph(key, self._wl(turn)), kind="onboard", next="listen", address=(ob["step"] != "name"))
+
+    def onboarding_reask(self, turn: Turn):
+        """The person asked a question in the middle of onboarding and we answered it. Put the onboarding question
+        back at the end of that answer and stay where we were, so neither the question nor the introduction is lost.
+        Leaving the flow instead would strand them: the next word they say would be their diet or their town, and
+        nothing would be expecting it."""
+        ob = turn.session.get("onboard")
+        if not ob or not turn.reply:
+            return
+        again = ph(self._ASK_KEY[ob["step"]], self._wl(turn))
+        if again and again not in turn.reply:
+            turn.reply = f"{turn.reply.rstrip()} {again}"
+        turn.session["mode"] = "onboard"
+        turn.next = "listen"
+
+    def can_be_the_answer(self, turn: Turn) -> bool:
+        """Could this message be an answer to the onboarding question we just asked?
+
+        Onboarding used to consume whatever came next. Somebody who answered "सर्दी में क्या खाना चाहिए" to
+        "शाकाहारी या मांसाहारी?" had their question swallowed and never answered, and "ठंड लग रही है" was saved as
+        their city. A vaidya testing it reported exactly that: after name and age, nothing works.
+
+        The four things we ask for have narrow shapes, so the parsers themselves can answer this. Place is the loose
+        one — it accepts almost any word — so there a question word or a complaint is enough to rule it out."""
+        sess = turn.session
+        ob = sess.get("onboard") or {}
+        step = ob.get("step")
+        if not step:
+            return True
+        if turn.yesno() in ("yes", "no", "skip", "stop", "repeat"):
+            return True
+        if step == "name":
+            return parse_name(turn.text) is not None
+        if step == "age":
+            return parse_age(turn.text) is not None
+        if step == "diet":
+            return parse_diet(turn.text) is not None
+        if step == "place":
+            # clean_place takes almost any word, so it would have accepted "ठंड लग रही है" as a city. A message
+            # about our own subject is not where somebody lives.
+            router = getattr(self.svc, "router", None)
+            if router is not None and router.is_about_our_subject(turn):
+                return False
+            return clean_place(turn.text) is not None
+        return True
 
     def onboarding_step(self, turn: Turn):
         sess = turn.session
@@ -158,15 +206,29 @@ class ProfileAgent(Agent):
         if turn.profile.get("prakriti"):
             return turn.say(ph("profile_saved", wl), kind="onboard_done", address=True)
         sess["offer"] = {"kind": "ptest", "ask": "onb_ask_ptest"}
-        turn.say(ph("onb_ask_ptest", wl, n=self.svc.ptest.n_questions), kind="onboard_done", next="listen", address=True)
+        turn.say(ph("onb_ask_ptest", wl, n=self.svc.ptest.n_short), kind="onboard_done", next="listen", address=True)
 
     # ------------------------------------------------------------------ prakriti test
-    def ptest_start(self, turn: Turn):
+    _FULL_WORDS = ("पूरा", "पूरी", "विस्तृत", "लंबा", "सारे सवाल", "सब सवाल", "full", "detailed", "complete test",
+                   "long test", "poora", "pura")
+
+    def wants_the_full_test(self, turn: Turn) -> bool:
+        low = f"{turn.text} {turn.wtext}".lower()
+        return any(w in low for w in self._FULL_WORDS)
+
+    def ptest_start(self, turn: Turn, short: Optional[bool] = None):
+        """The short test is the default: fifteen questions, five per dosha.
+
+        Sixty-two questions read aloud one at a time is a long sitting, and a vaidya testing this said so directly.
+        Anybody who asks for the full test still gets it — "पूरा प्रकृति परीक्षण"."""
         sess = turn.session
-        sess["ptest"] = {"order": list(self.svc.ptest.order), "i": 0, "answers": {}, "unclear": 0}
+        if short is None:
+            short = not self.wants_the_full_test(turn)
+        sess["ptest"] = {"order": self.svc.ptest.order_for(short), "i": 0, "answers": {},
+                         "unclear": 0, "short": short}
         sess["mode"] = "ptest"
         sess.pop("offer", None)
-        turn.log(self.name, "ptest_start", n=len(sess["ptest"]["order"]))
+        turn.log(self.name, "ptest_start", n=len(sess["ptest"]["order"]), short=short)
         self.ptest_ask(turn, intro=ph("pt_start", self._wl(turn)))
 
     def ptest_ask(self, turn: Turn, intro: str = ""):
@@ -217,7 +279,7 @@ class ProfileAgent(Agent):
         sess, wl = turn.session, self._wl(turn)
         pt = sess.pop("ptest")
         sess["mode"] = "idle"
-        res = self.svc.ptest.score(pt["answers"])
+        res = self.svc.ptest.score(pt["answers"], short=bool(pt.get("short")))
         turn.log(self.name, "ptest_done", pct=res["pct"], label=res["label"], complete=res["complete"])
         if not res["complete"]:
             return turn.say(ph("pt_incomplete", wl), kind="ptest_result", address=True)
@@ -298,7 +360,7 @@ class ProfileAgent(Agent):
         key = offer.get("ask", "")
         wl = self._wl(turn)
         if key == "onb_ask_ptest":
-            return turn.say(ph(key, wl, n=self.svc.ptest.n_questions), kind="repeat", next="listen")
+            return turn.say(ph(key, wl, n=self.svc.ptest.n_short), kind="repeat", next="listen")
         if key:
             return turn.say(ph(key, wl), kind="repeat", next="listen")
         turn.say(ph("sx_offer_more", wl), kind="repeat", next="listen")

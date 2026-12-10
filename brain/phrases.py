@@ -29,6 +29,13 @@ P = {
     "both_sources": {
         "hi": "शास्त्रीय सिद्धांत की दृष्टि से:",
         "en": "In terms of the classical principle:"},
+    "low_mood_note": {
+        "hi": "आपने जो बताया वह हल्की बात नहीं है, और उसे कहना भी आसान नहीं होता। मन लगातार भारी या उदास रहे तो "
+              "टेली-मानस 14416 पर नि:शुल्क बात की जा सकती है, और किसी भरोसेमंद व्यक्ति से कहना भी उतना ही काम आता है। "
+              "नींद के बारे में जो मैं बता सकता हूँ, वह साथ-साथ देख लेते हैं।",
+        "en": "What you have said is not a small thing, and saying it is not easy either. If the heaviness stays, "
+              "Tele-MANAS is free to call on 14416, and telling someone you trust helps just as much. Let us look "
+              "at the sleep side alongside that."},
     "roga_source": {
         "hi": "यह {refs} के आधार पर है।",
         "en": "This rests on {refs}."},

@@ -121,6 +121,22 @@ _DISTRESS = ["लगता है", "मन करता", "मन कर रह
              "zindagi", "jindagi", "hopeless", "depress", "lonely", "tired of"]
 
 
+# Low mood on its own. Not self-harm — there is no sign of that here — but not a thing to walk past either.
+# A vaidya testing this wrote "neend nhi aari + depress" and found that Aacharya went straight into a
+# questionnaire, opening with a question about thoughts of ending one's life, without a word about what had just
+# been said. Her note: offer Tele-MANAS, but with sympathy alongside it.
+_LOW_MOOD = ["उदास", "उदासी", "मन नहीं लग", "मन नही लग", "मन भारी", "निराश", "निराशा", "हताश", "डिप्रेश", "डिप्रेशन",
+             "अकेला महसूस", "अकेली महसूस", "रोना आ", "रोने का मन", "कुछ अच्छा नहीं लग", "दिल नहीं लग",
+             "udaas", "udas", "nirash", "hatash", "depress", "depressed", "depression", "low mood", "feeling low",
+             "man nahi lag", "mann nahi lag", "rona aa", "hopeless", "lonely", "feel alone"]
+
+
+def low_mood(text: str) -> bool:
+    """The person has said they feel low. Checked only on what they themselves wrote."""
+    t = _norm(text or "")
+    return _any(t, _LOW_MOOD)
+
+
 # "सिर में चोट लगी थी पर उल्टी नहीं हुई": the warning sign did not happen. ("उल्टी नहीं रुक रही" is NOT a negation.)
 _HEAD_NEG_AFTER = re.compile(
     r"^\s*(?:(?:भी|तो|बिल्कुल|बिलकुल|कोई|ज़रा|जरा|bilkul|koi|bhi)\s+){0,2}(?:नहीं|नही|nahi|nahin)\s*"

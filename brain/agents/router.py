@@ -282,7 +282,7 @@ class Router(Agent):
         strongest = max(h[1] for h in hits)
         return strongest <= 1 and _has_any(both, self._ABOUT_THE_SUBJECT)
 
-    def interrupt(self, turn: Turn) -> Optional[dict]:
+    def interrupt(self, turn: Turn, onboard_may_interrupt: bool = False) -> Optional[dict]:
         """In the middle of a flow: is this a clear new request rather than an answer to our question?"""
         if turn.yesno() in ("yes", "no", "skip", "repeat", "stop"):
             return None
@@ -298,9 +298,27 @@ class Router(Agent):
         # a questionnaire must never trap the person inside it.
         if d["intent"] in ("help", "identity", "hearing", "research", "prakriti_query", "name_query"):
             return d
+        if d["intent"] == "unknown" and onboard_may_interrupt and mode == "onboard":
+            # Onboarding gets a looser test than the other flows. Elsewhere a question has to *sound* like one,
+            # because an answer to "how many days?" can contain a domain word by accident. Here the four things we
+            # ask for — a name, an age, veg or non-veg, a town — contain no domain words at all, so a message about
+            # our subject that cannot be the answer is a question, however flatly it is phrased.
+            # "सर्दी में क्या खाना चाहिए" has no question word in it anywhere.
+            if self.is_about_our_subject(turn):
+                hits = self.flow_hits(_n(f"{turn.text} {turn.wtext}"))
+                return {"intent": "knowledge", "flow": hits[0][0] if hits else None,
+                        "why": "a question, not an onboarding answer"}
+            return self._gemini_interrupt(turn)
         if d["intent"] == "unknown" and mode != "onboard":
             return self._new_question(turn) or self._gemini_interrupt(turn)
         return None
+
+    def is_about_our_subject(self, turn) -> bool:
+        """The message talks about Ayurveda, a complaint or the classical texts — not about a person's own name,
+        age or town, which is what onboarding is asking for."""
+        both = _n(f"{turn.text} {turn.wtext}")
+        toks = words(both)
+        return bool(has_domain_word(toks) or self.flow_hits(both) or _has_any(both, self.SOURCE_WORDS))
 
     # The person was asked something and said something else entirely. A questionnaire must never trap anybody:
     # "चरक संहिता का संदर्भ समझाइए" in the middle of a symptom check is a new question, not an answer to it.

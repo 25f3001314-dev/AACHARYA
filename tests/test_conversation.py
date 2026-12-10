@@ -28,18 +28,30 @@ def test_the_name_is_used_in_replies_but_not_in_every_sentence(brain, talk):
     assert r.text.count("रमेश शर्मा") <= 1
 
 
+def test_the_short_test_is_the_default_and_the_full_one_is_still_available(brain, talk):
+    """A vaidya testing this said there were too many questions, and sixty-two read aloud is a long sitting."""
+    onboard(brain, talk, "d3s")
+    brain.chat("d3s", "प्रकृति परीक्षण", now=NOW)
+    assert len(brain.store.get_session("d3s")["ptest"]["order"]) == brain.svc.ptest.n_short == 15
+    brain.reset("d3f")
+    onboard(brain, talk, "d3f")
+    brain.chat("d3f", "पूरा प्रकृति परीक्षण करना है", now=NOW)
+    assert len(brain.store.get_session("d3f")["ptest"]["order"]) == brain.svc.ptest.n_questions
+
+
 def test_declining_the_prakriti_test_ends_onboarding_politely(brain, talk):
     r = talk(brain, "d2", "नमस्ते", "मेरा नाम सीता है", "तीस साल", "शाकाहारी", "दिल्ली", "नहीं")[-1]
     assert r.kind == "profile" and r.mode == "idle" and "प्रकृति परीक्षण" in r.text
     assert brain.get_profile("d2")["onboarded"] is True
 
 
-def test_full_prakriti_test_ends_with_a_dominant_dosha_and_saves_it(brain, talk):
+def test_the_prakriti_test_ends_with_a_prakriti_and_saves_it(brain, talk):
     onboard(brain, talk, "d3")
     last = answer_ptest(brain, "d3", "हाँ")
     assert last.kind == "ptest_result" and last.mode == "idle"
     prof = brain.get_profile("d3")
-    assert prof["prakriti"] in ("vata", "pitta", "kapha") or "-" in prof["prakriti"]
+    # Saying yes to every question means all three are dominant, and "tridosha" is the honest reading of that.
+    assert prof["prakriti"] in ("vata", "pitta", "kapha", "tridosha") or "-" in prof["prakriti"]
     assert set(prof["prakriti_pct"]) == {"vata", "pitta", "kapha"} and prof["prakriti_on"] == NOW.date().isoformat()
     assert "ग़लती" not in last.text and not output_problems(last.text)
 

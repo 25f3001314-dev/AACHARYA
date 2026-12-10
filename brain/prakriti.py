@@ -54,17 +54,33 @@ class PrakritiTest:
         plain = [g.gid for g in self.groups.values() if not g.sensitive]
         private = [g.gid for g in self.groups.values() if g.sensitive]
         self.order: List[str] = plain + private
+        # A vaidya testing this said plainly that there are too many questions, and sixty-two read aloud by a
+        # keychain is a long sitting by anyone's measure. The short test is five questions per dosha, chosen as the
+        # heaviest and least overlapping of each. Scoring already lowers the denominator for anything unanswered,
+        # so a short test gives honest percentages over what was actually asked — it is simply less finely grained,
+        # which is why the full test stays available for anybody who wants it.
+        short_ids = {i["id"] for i in data["items"] if i.get("short")}
+        self.short_order: List[str] = [g.gid for g in self.groups.values()
+                                       if any(iid in short_ids for iid in g.item_ids)]
 
     @property
     def n_questions(self) -> int:
         return len(self.order)
+
+    @property
+    def n_short(self) -> int:
+        return len(self.short_order)
+
+    def order_for(self, short: bool) -> List[str]:
+        return list(self.short_order) if short and self.short_order else list(self.order)
 
     def question(self, gid: str, lang: str = "hi") -> str:
         g = self.groups[gid]
         return g.hi if lang == "hi" else g.en
 
     # ------------------------------------------------------------------ scoring
-    def score(self, answers: Dict[str, str], tolerance: float = 10.0, min_answered: float = 0.75) -> dict:
+    def score(self, answers: Dict[str, str], tolerance: float = 10.0, min_answered: float = 0.75,
+              short: bool = False) -> dict:
         """`answers` maps a group id to 'yes', 'no' or 'skip'; a missing group counts as skipped."""
         got = {d: 0 for d in DOSHAS}
         skipped = {d: 0 for d in DOSHAS}
@@ -81,7 +97,17 @@ class PrakritiTest:
             denom = self.max[d] - skipped[d]
             answered[d] = round(denom / self.max[d], 3) if self.max[d] else 0.0
             pct[d] = round(100.0 * got[d] / denom, 1) if denom > 0 else 0.0
-        complete = all(answered[d] >= min_answered for d in DOSHAS)
+        if short:
+            # Judge completeness against what the short test itself covers, not against the full questionnaire:
+            # otherwise every short run would report itself unfinished.
+            reach = {d: 0 for d in DOSHAS}
+            for gid in self.short_order:
+                for iid in self.groups[gid].item_ids:
+                    it = self.items[iid]
+                    reach[it["dosha"]] += it["points"]
+            complete = all(self.max[d] - skipped[d] >= min_answered * reach[d] for d in DOSHAS if reach[d])
+        else:
+            complete = all(answered[d] >= min_answered for d in DOSHAS)
         label = label_from_pct(pct, tolerance) if complete else ""
         return {"points": got, "skipped_points": skipped, "pct": pct, "answered": answered,
                 "complete": complete, "label": label,

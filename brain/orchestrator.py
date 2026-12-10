@@ -261,9 +261,17 @@ class Brain:
         if mode in FLOW_MODES and not sess.get(mode):
             sess["mode"], mode = "idle", "idle"            # state lost: start clean
         if mode in FLOW_MODES:
-            new = self.router.interrupt(turn)
+            # During onboarding, a message that cannot be the answer to what we just asked is a question, and a
+            # questionnaire must never swallow one. See ProfileAgent.can_be_the_answer.
+            may = mode == "onboard" and not self.profile.can_be_the_answer(turn)
+            new = self.router.interrupt(turn, onboard_may_interrupt=may)
             if new:
                 turn.log("router", "interrupt", from_mode=mode, **new)
+                if may:
+                    # Onboarding is not abandoned for a question: it is answered, then the introduction carries on
+                    # from where it was.
+                    self._route(turn, new)
+                    return self.profile.onboarding_reask(turn)
                 self._leave_flow(turn, mode)
                 return self._route(turn, new)
             return self._continue_flow(turn, mode)

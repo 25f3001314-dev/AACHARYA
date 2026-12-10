@@ -14,7 +14,8 @@
    "points": 120,
    "en": "Does your skin remain oily throughout the year in comparison to others?",
    "hi": "क्या दूसरों की तुलना में आपकी त्वचा साल भर तैलीय, यानी चिकनी रहती है?",
-   "sensitive": false
+   "sensitive": false,
+   "short": true
   },
   {
    "id": "K2",
@@ -23,7 +24,8 @@
    "points": 120,
    "en": "Are your body hair and skin shiny, even when no oil or moisturiser is used?",
    "hi": "क्या बिना तेल या क्रीम लगाए भी आपके शरीर के बाल और त्वचा चमकदार रहते हैं?",
-   "sensitive": false
+   "sensitive": false,
+   "short": true
   },
   {
    "id": "K3A",
@@ -86,7 +88,8 @@
    "points": 120,
    "en": "Have you got a well-nourished and normally developed body? (You are neither malnourished nor obese.)",
    "hi": "क्या आपका शरीर सुपोषित और सामान्य रूप से विकसित है? यानी न बहुत दुबले हैं, न मोटे।",
-   "sensitive": false
+   "sensitive": false,
+   "short": true
   },
   {
    "id": "K7A",
@@ -113,7 +116,8 @@
    "points": 40,
    "en": "When you go for a morning walk or to college or office, do you walk slowly in comparison to others?",
    "hi": "क्या सैर पर या काम पर जाते समय आप दूसरों की तुलना में धीरे चलते हैं?",
-   "sensitive": false
+   "sensitive": false,
+   "short": true
   },
   {
    "id": "K8A",
@@ -140,7 +144,8 @@
    "points": 40,
    "en": "Are you late to develop/suffer from symptoms after exposure to common causative factors? (For example, during seasonal changes, when your friends easily catch flu, you are still healthy among them.)",
    "hi": "क्या मौसम बदलने पर, जब दूसरे आसानी से बीमार पड़ते हैं, तब भी आप देर से बीमार होते हैं या स्वस्थ रहते हैं?",
-   "sensitive": false
+   "sensitive": false,
+   "short": true
   },
   {
    "id": "K9",
@@ -239,7 +244,8 @@
    "points": 17,
    "en": "Does the temperature of your oral cavity remain towards the upper limit of the normal range?",
    "hi": "क्या आपके मुँह के अंदर का तापमान सामान्य से कुछ ऊपर, यानी गर्म रहता है?",
-   "sensitive": false
+   "sensitive": false,
+   "short": true
   },
   {
    "id": "P1D",
@@ -257,7 +263,8 @@
    "points": 17,
    "en": "Do you feel excessive hunger and thirst in comparison to others?",
    "hi": "क्या आपको दूसरों से बहुत ज़्यादा भूख और प्यास लगती है?",
-   "sensitive": false
+   "sensitive": false,
+   "short": true
   },
   {
    "id": "P1F",
@@ -293,7 +300,8 @@
    "points": 24,
    "en": "Do you have the ability to digest large quantities of food easily?",
    "hi": "क्या आप ज़्यादा मात्रा में खाया हुआ खाना आसानी से पचा लेते हैं?",
-   "sensitive": false
+   "sensitive": false,
+   "short": true
   },
   {
    "id": "P2C",
@@ -338,7 +346,8 @@
    "points": 60,
    "en": "In comparison to others, do you pass urine and stool in large quantities and perspire more?",
    "hi": "क्या दूसरों की तुलना में आपका मल-मूत्र ज़्यादा मात्रा में होता है और पसीना भी ज़्यादा आता है?",
-   "sensitive": false
+   "sensitive": false,
+   "short": true
   },
   {
    "id": "P4",
@@ -347,7 +356,8 @@
    "points": 120,
    "en": "Do your friends complain of a bad smell being emitted from your body and mouth?",
    "hi": "क्या आपके दोस्त कभी आपके शरीर या मुँह से बदबू आने की शिकायत करते हैं?",
-   "sensitive": false
+   "sensitive": false,
+   "short": true
   },
   {
    "id": "P5",
@@ -428,7 +438,8 @@
    "points": 120,
    "en": "Do you keep your joints, eyes, eyebrows, jaw, lips, tongue, head, shoulders, hands and feet frequently moving?",
    "hi": "क्या आपके जोड़, आँखें, भौंहें, जबड़ा, होंठ, जीभ, सिर, कंधे, हाथ और पैर अक्सर हिलते रहते हैं?",
-   "sensitive": false
+   "sensitive": false,
+   "short": true
   },
   {
    "id": "V4A",
@@ -437,7 +448,8 @@
    "points": 60,
    "en": "Are you considered talkative among your friends?",
    "hi": "क्या दोस्तों में आपको ज़्यादा बोलने वाला माना जाता है?",
-   "sensitive": false
+   "sensitive": false,
+   "short": true
   },
   {
    "id": "V4B",
@@ -527,7 +539,8 @@
    "points": 60,
    "en": "Do you shiver in winter more than your friends?",
    "hi": "क्या सर्दी में आप दोस्तों से ज़्यादा काँपते हैं?",
-   "sensitive": false
+   "sensitive": false,
+   "short": true
   },
   {
    "id": "V6B",
@@ -545,7 +558,8 @@
    "points": 120,
    "en": "Are your nails, teeth, hands, feet and hairs on your body and face rough?",
    "hi": "क्या आपके नाखून, दाँत, हाथ-पैर और शरीर व चेहरे के बाल रूखे-खुरदरे हैं?",
-   "sensitive": false
+   "sensitive": false,
+   "short": true
   },
   {
    "id": "V8A",
@@ -554,7 +568,8 @@
    "points": 60,
    "en": "Do you have cracks on the body, especially on the heels?",
    "hi": "क्या आपके शरीर पर, खासकर एड़ियों में, दरारें पड़ जाती हैं?",
-   "sensitive": false
+   "sensitive": false,
+   "short": true
   },
   {
    "id": "V8B",
@@ -565,5 +580,6 @@
    "hi": "क्या हिलने-डुलने पर आपके जोड़ों से चटकने की आवाज़ आती है?",
    "sensitive": false
   }
- ]
+ ],
+ "short_note_hi": "छोटा परीक्षण: पंद्रह सवाल, हर दोष के पाँच।"
 }

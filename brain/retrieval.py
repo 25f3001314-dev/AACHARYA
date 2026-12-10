@@ -366,6 +366,12 @@ class HybridRetriever:
                 if asked_doshas and "prakriti" in tags and tags & _DOSHAS:
                     # "pitta prakriti": the pure pitta passage, not the vata-pitta or pitta-kapha one
                     scores[pid] -= 0.06 * len((tags & _DOSHAS) ^ asked_doshas)
+        # A passage that covers the whole question outranks one that covers part of it. "ठंड लग रही है" was being
+        # answered with the Hemanta season passage — pushed up by the seasonal nudge above, though it covered 41%
+        # of the question, while the passage written for feeling cold covered all of it. The nudge is right for a
+        # question about the season; it should not beat a passage that actually answers what was asked.
+        for pid in list(scores):
+            scores[pid] += 0.15 * cov.get(pid, 0.0)
         ranked = sorted(scores.items(), key=lambda kv: kv[1], reverse=True)[:k]
         hits = [Hit(by_id[i], s, cov.get(i, 0.0), anchored=anchor.get(i, False), n_concepts=nc.get(i, 0),
                     off_topic=self._off_topic(by_id[i], asked_flows), unknown_subject=unknown) for i, s in ranked]

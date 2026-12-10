@@ -79,7 +79,19 @@
       "common_cold": 3,
       "allergic": 2
      },
-     "no": {}
+     "no": {},
+     "already_yes": [
+      "नाक बह",
+      "नाक बहना",
+      "छींक",
+      "जुकाम",
+      "जुखाम",
+      "runny nose",
+      "sneez",
+      "nazla",
+      "नज़ला"
+     ],
+     "already_no": []
     },
     {
      "id": "dry",
@@ -92,7 +104,26 @@
      },
      "no": {
       "kapha_cough": 1
-     }
+     },
+     "already_yes": [
+      "सूखी खांसी",
+      "सूखी खाँसी",
+      "सुखी खांसी",
+      "खांसी सूखी",
+      "dry cough",
+      "sukhi khansi"
+     ],
+     "already_no": [
+      "कफ",
+      "बलगम",
+      "कफ़",
+      "खखार",
+      "phlegm",
+      "balgam",
+      "kaf",
+      "mucus",
+      "गले में कफ"
+     ]
     },
     {
      "id": "phlegm",
@@ -104,7 +135,21 @@
       "kapha_cough": 4,
       "common_cold": 1
      },
-     "no": {}
+     "no": {},
+     "already_yes": [
+      "कफ",
+      "बलगम",
+      "कफ़",
+      "खखार",
+      "phlegm",
+      "balgam",
+      "गले में कफ"
+     ],
+     "already_no": [
+      "सूखी खांसी",
+      "सूखी खाँसी",
+      "dry cough"
+     ]
     },
     {
      "id": "allergy",

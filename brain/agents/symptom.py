@@ -14,6 +14,7 @@ Everything said comes from data/symptom_flows.json.
 """
 from ..nlu import parse_duration_days
 from ..phrases import ph
+from ..safety import low_mood
 from ..safety import GUESS_NOTE, red_flag_message
 from .base import Agent, Turn
 from .safety_agent import risk_flags
@@ -38,10 +39,46 @@ class SymptomAgent(Agent):
             "dur": dur, "restricted": restricted, "unclear": 0}
         turn.session["mode"] = "symptom"
         turn.session.pop("offer", None)
-        turn.log(self.name, "start", flow=fid, restricted=restricted, duration_days=dur)
+        self._answer_from_the_complaint(turn, st, f)
+        turn.log(self.name, "start", flow=fid, restricted=restricted, duration_days=dur,
+                 prefilled=st.get("prefilled", []))
         if not f["red_flags"]:
             st["stage"] = "q"
-        self._ask(turn, intro=ph("sx_start", turn.wlang, name=f["name"][turn.wlang]))
+        intro = ph("sx_start", turn.wlang, name=f["name"][turn.wlang])
+        if low_mood(turn.text) or (turn.wtext != turn.text and low_mood(turn.wtext)):
+            # Somebody who has just said they feel low is answered before they are questioned. The screening
+            # questions still follow; they simply do not come first, and not in silence.
+            intro = ph("low_mood_note", turn.wlang) + " " + intro
+            turn.log(self.name, "low_mood_noted")
+        self._ask(turn, intro=intro)
+
+    @staticmethod
+    def _answer_from_the_complaint(turn: Turn, st: dict, f: dict):
+        """Score, and then skip, any question the opening sentence has already answered.
+
+        A vaidya testing this wrote "खांसी हो रही है गले में कफ है" and was then asked "is the cough dry, with no
+        phlegm?" — a question she had just answered in the same breath. Worse, a careless reply to it produced
+        वातज कास for what is plainly कफज. Her other note was that there are too many questions; this is the same
+        fault seen from the other side.
+
+        Only unmistakable words count, and only from the person's own opening sentence. Anything the complaint does
+        not settle is still asked."""
+        text = f"{turn.text} {turn.wtext}".lower()
+        keep, done = [], []
+        for qid in st["q"]:
+            q = next(x for x in f["questions"] if x["id"] == qid)
+            yes_words = q.get("already_yes") or []
+            no_words = q.get("already_no") or []
+            said = ("yes" if any(w.lower() in text for w in yes_words)
+                    else "no" if any(w.lower() in text for w in no_words) else None)
+            if said is None:
+                keep.append(qid)
+                continue
+            for cid, w in (q.get(said) or {}).items():
+                st["scores"][cid] = st["scores"].get(cid, 0.0) + w
+            st["answered"] += 1
+            done.append(f"{qid}={said}")
+        st["q"], st["prefilled"] = keep, done
 
     @staticmethod
     def _tiny(turn: Turn) -> bool:
