@@ -1,0 +1,125 @@
+{
+ "id": "grahani",
+ "name_hi": "ग्रहणी दोष और अग्निमांद्य",
+ "name_en": "Grahani Dosha and weak digestive fire",
+ "modern_hi": "पाचन का बिगड़ना, पेट भारी रहना और बार-बार दस्त या कब्ज़ की अदला-बदली — चरक इसे ग्रहणी दोष कहते हैं",
+ "modern_en": "digestion gone wrong, a heavy abdomen, stool alternating between loose and bound — Charaka calls this grahani dosha",
+ "names": [
+  "ग्रहणी",
+  "ग्रहणी दोष",
+  "अग्निमांद्य",
+  "अजीर्ण",
+  "grahani",
+  "agnimandya",
+  "ajirna",
+  "ibs"
+ ],
+ "loose": [
+  "पाचन",
+  "पाचन की समस्या",
+  "पेट खराब",
+  "पेट भारी",
+  "गैस",
+  "अपच",
+  "भूख न लगना",
+  "भूख नहीं लगती",
+  "बदहजमी",
+  "दस्त",
+  "पतला पाखाना",
+  "आँव",
+  "indigestion",
+  "digestion",
+  "loose motion",
+  "bloating",
+  "pet kharab",
+  "apach",
+  "badhazmi",
+  "bhookh na lagna",
+  "gas"
+ ],
+ "chapters": [
+  {
+   "ref_hi": "चरक संहिता, चिकित्सास्थान 15",
+   "ref_en": "Charaka Samhita, Cikitsasthana 15",
+   "key": "ci15"
+  }
+ ],
+ "device_hi": "अग्नि समय से चलती है, इसलिए आचार्य आपके भोजन का नियत समय और दो भोजनों के बीच का अंतर याद दिला सकता है।",
+ "device_en": "The digestive fire runs on a clock, so Aacharya can remind you of your fixed meal time and the gap between two meals.",
+ "fields": {
+  "nidana": {
+   "hi": "चरक कारण गिनाते हैं: भोजन छोड़ देना, अजीर्ण, अति भोजन, बेवक़्त खाना, अपथ्य-भारी-ठंडा-अति रूखा और बासी भोजन, वमन-विरेचन-स्नेहन का गलत प्रयोग, रोग से शरीर का घटना, देश-ऋतु के विपरीत आहार, और वेग रोकना। इनसे अग्नि बिगड़ती है, और तब वह हल्के से हल्का भोजन भी नहीं पचाती — अनपचा अन्न खट्टा होकर विष जैसा काम करता है।",
+   "en": "Charaka's causes: skipping food, indigestion, over-eating, eating at irregular hours, unwholesome, heavy, cold, excessively dry and stale food, the wrong use of emesis, purgation and oleation, the body wasting through illness, food against one's country and season, and holding back the natural urges. These vitiate the fire, and then it will not digest even the lightest food — the undigested food turns sour and acts like a poison.",
+   "verses": [
+    "Ci.15.42",
+    "Ci.15.43",
+    "Ci.15.44"
+   ]
+  },
+  "purvarupa": {
+   "hi": "ग्रहणी के पूर्वरूप चरक ने गिनाए हैं: प्यास, सुस्ती, बल घटना, भोजन देर से या कठिनाई से पचना, और शरीर का भारी रहना। अजीर्ण के तत्काल लक्षण वे अलग बताते हैं — पेट रुका हुआ लगना, कमज़ोरी, सिरदर्द, चक्कर, कमर और पीठ की जकड़न, जँभाई, शरीर दर्द, प्यास, उल्टी और अरुचि।",
+   "en": "The premonitory signs of grahani Charaka lists as: thirst, torpor, loss of strength, food digesting late or with difficulty, and a heavy body. The immediate signs of indigestion he gives separately — a sense of stasis in the gut, weakness, headache, giddiness, stiffness of the back and waist, yawning, body-ache, thirst, vomiting and loss of appetite.",
+   "verses": [
+    "Ci.15.55",
+    "Ci.15.45"
+   ]
+  },
+  "rupa": {
+   "hi": "ग्रहणी दोष की परिभाषा चरक यह देते हैं: जब पचा और अनपचा अन्न मिलकर नीचे जाने लगे, वह ग्रहणी दोष है। वात वाले प्रकार में भोजन दर्द के साथ पचता है, खट्टी डकार आती है, गला-मुँह सूखता है, भूख-प्यास बढ़ जाती है, कान में आवाज़ होती है, पसली-जाँघ-कमर-गर्दन में बार-बार दर्द उठता है, और शरीर दुबला पड़ता है। खाने के बाद और पचने के बाद पेट फूलता है।",
+   "en": "Charaka's definition: when digested and undigested food together flow downwards, that is grahani dosha. In the Vata type food digests painfully, there is sour eructation, dryness of throat and mouth, hunger and thirst rise, there are noises in the ears, repeated pain in the sides, thighs, groins and neck, and the body grows thin. The abdomen distends during digestion and at the end of it.",
+   "verses": [
+    "Ci.15.52",
+    "Ci.15.59",
+    "Ci.15.60",
+    "Ci.15.61",
+    "Ci.15.62",
+    "Ci.15.63",
+    "Ci.15.64"
+   ]
+  },
+  "sutra": {
+   "hi": "यह अध्याय अग्नि की महिमा से शुरू होता है और वही इसका सूत्र है। चरक कहते हैं कि आयु, रंग, बल, स्वास्थ्य, उत्साह, पुष्टि, ओज और प्राण — सब अग्नि से हैं; अग्नि बुझ जाए तो मनुष्य नहीं रहता, और बिगड़ जाए तो रोगी होने लगता है। इसलिए ग्रहणी में पहला काम अन्न बढ़ाना नहीं, अग्नि सँभालना है। वे यह भी कहते हैं कि जो भोजन शरीर को पोसता है, वही अग्नि के बिना शरीर का कुछ नहीं बना सकता।",
+   "en": "The chapter opens with the greatness of the digestive fire, and that is its principle. Charaka says that life-span, complexion, strength, health, enthusiasm, plumpness, vital essence and the breaths all come from the fire; when it is extinguished the person is gone, and when it is deranged he begins to ail. So in grahani the first work is not to add food but to steady the fire. He adds that the very food which nourishes the body can build nothing from it without the fire.",
+   "verses": [
+    "Ci.15.3",
+    "Ci.15.4",
+    "Ci.15.5"
+   ]
+  },
+  "pathya": {
+   "hi": "नियत समय पर भोजन, गरम और हल्का, और उतना ही जितना पच जाए। ग्रहणी में चरक छाछ को श्रेष्ठ कहते हैं — वह दीपन है, कसैली है और हल्की है, और ताज़ी बनी छाछ किसी दोष को नहीं भड़काती, इसलिए तीनों प्रकारों में काम आती है। भोजन के बाद ताज़ी छाछ लेने की बात वे अलग से कहते हैं।",
+   "en": "Food at a fixed hour, warm and light, and only as much as will digest. In grahani Charaka calls buttermilk the best — it kindles the fire, is astringent and light, and freshly made buttermilk irritates nothing, so it serves in all three types. Taking fresh buttermilk after the meal he mentions separately.",
+   "verses": [
+    "Ci.15.117",
+    "Ci.15.118",
+    "Ci.15.119",
+    "Ci.15.145"
+   ]
+  },
+  "apathya": {
+   "hi": "बासी और ठंडा भोजन, अति रूखा और भारी भोजन, बेवक़्त खाना और बार-बार कुछ न कुछ खाते रहना, अति भोजन और भोजन छोड़ देना — दोनों। और वेग रोकना, जिसे चरक इसी सूची में रखते हैं। जब तक पिछला भोजन पचा न हो, अगला न लें; चरक अजीर्ण पर खाया भोजन अगली ग्रहणी का कारण बताते हैं।",
+   "en": "Stale and cold food, excessively dry and heavy food, eating at odd hours and nibbling through the day, over-eating and skipping meals — both. And holding back the natural urges, which Charaka puts in the same list. Do not take the next meal until the last one has digested; Charaka names food eaten on indigestion as the cause of the next grahani.",
+   "verses": [
+    "Ci.15.42",
+    "Ci.15.43",
+    "Ci.15.44",
+    "Ci.15.71"
+   ]
+  },
+  "doctor": {
+   "hi": "पाचन की शिकायत अक्सर आहार से सँभल जाती है, पर कुछ संकेत जाँच माँगते हैं: पाख़ाने में खून या काला पाख़ाना, लगातार उल्टी, बिना कोशिश वज़न गिरना, रात में दर्द से नींद टूटना, दो हफ़्ते से ज़्यादा चलते दस्त, तेज़ बुखार के साथ पेट दर्द, या निगलने में कठिनाई। इनमें डॉक्टर से जाँच कराएँ, घरेलू उपाय पर समय न गँवाएँ। चरक भी ग्रहणी के तीनों दोष वाले रूप को अलग और कठिन मानते हैं।",
+   "en": "Digestive complaints often settle with food, but some signs call for investigation: blood in the stool or black stool, persistent vomiting, weight falling without trying, pain that wakes you at night, diarrhoea running past two weeks, abdominal pain with high fever, or difficulty swallowing. In these, get examined by a doctor rather than spending time on home measures. Charaka too treats the three-humour form of grahani as separate and difficult.",
+   "verses": [
+    "Ci.15.72"
+   ]
+  },
+  "why": {
+   "hi": "चरक पाचन को जीवन की जड़ मानते हैं, इसलिए ग्रहणी में सलाह पहले समय की होती है और कितना खाया जाए इसकी, फिर किसी औषधि की। अग्नि सँभल जाए तो आहार अपना काम करता है।",
+   "en": "Charaka takes digestion to be the root of life, so in grahani the advice is first about when you eat and how much, and only then about any medicine. Once the fire steadies, food does its own work.",
+   "verses": [
+    "Ci.15.4",
+    "Ci.15.5"
+   ]
+  }
+ }
+}

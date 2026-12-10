@@ -15,7 +15,12 @@ from ..safety import (DISCLAIMER, belief_message, caution_flags, caution_message
 from ..textutil import sentences
 from .base import Agent, Turn
 
-DISCLAIMER_EVERY_S = 600          # plain answers repeat the disclaimer at most once in ten minutes
+DISCLAIMER_EVERY_S = 600          # a risk-group caution is repeated at most once in ten minutes
+# "This is general advice, not a substitute for a doctor" is true, and a person who has read it under every answer
+# all week has stopped reading it — which is the one thing a safety line must not become. On a plain answer it is
+# shown once a day. It is NOT governed by this on a symptom result or a caution, where an actual remedy is being
+# suggested and the line is the point.
+PLAIN_DISCLAIMER_EVERY_S = 86400
 _SESSION_FLAG_TTL_S = 6 * 3600     # risk flags (pregnancy, diabetes ...) mentioned earlier are remembered for six hours
 _ANSWER_KINDS = {"answer", "answer_weak", "answer_general", "yoga"}
 _ALWAYS_DISCLAIM = {"symptom_result", "caution"}
@@ -119,7 +124,7 @@ class SafetyAgent(Agent):
                 sess["caution_ts"] = turn.ts
                 added.append("child" if child else "caution")
         disclaim = kind in _ALWAYS_DISCLAIM
-        if kind in _ANSWER_KINDS and turn.ts - turn.session.get("disclaimer_ts", -1e18) >= DISCLAIMER_EVERY_S:
+        if kind in _ANSWER_KINDS and turn.ts - turn.session.get("disclaimer_ts", -1e18) >= PLAIN_DISCLAIMER_EVERY_S:
             disclaim = True
         if disclaim:
             extras.append(DISCLAIMER.get(lang) or DISCLAIMER["en"])

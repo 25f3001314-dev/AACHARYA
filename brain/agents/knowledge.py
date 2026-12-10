@@ -27,7 +27,7 @@ from ..prompt import join_context, source_budget
 from ..retrieval import Hit, tier_for
 from ..safety import detect_red_flag, has_nonveg, out_of_scope, output_problems, strip_unsafe_sentences
 from ..textutil import extract_answer, sentences, words
-from .base import Agent, Turn
+from .base import FLOW_MODES, Agent, Turn
 
 _WORK_HI = {
     "Charaka Samhita": "चरक संहिता", "Sushruta Samhita": "सुश्रुत संहिता", "Ashtanga Hridaya": "अष्टांग हृदय",
@@ -298,7 +298,13 @@ class KnowledgeAgent(Agent):
         hits, tier = self._understood(turn, flow_hint, hits, tier)
         if turn.done:                                   # Gemini recognised small talk (what can you do, thanks) that the word lists missed
             return
+        named = self._disease_first(turn, flow_hint)    # the illness called by its name: Charaka's chapter answers it
+        if named:
+            return self._speak(turn, named, "answer_roga")
         if tier == "none" and not self.in_scope(turn):
+            disease = self._disease_answer(turn, tier)     # "प्रमेह में क्या खाएँ" — Charaka has a chapter on it
+            if disease:
+                return self._speak(turn, disease, "answer_roga")
             second = self._second_opinion(turn, tier)      # "स्रोतस् क्या है" is our subject, just not our corpus
             if second:
                 return turn.say(" ".join([second, ph("kosha_unverified", wl)]), kind="answer_kosha")
@@ -315,7 +321,10 @@ class KnowledgeAgent(Agent):
             elif tier == "none" and status == "ok" and text and rep.get("reason") in (None, "not_grounded") and not output_problems(text):
                 answer = text                      # general knowledge from the model, no passage to ground it on
             else:
-                # Our own corpus has nothing. Before saying so, ask the second source.
+                # Our own corpus has nothing. Before saying so, ask the disease layer and then the second source.
+                disease = self._disease_answer(turn, tier)
+                if disease:
+                    return self._speak(turn, disease, "answer_roga")
                 second = self._second_opinion(turn, tier)
                 if second:
                     return turn.say(" ".join([ph("kosha_prefix", wl), second, ph("kosha_unverified", wl)]),
@@ -339,14 +348,25 @@ class KnowledgeAgent(Agent):
         elif tier == "none":
             parts.append(ph("general_prefix", wl))
         parts.append(answer)
-        if tier != "strong":
-            # Our corpus only half-answered it. The second source may hold the principle behind the question; both
-            # are reported, each named, and the person sees where each part came from.
-            second = self._second_opinion(turn, tier)
-            if second:
-                parts.append(ph("both_sources", wl))
-                parts.append(second)
-                parts.append(ph("kosha_unverified", wl))
+        if tier == "strong":
+            # The answer stands on its own, so only the one line a person with a long illness is really after: why
+            # this is the advice at all.
+            why = self._why_line(turn, answer)
+            if why:
+                parts.append(why)
+        else:
+            # Our corpus only half-answered it. If the person named an illness, Charaka's chapter on it is the better
+            # second voice; otherwise the Kosha may hold the principle behind the question. Either way, each part
+            # says where it came from.
+            disease = self._disease_answer(turn, tier)
+            if disease:
+                parts.append(disease)
+            else:
+                second = self._second_opinion(turn, tier)
+                if second:
+                    parts.append(ph("both_sources", wl))
+                    parts.append(second)
+                    parts.append(ph("kosha_unverified", wl))
         tip = self._prakriti_tip(turn, used, answer)
         if tip:
             parts.append(tip)
@@ -390,6 +410,98 @@ class KnowledgeAgent(Agent):
         hits2, tier2, info2 = self.retrieve(turn, flow_hint)
         turn.log("retriever", "search_again", mode=self.svc.retriever.mode, **info2)
         return hits2, tier2
+
+    def _speak(self, turn: Turn, text: str, kind: str):
+        """Say something, letting Gemini word it for the ear first.
+
+        The disease and Kosha answers are assembled from fields and phrases, which reads correctly but sounds like a
+        form being filled in. They are read aloud on a keychain, so they go through the same rewording as any other
+        answer — and through the same guard, which rejects the rewording outright if a number, a negation, a warning
+        or a chapter name has moved."""
+        enh = self.svc.enhancer
+        if text and enh and enh.active("polish"):
+            text, prep = enh.polish(turn, text, [])
+            turn.log("gemini", "polish", kind=kind, **prep)
+        return turn.say(text, kind=kind)
+
+    def _disease_first(self, turn: Turn, flow_hint: Optional[str]) -> str:
+        """The disease layer's answer, taken *before* the corpus is allowed to speak.
+
+        This is the one place where another source outranks Aacharya's own corpus, and it is deliberate. When somebody
+        calls an illness by its name — "ग्रहणी दोष क्या है", "तमक श्वास के लक्षण", "प्रमेह में क्या खाऊँ" — the corpus
+        tends to return a definition, or a passage that merely shares a word, while Charaka has a whole chapter on
+        exactly that question, in exactly the order the person is asking in. Only the five illnesses with a chapter
+        behind them qualify, and only when the name itself is used; a complaint in ordinary words
+        ("नींद नहीं आती") still goes to the corpus, which is written for it.
+
+        Nothing here touches safety: emergencies, dose questions and unsafe beliefs are decided before any agent runs.
+        A conversation already inside a symptom or yoga flow is left alone, because the person is answering a question
+        we asked rather than starting a new one — note that this is the session's mode, not the router's flow hint,
+        which is merely the complaint this sentence looks like."""
+        if turn.session.get("mode") in FLOW_MODES:
+            return ""
+        if out_of_scope(f"{turn.text} {turn.wtext}"):
+            # "प्रमेह में इसकी कितनी मात्रा लूँ" names an illness we hold a chapter for, and is still a dose question.
+            # This layer is allowed to outrank the corpus; it is never allowed to outrank a refusal.
+            return ""
+        agent = getattr(self.svc, "roga_agent", None)
+        if not agent or not agent.available():
+            return ""
+        roga = agent.look_up(turn, named_only=True)
+        if not roga:
+            return ""
+        if not self._illness_is_the_subject(turn):
+            return ""
+        return agent.answer_for(turn, roga)
+
+    @staticmethod
+    def _illness_is_the_subject(turn: Turn) -> bool:
+        """Naming an illness is not the same as asking about it.
+
+        "ग्रहणी दोष क्या है" is a question about an illness. A long, multi-part question that happens to mention sleep
+        or digestion on its way to asking something else is not, and answering it with a chapter summary is worse than
+        useless — it answers a question nobody asked. So the disease layer only takes over a short question: the
+        illness has to be what the sentence is about, not a word inside it."""
+        text = (turn.text or turn.wtext or "").strip()
+        if len(sentences(text)) > 2:
+            return False
+        return len(words(text)) <= 14
+
+    def _disease_answer(self, turn: Turn, tier: str) -> str:
+        """The disease-level answer, when the person named one of the illnesses Aacharya holds a Charaka chapter for.
+
+        It is asked before the Kosha, because somebody who says "मुझे प्रमेह है, क्या करूँ" is asking about their
+        illness and not about a classical concept. It is not asked when our own corpus answered squarely, so a
+        chapter summary never arrives on top of an answer that was already right.
+
+        Unlike the corpus and the Kosha, this one is only consulted when the disease is *named*. First-person wording
+        is welcome here — "my sugar", "मेरा दमा" — because the illness is exactly what such a person means."""
+        agent = getattr(self.svc, "roga_agent", None)
+        if tier == "strong" or not agent or not agent.available():
+            return ""
+        if not self._illness_is_the_subject(turn):
+            return ""
+        roga = agent.look_up(turn, named_only=True)
+        if not roga:
+            return ""
+        return agent.answer_for(turn, roga)
+
+    def _why_line(self, turn: Turn, answer: str) -> str:
+        """One sentence on why the advice for a named illness is what it is, to sit under an answer that already
+        stands on its own. This is the whole point of holding the Charaka chapters: a person who has lived with an
+        illness for years has been told what to do many times and never told why."""
+        agent = getattr(self.svc, "roga_agent", None)
+        if not answer or not agent or not agent.available():
+            return ""
+        if not self._illness_is_the_subject(turn):
+            return ""
+        roga = agent.look_up(turn)      # loose wording is welcome here: one sentence of context, not an answer
+        if not roga:
+            return ""
+        line = agent.why_line(turn, roga)
+        if not line:
+            return ""
+        return " ".join([ph("roga_why", turn.wlang), line])
 
     def _second_opinion(self, turn: Turn, tier: str) -> str:
         """What the second source says about this question, or "" — asked only when our own corpus fell short, so a

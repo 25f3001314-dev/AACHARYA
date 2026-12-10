@@ -29,6 +29,26 @@ P = {
     "both_sources": {
         "hi": "शास्त्रीय सिद्धांत की दृष्टि से:",
         "en": "In terms of the classical principle:"},
+    "roga_source": {
+        "hi": "यह {refs} के आधार पर है।",
+        "en": "This rests on {refs}."},
+    "roga_unverified": {
+        "hi": "शब्द मेरे हैं; श्लोकों का अंग्रेज़ी अनुवाद एक सार्वजनिक डेटासेट से लिया गया है और मैंने उसे छपे ग्रंथ से मिलाकर नहीं देखा है। "
+              "किसी भी मात्रा या योग के लिए वैद्य से पूछिए।",
+        "en": "The words are mine; the English translation of the verses comes from a public dataset and I have not "
+              "checked it against the printed text. For any quantity or formulation, ask a vaidya."},
+    "roga_more": {
+        "hi": "पथ्य-अपथ्य, पूर्वरूप या चिकित्सा सूत्र में से जो जानना हो, पूछ लीजिए।",
+        "en": "Ask me for the diet, the early signs or the line of treatment, whichever you want next."},
+    "roga_why": {
+        "hi": "यह सलाह क्यों दी जाती है:",
+        "en": "Why this advice is given:"},
+    "roga_verse_prefix": {
+        "hi": "{name} के {label} पर चरक का मूल अंश, अंग्रेज़ी अनुवाद में:",
+        "en": "Charaka's own passage on {label} in {name}, in English translation:"},
+    "roga_verse_note": {
+        "hi": "यह अनुवाद एक सार्वजनिक डेटासेट से है, मेरा नहीं, और छपे ग्रंथ से मिलाया नहीं गया है।",
+        "en": "That translation is from a public dataset, not mine, and has not been checked against print."},
     "no_verse": {
         "hi": "मेरे पास ग्रंथों का पूरा मूल पाठ नहीं है, इसलिए मैं किसी पेज या श्लोक संख्या का पाठ नहीं सुना सकता; अंदाज़े से श्लोक गढ़ना गलत होगा। "
               "मेरे पास अध्याय-स्तर के सारांश हैं और उन्हीं के आधार पर मैं विषय समझा सकता हूँ। किस विषय पर जानना है?",

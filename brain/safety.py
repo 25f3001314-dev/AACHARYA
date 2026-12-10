@@ -335,7 +335,11 @@ def out_of_scope(text):
 # "<name> की मात्रा / की खुराक / ki matra / ki khurak": asking the amount of a named thing. Questions about how much
 # food, water or sleep to have are not this, and are answered normally.
 _DOSE_OF_SOMETHING = re.compile(r"(?:की|का|के|ki|ka|ke)\s+(?:मात्रा|मात्रा|खुराक|matra|maatra|khurak|dose)"
-                                r"|(?:मात्रा|खुराक|matra|khurak)\s+(?:कितनी|कितना|kitni|kitna)", re.IGNORECASE)
+                                r"|(?:मात्रा|खुराक|matra|khurak)\s+(?:कितनी|कितना|kitni|kitna)"
+                                # "<name> की कितनी मात्रा लूँ": the amount word comes after the question word, which
+                                # the two patterns above both miss.
+                                r"|(?:कितनी|कितना|कितने|kitni|kitna|kitne)\s+(?:मात्रा|खुराक|matra|maatra|khurak|dose)",
+                                re.IGNORECASE)
 _FOOD_AMOUNT_OK = ("पानी", "जल", "भोजन", "खाना", "आहार", "नींद", "water", "food", "sleep", "meal", "दूध कितना", "व्यायाम", "exercise")
 
 

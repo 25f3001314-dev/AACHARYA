@@ -70,10 +70,25 @@ chooses which of the three are on. Without a key nothing changes.
 **History.** The last `AACHARYA_HISTORY_MAX` (500) turns of each device are kept in SQLite so the web page can show the earlier
 conversation; `AACHARYA_HISTORY=0` turns it off, and "मेरी जानकारी मिटाएँ" / `DELETE /profile` erases it with the profile.
 
-**Two sources.** Aacharya's own corpus answers first; where it has nothing, a second source is asked: the Siddhanta
-Kosha dataset of 162 classical principles with their verses, by Sparsh Varshney, used under CC BY 4.0 and credited in
-`brain/data/kosha/SOURCE.md` and in every answer that uses it. It is never consulted for a personal health question,
-and a verse is quoted only when the dataset actually holds one.
+**Three sources.** Aacharya's own corpus (136 passages) answers first, because it is written for a person at home
+describing a complaint.
+
+Where somebody calls an illness by its name — "ग्रहणी दोष क्या है", "प्रमेह में क्या खाऊँ" — a **disease layer**
+answers instead, from the Charaka Samhita: five long-term illnesses (प्रमेह, तमक श्वास, सन्धिगत वात, ग्रहणी दोष,
+अनिद्रा) written up in Hindi in Charaka's own order — निदान, पूर्वरूप, रूप, चिकित्सा सूत्र, पथ्य, अपथ्य, कब डॉक्टर —
+with the chapter and verses named for every field, so a vaidya can check any sentence quickly. Under an answer that
+already stands on its own it adds one line: why the advice is what it is. The six cited chapters are kept verbatim in
+`brain/data/roga/source/`, whose `SOURCE.md` states the chain of custody plainly, including that the dataset it came
+from carries no licence and that nobody here has checked a verse against a printed text. See
+[docs/CHARAKA_LAYER.md](docs/CHARAKA_LAYER.md).
+
+Where neither has anything, a **third source** is asked: the Siddhanta Kosha dataset of 162 classical principles with
+their verses, by Sparsh Varshney, used under CC BY 4.0 and credited in `brain/data/kosha/SOURCE.md` and in every
+answer that uses it. It is never consulted for a personal health question, and a verse is quoted only when the dataset
+actually holds one.
+
+No source overrides a safety decision: emergencies, dose refusals and unsafe beliefs are settled before any of the
+three is asked, and a dose question that names one of the five illnesses is still refused.
 
 To put it online (for example on Render): start command `uvicorn bridge.server:app --host 0.0.0.0 --port $PORT`;
 set `AACHARYA_LLM=space`, `HF_TOKEN`, `SARVAM_API_KEY`, optionally `GEMINI_API_KEY`, and `AACHARYA_TOKEN` so that strangers cannot use your credit (every route then lives under

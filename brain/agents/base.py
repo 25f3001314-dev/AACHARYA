@@ -21,6 +21,9 @@ class Services:
     router: Any = None      # filled in by Brain, so that agents can ask "what does this text mean"
     kosha: Any = None       # brain.kosha.Kosha: the second source, consulted when our own corpus has no answer
     kosha_agent: Any = None
+    roga: Any = None        # brain.roga.RogaBook: the third source, disease-level Charaka, asked when a disease is named
+    roga_source: Any = None  # brain.roga.RogaSource: the Charaka chapters themselves, for "दिखाओ श्लोक"
+    roga_agent: Any = None
     symptom: Any = None     # filled in by Brain, so a paused symptom check can be picked up again
     yoga: Any = None
     llm_guard: Any = None   # brain.agents.knowledge.LLMGuard

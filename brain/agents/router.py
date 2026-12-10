@@ -314,8 +314,8 @@ class Router(Agent):
     # "सुश्रुत संहिता के अध्याय 159 का पूरा श्लोक सुनाओ": we hold summaries, not the verses, and will not invent one.
     _VERSE_ASK = ("श्लोक", "शलोक", "sloka", "shloka", "verse", "पेज", "page", "पृष्ठ", "अध्याय", "chapter", "सूत्र", "sutra")
 
-    _GIVE_ME = ("सुनाओ", "सुनाइए", "सुना दीजिए", "बताइए", "बताओ", "बता दीजिए", "दीजिए", "लिखिए", "quote", "recite", "read out",
-                "give me", "tell me", "show me")
+    _GIVE_ME = ("सुनाओ", "सुनाइए", "सुना दीजिए", "बताइए", "बताओ", "बता दीजिए", "दीजिए", "लिखिए", "दिखाओ", "दिखाइए",
+                "दिखा दो", "दिखा दीजिए", "पढ़िए", "पढ़ो", "quote", "recite", "read out", "give me", "tell me", "show me")
 
     def _asks_for_a_verse(self, both: str) -> bool:
         """Somebody wants the verse itself: "आम का श्लोक सुनाइए", "अध्याय 159 का श्लोक". A question *about* the texts

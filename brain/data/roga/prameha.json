@@ -1,0 +1,111 @@
+{
+ "id": "prameha",
+ "name_hi": "प्रमेह",
+ "name_en": "Prameha",
+ "modern_hi": "आज की भाषा में जिसे शुगर या मधुमेह कहते हैं, चरक उसे प्रमेह के अंतर्गत बताते हैं",
+ "modern_en": "what is called diabetes today sits within what Charaka calls prameha",
+ "names": [
+  "प्रमेह",
+  "मधुमेह",
+  "मधुमेय",
+  "शुगर",
+  "डायबिटीज",
+  "डायबिटीज़",
+  "prameha",
+  "madhumeha",
+  "diabetes",
+  "diabetic"
+ ],
+ "loose": [
+  "शर्करा",
+  "मूत्र में मीठा",
+  "पेशाब में चीनी",
+  "blood sugar",
+  "sugar ki bimari",
+  "sugar"
+ ],
+ "chapters": [
+  {
+   "ref_hi": "चरक संहिता, चिकित्सास्थान 6",
+   "ref_en": "Charaka Samhita, Cikitsasthana 6",
+   "key": "ci6"
+  },
+  {
+   "ref_hi": "चरक संहिता, निदानस्थान 4",
+   "ref_en": "Charaka Samhita, Nidanasthana 4",
+   "key": "ni4"
+  }
+ ],
+ "device_hi": "यह रोज़ सँभालने वाली स्थिति है, इसलिए आचार्य आपको चलने का समय, भोजन का समय और दिन में न सोने की याद दिला सकता है।",
+ "device_en": "This is managed day by day, so Aacharya can remind you of your walking time, your meal time, and to stay off daytime sleep.",
+ "fields": {
+  "nidana": {
+   "hi": "चरक प्रमेह के कारणों में सबसे पहले आराम से बैठे और लेटे रहने की आदत और दिन में सोना गिनाते हैं। उसके बाद बहुत दही, माँस-रस, दूध, नया अनाज और गुड़ से बनी चीज़ें — यानी वह सब जो कफ़ बढ़ाता है। बढ़ा हुआ कफ़ मेद और माँस को दूषित करता है और यह विकृति मूत्र तक पहुँचती है।",
+   "en": "Charaka's first listed cause is the habit of lounging and sleeping, and sleeping in the day. Then come heavy curds, meat juices, milk, new grain and things made of gur — everything that increases Kapha. The increased Kapha vitiates the fat and muscle tissue, and that disturbance reaches the urine.",
+   "verses": [
+    "Ci.6.4",
+    "Ci.6.5",
+    "Ci.6.6"
+   ]
+  },
+  "purvarupa": {
+   "hi": "आने से पहले के संकेत चरक ने गिनाए हैं: पसीना अधिक आना, शरीर से गंध, शरीर ढीला पड़ना, लेटने-बैठने-सोने का मन करना, शरीर भारी होना, बाल और नाख़ून तेज़ बढ़ना, ठंडी चीज़ों की इच्छा, गला और तालू सूखना, मुँह में मीठा स्वाद, हथेली और तलवों में जलन, और मूत्र पर चींटियों का आ जाना।",
+   "en": "The premonitory signs Charaka lists are: sweating, bodily odour, a flabby body, an inclination to lie down and sleep, heaviness, hair and nails growing fast, a liking for cold things, dryness of throat and palate, a sweet taste in the mouth, burning in the palms and soles, and ants swarming on the urine.",
+   "verses": [
+    "Ci.6.13",
+    "Ci.6.14"
+   ]
+  },
+  "rupa": {
+   "hi": "मुख्य लक्षण मूत्र का बदल जाना है — उसका रंग, गाढ़ापन और स्वाद। चरक कहते हैं कि मूत्र में जो गुण आता है वह उस दोष से आता है जिसने रोग पैदा किया। वात वाले प्रकार में मूत्र धुँधला-लाल और शूल के साथ आता है, और वह कठिन माना गया है।",
+   "en": "The main sign is a change in the urine — its colour, density and taste. Charaka says the urine takes its quality from the humour that caused the disease. In the Vata type the urine is dusky-red and passed with colicky pain, and that type is considered the hard one.",
+   "verses": [
+    "Ci.6.12",
+    "Ci.6.8"
+   ]
+  },
+  "sutra": {
+   "hi": "चरक का सूत्र सीधा है: जो कारण इस व्यक्ति में बने हैं, उन्हीं को छोड़ना ही चिकित्सा है — कारण का त्याग रोग को रोकता भी है और हटे रोग को लौटने नहीं देता। साथ में वे दो तरह के रोगी अलग करते हैं: जो स्थूल और बलवान है उसका शोधन, और जो दुबला-दुर्बल है उसका बृंहण, यानी पुष्टि। एक ही नाम का रोग, पर शरीर के हिसाब से उलटी दिशा।",
+   "en": "Charaka's principle is direct: in a given case, giving up the very factors that caused it is the treatment — avoiding the cause both prevents the disease and keeps a cured one away. He also separates two kinds of patient: the stout and strong one is to be depleted, the emaciated and weak one is to be nourished. One disease by name, opposite directions by body.",
+   "verses": [
+    "Ci.6.53",
+    "Ci.6.15",
+    "Ci.6.51"
+   ]
+  },
+  "pathya": {
+   "hi": "आहार में चरक जौ को प्रधान कहते हैं — भुना जौ, जौ का सत्तू, जौ की रोटी। साथ में पुराना चावल, मूँग और कड़वी सब्ज़ियाँ। वे यह भी कहते हैं कि जो व्यक्ति भुना जौ, मूँग और आमलकी का नित्य प्रयोग करता है, उसे प्रमेह नहीं घेरता। और प्रमेह व्यायाम, उद्वर्तन यानी रूखी मालिश, और स्नान से शांत होता है।",
+   "en": "For food, Charaka makes barley the mainstay — roasted barley, barley flour, barley cakes — with old rice, green gram and bitter vegetables. He adds that a person who habitually uses roasted barley, green gram and emblic myrobalan does not get prameha. And prameha yields to exercise, to brisk friction massage, and to bathing.",
+   "verses": [
+    "Ci.6.20",
+    "Ci.6.19",
+    "Ci.6.48",
+    "Ci.6.50"
+   ]
+  },
+  "apathya": {
+   "hi": "छोड़ने योग्य वही है जो कारण में गिना गया: दिन में सोना, दिन भर बैठे रहना, बहुत दही, गुड़ और मीठी चीज़ें, नया अनाज, और भारी-कफ़कारक भोजन। चरक यह भी चेताते हैं कि अति शोधन से प्रमेह के रोगी में गुल्म, क्षय और मूत्र रुकने जैसी नयी तकलीफ़ खड़ी हो सकती है, इसलिए बल देखकर ही कुछ किया जाता है।",
+   "en": "What to drop is exactly what was listed as the cause: day sleep, sitting all day, heavy curds, gur and sweet things, new grain, and heavy Kapha-forming food. Charaka also warns that over-depletion in a prameha patient can bring on new trouble — gulma, wasting, pain in the bladder, retention of urine — so anything done is done after judging the person's strength.",
+   "verses": [
+    "Ci.6.53",
+    "Ci.6.17"
+   ]
+  },
+  "doctor": {
+   "hi": "चरक स्वयं कहते हैं कि प्रमेह के कुछ प्रकार साध्य हैं, कुछ केवल शांत किए जा सकते हैं, और वात वाले तथा जन्म से या माता-पिता से आए प्रकार असाध्य माने गए हैं — यानी यह हल्के में लेने की स्थिति नहीं है। बहुत प्यास और बार-बार पेशाब, तेज़ी से वज़न गिरना, घाव न भरना, पैरों में सुन्नपन या धुंधला दिखना हो तो देर न करें, डॉक्टर से मिलें। शुगर की जो दवा चल रही है उसे अपने मन से कभी न छोड़ें; उसमें बदलाव आपके डॉक्टर या वैद्य के कहने पर ही हो।",
+   "en": "Charaka himself says some types of prameha are curable, some only palliable, and the Vata type as well as the hereditary and congenital ones are held to be incurable — this is not a condition to take lightly. If there is great thirst and frequent urination, rapid weight loss, wounds that will not heal, numbness in the feet or blurred vision, see a doctor without delay. Never stop a prescribed diabetes medicine on your own; any change should come from your doctor or vaidya.",
+   "verses": [
+    "Ci.6.7",
+    "Ci.6.57"
+   ]
+  },
+  "why": {
+   "hi": "चरक ने प्रमेह का पहला कारण ही बैठे रहना और दिन में सोना बताया है, दवा का अभाव नहीं। इसीलिए सलाह चलने, जागते रहने और आहार की दी जाती है — वह कारण पर हाथ रखती है।",
+   "en": "The first cause Charaka names for prameha is lounging and daytime sleep, not a shortage of medicine. That is why the advice is about walking, staying awake and food — it goes at the cause.",
+   "verses": [
+    "Ci.6.4",
+    "Ci.6.53"
+   ]
+  }
+ }
+}

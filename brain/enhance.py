@@ -72,7 +72,7 @@ def rewrite_is_safe(original: str, new: str, sources: List[str], wl: str, vocab=
         return False, "wrong_language"
     if len(new) > len(original) * 1.35 + 20 or len(new) < len(original) * 0.4:
         return False, "length"
-    if len(sentences(new)) > 4:
+    if len(sentences(new)) > max(4, len(sentences(original))):
         return False, "too_many_sentences"
     problems = output_problems(new)
     if problems:
@@ -116,12 +116,22 @@ _FALLBACK = (
     "pharmaceutical drug, never state a diagnosis. If the sources do not answer the question, say you do not know. For serious "
     "symptoms advise seeing a doctor or calling 112."
 )
+# The reworded answer is read aloud by a text-to-speech voice on a keychain, so it is written for the ear, not the
+# page: short sentences, ordinary words, nothing a voice cannot say. The passages the answer was built from are given
+# alongside it so that the rewording stays inside them instead of drifting into whatever the model happens to know.
 _POLISH = (
-    "Reword the answer below in simple, warm, spoken {lang} for an ordinary person. Keep exactly the same facts, foods, herbs, "
-    "numbers, times and warnings, and keep every 'do not', 'avoid' and 'never' as it is. Do not add advice, doses, medicines or "
-    "diagnoses, and do not remove any warning. Same length or shorter, at most 3 sentences, plain text with no markdown or "
-    "lists. Reply with the reworded answer only."
+    "Reword the answer below so a text-to-speech voice can read it aloud to an ordinary person. Write it in simple, "
+    "warm, spoken {lang}, the way a kind person explains something to a neighbour.\n"
+    "Rules you must not break: keep exactly the same facts, foods, herbs, numbers, times and warnings; keep every "
+    "'do not', 'avoid' and 'never'; keep any mention of a doctor, vaidya, hospital, 112 or 108; keep the names of "
+    "any classical text, chapter or verse exactly as written. Do not add any advice, dose, medicine, quantity or "
+    "diagnosis that is not already in the answer. Do not remove a warning. Do not add a disclaimer of your own.\n"
+    "Style: short sentences a voice can say in one breath. Plain spoken words, no bookish or English words where a "
+    "common {lang} word exists. No markdown, no bullet points, no headings, no numbered lists, no emoji. Do not "
+    "start by greeting or by repeating the question. Never longer than the original.\n"
+    "Reply with the reworded answer only."
 )
+_POLISH_CONTEXT = "\n\nThe passages this answer was built from, for your reference only — do not quote or add from them:\n{src}"
 _LANG = {"hi": "Hindi in Devanagari script", "en": "English"}
 
 
@@ -215,7 +225,14 @@ class Enhancer:
             rep["reason"] = "personal_data_in_answer"
             return answer, rep
         t0 = time.perf_counter()
-        new = self.g.generate(_POLISH.format(lang=_LANG.get(turn.wlang, "Hindi in Devanagari script")), clean, max_tokens=400, temperature=0.3)
+        prompt = _POLISH.format(lang=_LANG.get(turn.wlang, "Hindi in Devanagari script"))
+        if sources:
+            # Scrubbed the same way the answer was: the passages are ours, but the belt-and-braces costs nothing.
+            src = " ".join(s_ for s_ in list(sources)[:4] if s_)[:2000]
+            if src:
+                prompt += _POLISH_CONTEXT.format(src=src)
+        budget = max(400, min(1200, int(len(clean) / 2) + 200))
+        new = self.g.generate(prompt, clean, max_tokens=budget, temperature=0.3)
         new = re.sub(r"\s+", " ", new or "").strip().strip('"“”')
         rep["ms"] = int((time.perf_counter() - t0) * 1000)
         if not new:

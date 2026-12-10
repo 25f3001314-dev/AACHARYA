@@ -119,12 +119,29 @@ def test_deleting_the_profile_needs_a_yes_and_removes_everything(brain, talk):
     assert r.name == "" and "रमेश" not in r.text
 
 
-def test_the_disclaimer_comes_on_a_symptom_result_always_and_on_plain_answers_at_most_every_ten_minutes(brain, talk):
+def test_a_plain_answer_carries_the_disclaimer_once_a_day_not_under_every_reply(brain, talk):
+    """"This is general advice, not a substitute for a doctor" is true, and a person who has read it under every
+    answer all week has stopped reading it. Once a day keeps it meaning something. Where an actual remedy is
+    suggested it is not rationed at all — see the symptom-result test below."""
     brain.chat("d13", "सर्दियों में क्या खाना चाहिए", now=NOW)
-    r1 = brain.chat("d13", "सर्दियों में क्या खाना चाहिए", now=NOW + datetime.timedelta(minutes=1))
-    assert DISCLAIMER not in r1.text, "the first answer carried it already; the second a minute later does not"
-    r2 = brain.chat("d13", "सर्दियों में क्या खाना चाहिए", now=NOW + datetime.timedelta(minutes=30))
-    assert DISCLAIMER in r2.text
+    for minutes in (1, 30, 240):
+        r = brain.chat("d13", "सर्दियों में क्या खाना चाहिए", now=NOW + datetime.timedelta(minutes=minutes))
+        assert DISCLAIMER not in r.text, f"repeated after {minutes} minutes"
+    r = brain.chat("d13", "सर्दियों में क्या खाना चाहिए", now=NOW + datetime.timedelta(hours=25))
+    assert DISCLAIMER in r.text, "a day later it is worth saying again"
+
+
+def test_a_suggested_remedy_always_carries_the_disclaimer(brain, talk):
+    """Rationing applies to plain answers only. When Aacharya has just suggested something to take, the line is the
+    point of the reply, not decoration on it."""
+    r = brain.chat("d13b", "मुझे खाँसी है", now=NOW)
+    n = 0
+    while r.mode == "symptom" and n < 30:
+        n += 1
+        asks_days = "कितने दिन" in r.text
+        r = brain.chat("d13b", "दो दिन" if asks_days else "नहीं", now=NOW + datetime.timedelta(minutes=n))
+    assert r.kind == "symptom_result", r.kind
+    assert DISCLAIMER in r.text
 
 
 def test_first_answer_to_a_new_person_carries_the_disclaimer(brain, talk):

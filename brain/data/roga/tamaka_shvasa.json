@@ -1,0 +1,123 @@
+{
+ "id": "tamaka_shvasa",
+ "name_hi": "तमक श्वास",
+ "name_en": "Tamaka Shvasa",
+ "modern_hi": "आज की भाषा में जिसे दमा या अस्थमा कहते हैं, चरक का तमक श्वास उससे बहुत मिलता है",
+ "modern_en": "what is called asthma today matches Charaka's tamaka shvasa closely",
+ "names": [
+  "तमक श्वास",
+  "श्वास रोग",
+  "दमा",
+  "अस्थमा",
+  "शवास",
+  "tamaka shvasa",
+  "shvasa",
+  "dama",
+  "asthma"
+ ],
+ "loose": [
+  "श्वास",
+  "साँस फूलना",
+  "साँस की तकलीफ",
+  "साँस लेने में दिक्कत",
+  "सीटी जैसी आवाज",
+  "घरघराहट",
+  "swas",
+  "wheezing",
+  "breathlessness",
+  "saans phoolna",
+  "saans ki takleef"
+ ],
+ "chapters": [
+  {
+   "ref_hi": "चरक संहिता, चिकित्सास्थान 17",
+   "ref_en": "Charaka Samhita, Cikitsasthana 17",
+   "key": "ci17"
+  }
+ ],
+ "device_hi": "दौरा मौसम और समय देखकर आता है, इसलिए आचार्य ठंडी-नम हवा वाले दिन में और रात से पहले आपको सावधान कर सकता है।",
+ "device_en": "An attack follows the weather and the hour, so Aacharya can warn you on a cold, damp day and before nightfall.",
+ "fields": {
+  "nidana": {
+   "hi": "चरक कारणों में सबसे पहले धूल, धुआँ और हवा रखते हैं। उसके बाद ठंडी जगह में रहना और ठंडा पानी, अति परिश्रम, बहुत चलना, रूखा और बेवक़्त भोजन, कब्ज़ और दुर्बलता। आहार में वे उड़द, तिल और तिल का तेल, देर से पचने वाला और भारी भोजन, दही और कच्चा दूध गिनाते हैं। गला और छाती पर चोट या दबाव भी कारण है।",
+   "en": "Charaka puts dust, smoke and wind first. Then living in cold places and cold water, over-exertion, excessive walking, dry and irregular food, constipation and debility. Among foods he names black gram, til and til oil, slow-digesting and heavy food, curds and raw milk. Injury or constriction of the throat and chest is a cause too.",
+   "verses": [
+    "Ci.17.11",
+    "Ci.17.12",
+    "Ci.17.13",
+    "Ci.17.14",
+    "Ci.17.15",
+    "Ci.17.16"
+   ]
+  },
+  "purvarupa": {
+   "hi": "श्वास के पूर्वरूप चरक ने चार बताए हैं: कब्ज़, पसलियों में दर्द, हृदय पर दबाव जैसा लगना, और साँस की चाल का बिगड़ना। यानी दौरा आने से पहले शरीर संकेत देता है।",
+   "en": "Charaka gives four premonitory signs of dyspnea: constipation, pain in the sides, a sense of compression over the heart, and a derangement of the breathing itself. The body signals before the attack.",
+   "verses": [
+    "Ci.17.19",
+    "Ci.17.20"
+   ]
+  },
+  "rupa": {
+   "hi": "तमक श्वास का वर्णन चरक ने बहुत साफ़ किया है: सीटी जैसी आवाज़ के साथ साँस, बार-बार खाँसी, और कफ़ निकल जाने पर थोड़ी देर आराम। लेटने पर दोनों पसलियों पर वायु का दबाव पड़ता है, इसलिए नींद नहीं आती और बैठने में आराम मिलता है। रोगी को गरम चीज़ें अच्छी लगती हैं, आँखें फैल जाती हैं, माथे पर पसीना आता है और मुँह सूखता है। बादल, नमी, ठंड और पूर्वी हवा में दौरा बढ़ता है।",
+   "en": "Charaka's description of tamaka shvasa is unmistakable: breathing with a wheezing sound, repeated coughing, and relief for a while once the sputum comes out. Lying flat presses the Vata on both sides, so sleep will not come and sitting up brings comfort. The person likes hot things, the eyes are wide open, the forehead sweats and the mouth is dry. Cloudy, humid and cold weather and an easterly wind intensify the paroxysms.",
+   "verses": [
+    "Ci.17.55",
+    "Ci.17.56",
+    "Ci.17.57",
+    "Ci.17.58",
+    "Ci.17.59",
+    "Ci.17.60",
+    "Ci.17.61",
+    "Ci.17.62"
+   ]
+  },
+  "sutra": {
+   "hi": "चरक का सबसे काम का वाक्य यही है: जो कारण श्वास के लिए गिनाए गए हैं, स्वस्थ रहना चाहने वाले श्वास-रोगी को वही छोड़ने हैं। दिशा के लिए वे कहते हैं कि जो भी आहार या औषध कफ़ और वात को शांत करे, उष्ण हो और वायु की चाल सँभाले, वह हितकर है। और वे चेताते हैं कि श्वास में शोधन यानी घटाने वाला उपचार जोखिम भरा है, इसलिए शमन और बृंहण — शांत करना और पुष्टि — को प्राथमिकता दी जाती है।",
+   "en": "Charaka's most useful line is this: whatever has been named as causing dyspnea is to be given up by the person who wishes to stay well. For direction he says that whatever food or medicine quietens Kapha and Vata, is warming, and regulates the movement of Vata, is beneficial. And he warns that depletive treatment in dyspnea carries many ill effects, so sedative and nourishing measures are preferred.",
+   "verses": [
+    "Ci.17.138",
+    "Ci.17.147",
+    "Ci.17.149",
+    "Ci.17.150"
+   ]
+  },
+  "pathya": {
+   "hi": "गरम, ताज़ा और हल्का भोजन; गुनगुना पानी; शरीर को गरम रखना। चरक तमक श्वास में स्नेहन के बाद स्वेदन यानी भाप का विशेष महत्व बताते हैं — वे उपमा देते हैं कि जैसे पहाड़ की झाड़ियों में जमी बर्फ़ सूरज की किरणों से पिघलती है, वैसे जमा हुआ कफ़ भाप से ढीला पड़ता है। भाप किसी जानकार की देखरेख में ही लें।",
+   "en": "Warm, fresh, light food; lukewarm water; keeping the body warm. In tamaka shvasa Charaka gives particular weight to sudation after oleation — his image is that just as snow lying in mountain bushes thaws under the sun's rays, the congealed Kapha in the body melts under sudation. Take steam only under someone who knows how.",
+   "verses": [
+    "Ci.17.71",
+    "Ci.17.72",
+    "Ci.17.73"
+   ]
+  },
+  "apathya": {
+   "hi": "ठंडा पानी, दही और कच्चा दूध, उड़द और तिल, भारी और देर से पचने वाला भोजन, बेवक़्त खाना। धूल, धुआँ और तेज़ हवा से बचें, ठंडी-नम हवा में बाहर काम टालें, और वेग रोकना — पेशाब, पाख़ाना, छींक — बंद करें, क्योंकि चरक प्रतमक श्वास में वेग रोकने को सीधा कारण गिनाते हैं। वही अध्याय रात में दौरे के बढ़ने और अजीर्ण की भूमिका भी बताता है।",
+   "en": "Cold water, curds and raw milk, black gram and til, heavy slow-digesting food, eating at odd hours. Stay away from dust, smoke and strong wind, put off outdoor work in cold damp air, and stop holding back natural urges — urine, stool, sneeze — because for pratamaka Charaka names suppression of the urges directly. The same passage notes the worsening at night and the part indigestion plays.",
+   "verses": [
+    "Ci.17.63",
+    "Ci.17.64",
+    "Ci.17.11",
+    "Ci.17.16"
+   ]
+  },
+  "doctor": {
+   "hi": "यह वह जगह है जहाँ चरक स्वयं सबसे कड़ा बोलते हैं: वे कहते हैं कि मनुष्य का जीवन लेने वाले रोग अनेक हैं, पर हिक्का और श्वास जितनी तेज़ी से कोई नहीं लेता। तमक श्वास को वे शमनीय मानते हैं, और नया हो तो साध्य। इसलिए अगर बोलने में कठिनाई हो, होंठ या नाख़ून नीले पड़ें, बैठकर भी साँस न आए, या इनहेलर से आराम न मिले — तुरंत अस्पताल या 112। इनहेलर और डॉक्टर की दी दवा कभी बंद न करें; आयुर्वेदिक सलाह उसके साथ चलती है, उसकी जगह नहीं लेती।",
+   "en": "This is where Charaka speaks most sharply himself: many diseases take a person's life, he says, but none so rapidly as hiccup and dyspnea. Tamaka shvasa he holds to be palliable, and curable if recent. So if speaking becomes hard, if the lips or nails turn blue, if breath will not come even sitting up, or if an inhaler brings no relief — hospital or 112, at once. Never stop an inhaler or a doctor's medicine; Ayurvedic advice runs alongside it, not in its place.",
+   "verses": [
+    "Ci.17.6",
+    "Ci.17.7",
+    "Ci.17.62",
+    "Ci.17.68"
+   ]
+  },
+  "why": {
+   "hi": "चरक ने तमक श्वास के दौरे को मौसम से जोड़ा है — बादल, नमी, ठंड और पूर्वी हवा। इसीलिए सलाह केवल दवा की नहीं, मौसम देखकर बचाव की भी दी जाती है।",
+   "en": "Charaka tied the tamaka attack to the weather — cloud, damp, cold, an easterly wind. That is why the advice is not only about medicine but about guarding yourself by the day's weather.",
+   "verses": [
+    "Ci.17.61",
+    "Ci.17.138"
+   ]
+  }
+ }
+}

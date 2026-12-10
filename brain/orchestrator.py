@@ -31,6 +31,7 @@ from . import __version__
 from .agents import FLOW_MODES, Reply, Services, Turn
 from .agents.knowledge import KnowledgeAgent, LLMGuard
 from .agents.kosha_agent import KoshaAgent
+from .agents.roga_agent import RogaAgent
 from .agents.language import LanguageAgent
 from .agents.profile import ProfileAgent
 from .agents.router import Router
@@ -42,6 +43,7 @@ from .content import Content, load_passages, local_now, ritu_for
 from .enhance import Enhancer
 from .gemini import Gemini
 from .kosha import Kosha, load_kosha
+from .roga import RogaBook, RogaSource, load_roga
 from .llm import make_llm
 from .nlu import extract_name_statement, split_questions
 from .phrases import ph
@@ -75,11 +77,14 @@ class Brain:
         self.sarvam = sarvam or Sarvam(s, cache=self.store)
         self.kosha = Kosha(load_kosha(os.path.join(s.data_dir, "kosha", "siddhanta_kosha.json"),
                                       hindi=_kosha_hindi(s.data_dir)))
+        self.roga = RogaBook(load_roga(s.data_dir))
+        self.roga_source = RogaSource(s.data_dir)
         self.gemini = gemini if gemini is not None else Gemini(s)
         self.enhancer = Enhancer(self.gemini, s)
         self.ptest = PrakritiTest(self.content.questionnaire)
         svc = Services(settings=s, content=self.content, store=self.store, retriever=self.retriever, llm=self.guard.llm,
-                       sarvam=self.sarvam, ptest=self.ptest, llm_guard=self.guard, enhancer=self.enhancer, kosha=self.kosha)
+                       sarvam=self.sarvam, ptest=self.ptest, llm_guard=self.guard, enhancer=self.enhancer, kosha=self.kosha,
+                       roga=self.roga, roga_source=self.roga_source)
         self.svc = svc
         self.language = LanguageAgent(svc)
         self.safety = SafetyAgent(svc)
@@ -91,6 +96,8 @@ class Brain:
         svc.symptom, svc.yoga = self.symptom, self.yoga
         self.kosha_agent = KoshaAgent(svc)
         svc.kosha_agent = self.kosha_agent
+        self.roga_agent = RogaAgent(svc)
+        svc.roga_agent = self.roga_agent
         self.knowledge = KnowledgeAgent(svc)
         self.enhancer.vocab_fn = self.knowledge._vocab
         self._locks = defaultdict(threading.Lock)
@@ -157,7 +164,7 @@ class Brain:
         return {"version": __version__, "llm": self.guard.name, "llm_last_error": self.guard.last_error,
                 "retrieval": self.retriever.mode, "passages": len(self.passages), "flows": len(self.content.flows),
                 "yoga": len(self.content.yoga), "prakriti_questions": self.ptest.n_questions,
-                "kosha": len(self.kosha), "sarvam": self.sarvam.available, "gemini": self.gemini.available, "gemini_model": self.settings.gemini_model if self.gemini.available else "",
+                "kosha": len(self.kosha), "roga": len(self.roga), "sarvam": self.sarvam.available, "gemini": self.gemini.available, "gemini_model": self.settings.gemini_model if self.gemini.available else "",
                 "gemini_roles": list(self.settings.gemini_roles) if self.gemini.available else [], "history": self.store.keep_history, **self.store.stats()}
 
     # ------------------------------------------------------------------ turn plumbing
@@ -366,6 +373,11 @@ class Brain:
         if intent == "howareyou":
             return turn.say(ph("howareyou", wl), kind="smalltalk")
         if intent == "no_verse":
+            # Six Charaka chapters are held in full (see brain/roga.py), so for those diseases "श्लोक दिखाओ" is a
+            # question that can now be answered honestly instead of refused.
+            roga = self.roga_agent.look_up(turn)
+            if roga and self.roga_agent.give_verses(turn, roga):
+                return
             found = self.kosha_agent.verse_for(turn)      # we may actually hold this one
             if found:
                 return self.kosha_agent.give_verse(turn, found)

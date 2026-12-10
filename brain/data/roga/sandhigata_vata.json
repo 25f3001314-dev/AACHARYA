@@ -1,0 +1,128 @@
+{
+ "id": "sandhigata_vata",
+ "name_hi": "वातव्याधि और सन्धिगत वात",
+ "name_en": "Vatavyadhi and Sandhigata Vata",
+ "modern_hi": "जोड़ों का दर्द और जकड़न, जिसे आज गठिया या आर्थराइटिस कहा जाता है, चरक के वातव्याधि अध्याय में आता है",
+ "modern_en": "joint pain and stiffness, called arthritis today, falls in Charaka's chapter on vata disorders",
+ "names": [
+  "वातव्याधि",
+  "सन्धिगत वात",
+  "संधिगत वात",
+  "सन्धिवात",
+  "गठिया",
+  "आर्थराइटिस",
+  "vatavyadhi",
+  "sandhigata vata",
+  "sandhivata",
+  "arthritis",
+  "gathiya"
+ ],
+ "loose": [
+  "जोड़ों का दर्द",
+  "जोड़ो का दर्द",
+  "घुटने का दर्द",
+  "घुटनों में दर्द",
+  "कमर दर्द",
+  "जकड़न",
+  "अकड़न",
+  "हड्डी में दर्द",
+  "वात दर्द",
+  "joint pain",
+  "knee pain",
+  "stiffness",
+  "jodon ka dard",
+  "ghutne ka dard",
+  "kamar dard"
+ ],
+ "chapters": [
+  {
+   "ref_hi": "चरक संहिता, चिकित्सास्थान 28",
+   "ref_en": "Charaka Samhita, Cikitsasthana 28",
+   "key": "ci28"
+  }
+ ],
+ "device_hi": "यह रोज़ की देखभाल माँगता है, इसलिए आचार्य अभ्यंग और सेक का समय, और देर तक एक ही मुद्रा में बैठे रहने पर उठने की याद दिला सकता है।",
+ "device_en": "This asks for daily care, so Aacharya can remind you of your oil-massage and heat time, and to get up when you have sat in one posture too long.",
+ "fields": {
+  "nidana": {
+   "hi": "चरक वात के कारणों की लंबी सूची देते हैं और वह रोज़मर्रा की ही है: रूखा, ठंडा, कम और हल्का भोजन; रात में जागना; अति व्यायाम, तैरना, बहुत चलना; चिंता, शोक और रोग से शरीर का घटना; असुविधाजनक बिस्तर और आसन का अभ्यास; क्रोध, दिन में सोना, भय, वेग रोकना, अजीर्ण और चोट; और तेज़ चलने वाली सवारी के झटके या उससे गिरना। बढ़ा हुआ वात शरीर की खाली जगहों में भर जाता है और वहीं रोग खड़ा करता है।",
+   "en": "Charaka's list of causes for Vata is long and entirely everyday: dry, cold, scanty and light food; staying awake at night; excessive exercise, swimming and walking; the body wasting through worry, grief and illness; the habitual use of uncomfortable beds and seats; anger, day sleep, fear, suppression of the urges, indigestion and injury; and the jolting of fast-moving conveyances or a fall from one. The aggravated Vata fills the vacant passages of the body and raises disease there.",
+   "verses": [
+    "Ci.28.15",
+    "Ci.28.16",
+    "Ci.28.17",
+    "Ci.28.18"
+   ]
+  },
+  "purvarupa": {
+   "hi": "चरक पहले यह परिभाषा देते हैं कि रोग की पहली अस्पष्ट झलक को पूर्वरूप कहते हैं और स्पष्ट प्रकटीकरण को रूप। वात में वह पहली झलक अक्सर हल्की जकड़न, रोंगटे खड़े होना और थकान के रूप में आती है, जो बाद में दर्द बनती है।",
+   "en": "Charaka first gives the definition: the earliest indistinct showing of a disease is called the premonitory sign, its distinct manifestation the sign proper. In Vata that first showing usually arrives as slight stiffness, horripilation and fatigue, which later becomes pain.",
+   "verses": [
+    "Ci.28.19",
+    "Ci.28.20"
+   ]
+  },
+  "rupa": {
+   "hi": "वात के सामान्य लक्षण चरक गिनाते हैं: सिकुड़न, जोड़ों की जकड़न, हड्डी और जोड़ों में टूटने जैसा दर्द, हाथ-पैर का लड़खड़ाना, कमर झुक जाना, अंगों का क्षय, नींद न आना, कँपकँपी, सुन्नपन, और फटने या चुभने जैसा दर्द। जब वात सीधे जोड़ों में बैठता है तो जोड़ सूज जाते हैं — छूने पर हवा भरी थैली जैसे लगते हैं — और मोड़ने-सीधा करने में दर्द होता है। जब वह हड्डी और मज्जा तक पहुँचता है तो दर्द लगातार रहता है, बल और माँस घटता है, और नींद चली जाती है।",
+   "en": "Charaka's general signs of Vata: contraction, stiff joints, breaking pain in bones and joints, unsteady hands and feet, a bent back, wasting of the limbs, insomnia, tremor, numbness, and splitting or pricking pain. When Vata settles in the joints themselves, they swell — on palpation they feel like bags inflated with air — and bending and straightening them hurts. When it reaches bone and marrow the pain becomes constant, strength and flesh fall away, and sleep goes.",
+   "verses": [
+    "Ci.28.20",
+    "Ci.28.21",
+    "Ci.28.22",
+    "Ci.28.23",
+    "Ci.28.37",
+    "Ci.28.33"
+   ]
+  },
+  "sutra": {
+   "hi": "चरक की दिशा साफ़ है: स्नेहन और फिर स्वेदन, यानी तेल और उसके बाद गरमाहट। वे उपमा देते हैं कि जैसे सूखी लकड़ी तेल और भाप से मनचाहे ढंग से मोड़ी जा सकती है, वैसे ही जकड़ा और टेढ़ा हुआ अंग धीरे-धीरे सामान्य स्थिति में लाया जा सकता है। और वात के बारे में वे सीधा कहते हैं कि तेल से बढ़कर इसके लिए कोई औषधि नहीं है।",
+   "en": "Charaka's direction is plain: oleation, then sudation — oil, and warmth after it. His image: just as a dried piece of wood can be bent as one wishes by such measures, a stiffened and distorted limb can slowly be brought back to normal. And of Vata he says outright that there exists no medication superior to oil.",
+   "verses": [
+    "Ci.28.75",
+    "Ci.28.78",
+    "Ci.28.79",
+    "Ci.28.80",
+    "Ci.28.181",
+    "Ci.28.182"
+   ]
+  },
+  "pathya": {
+   "hi": "चरक कहते हैं कि वात के रोग मीठे, खट्टे, नमकीन और स्निग्ध आहार से सँभाले जाते हैं। साथ में वे गिनाते हैं: तेल और घी, अभ्यंग, सेक, स्नान, हवा से बचाव वाली जगह, ओढ़ना-गरम रखना, गरम दूध, और जो भी शरीर को पुष्ट करे। जोड़ पर रात में गरम लेप बाँधकर सुबह खोलने की बात भी वे कहते हैं।",
+   "en": "Charaka says Vata disorders are managed with sweet, sour, salty and unctuous food. With it he lists oil and ghee, inunction, heat application, bathing, staying in windless places, covering up and keeping warm, medicated milk, and whatever is nourishing. He also describes a warm application bound on the painful joint at night and removed the next morning.",
+   "verses": [
+    "Ci.28.88",
+    "Ci.28.104",
+    "Ci.28.105",
+    "Ci.28.114",
+    "Ci.28.115"
+   ]
+  },
+  "apathya": {
+   "hi": "वही छोड़ें जो कारण में आया: रूखा और ठंडा भोजन, भोजन छोड़ना, ठंडी हवा में बैठना, रात में जागना, वेग रोकना, और एक ही असुविधाजनक मुद्रा में देर तक बैठे रहना। अति व्यायाम भी कारण है — चरक उसे उसी सूची में रखते हैं, इसलिए दर्द में व्यायाम बढ़ाकर नहीं, नाप-तौल कर किया जाता है।",
+   "en": "Drop what was listed as the cause: dry and cold food, skipping meals, sitting in cold wind, staying up at night, holding back the urges, and sitting long in one uncomfortable posture. Excessive exercise is a cause too — Charaka puts it in the same list — so in pain one does not add exercise but keeps it measured.",
+   "verses": [
+    "Ci.28.15",
+    "Ci.28.16",
+    "Ci.28.17"
+   ]
+  },
+  "doctor": {
+   "hi": "कुछ संकेतों में आयुर्वेदिक देखभाल का इंतज़ार नहीं किया जाता। एक ही जोड़ अचानक लाल, गरम और बहुत दर्द भरा हो जाए, साथ में बुखार हो; चोट के बाद जोड़ हिले ही नहीं या टेढ़ा दिखे; हाथ-पैर अचानक सुन्न या कमज़ोर पड़ें, चेहरा एक तरफ़ से टेढ़ा हो, बोलने में लड़खड़ाहट आए; पेशाब या पाख़ाने पर नियंत्रण जाए — इनमें तुरंत डॉक्टर या 112। चरक भी वात के पक्षाघात और अर्दित जैसे रूपों को अलग और गंभीर मानते हैं। चल रही दवा अपने मन से न छोड़ें।",
+   "en": "Some signs are not waited on with Ayurvedic care. A single joint turning suddenly red, hot and very painful with fever; a joint that will not move at all after an injury or looks deformed; sudden numbness or weakness of an arm or leg, a face pulled to one side, slurred speech; loss of control over urine or stool — in these, a doctor or 112, at once. Charaka too treats the paralytic and facial forms of Vata as separate and serious. Do not stop a prescribed medicine on your own.",
+   "verses": [
+    "Ci.28.38",
+    "Ci.28.39",
+    "Ci.28.99",
+    "Ci.28.100"
+   ]
+  },
+  "why": {
+   "hi": "चरक वात का कारण रूखापन, ठंड और शरीर का खाली पड़ जाना मानते हैं। इसीलिए सलाह तेल, गरमाहट और पुष्टि की दी जाती है — वह उसी रूखेपन के उलट चलती है।",
+   "en": "Charaka takes the cause of Vata to be dryness, cold and the body running empty. That is why the advice is oil, warmth and nourishment — it runs against that dryness.",
+   "verses": [
+    "Ci.28.15",
+    "Ci.28.181"
+   ]
+  }
+ }
+}

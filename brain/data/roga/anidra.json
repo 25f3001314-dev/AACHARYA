@@ -1,0 +1,123 @@
+{
+ "id": "anidra",
+ "name_hi": "अनिद्रा और निद्रा की चर्या",
+ "name_en": "Anidra and the regimen of sleep",
+ "modern_hi": "नींद न आना, देर से आना या टूट जाना — चरक निद्रा पर पूरा प्रकरण देते हैं",
+ "modern_en": "sleep that will not come, comes late, or breaks — Charaka devotes a whole passage to sleep",
+ "names": [
+  "अनिद्रा",
+  "दिवास्वप्न",
+  "anidra",
+  "insomnia",
+  "divaswapna"
+ ],
+ "loose": [
+  "निद्रा",
+  "nidra",
+  "नींद",
+  "नींद न आना",
+  "नींद नहीं आती",
+  "नींद नहीं आ रही",
+  "नींद टूट जाती",
+  "देर से नींद",
+  "रात में जागना",
+  "दिन में सोना",
+  "दिन की नींद",
+  "अधिक नींद",
+  "नींद ज्यादा आती",
+  "sleep",
+  "neend",
+  "neend nahi aati",
+  "sleepless",
+  "day sleep"
+ ],
+ "chapters": [
+  {
+   "ref_hi": "चरक संहिता, सूत्रस्थान 21",
+   "ref_en": "Charaka Samhita, Sutrasthana 21",
+   "key": "su21"
+  }
+ ],
+ "device_hi": "चरक की सूची में एक चीज़ ऐसी है जो यंत्र कर सकता है — नियत समय। आचार्य आपको रोज़ उसी समय सोने की याद दिला सकता है, और अभ्यंग या गरम दूध की भी।",
+ "device_en": "One thing on Charaka's list a device can actually do — the usual hour. Aacharya can remind you to go to bed at the same time each night, and about the oil massage or the warm milk too.",
+ "fields": {
+  "nidana": {
+   "hi": "नींद को दूर करने वाले कारण चरक सीधे गिनाते हैं: भय, चिंता, क्रोध; धूम्रपान; सोने के समय के आसपास व्यायाम; उपवास; और असुविधाजनक बिस्तर। इनके अलावा वे चार और बताते हैं जो नींद उड़ा देते हैं — काम में डूबा रहना, बुढ़ापा, रोग, और वात का बढ़ना। वे यह भी कहते हैं कि रात में जागना शरीर का रूखापन बढ़ाता है।",
+   "en": "Charaka names what drives sleep away directly: fear, worry, anger; smoking; exercise around the hour of sleep; fasting; and uncomfortable beds. Beyond these he gives four more that dispel sleep — absorption in work, old age, illness, and aggravated Vata. He adds that keeping awake at night increases the body's dryness.",
+   "verses": [
+    "Su.21.55",
+    "Su.21.56",
+    "Su.21.57",
+    "Su.21.50"
+   ]
+  },
+  "purvarupa": {
+   "hi": "चरक निद्रा के प्रकार अलग करते हैं, और यही पहचान का काम करता है: एक नींद रात के स्वभाव से आती है — उसे वे प्राणियों को पोसने वाली माता कहते हैं; एक तमस से आती है; एक मन और शरीर की थकान से; एक रोग के आने का संकेत देती है; और एक रोग के पीछे-पीछे आती है। यानी हर नींद एक जैसी नहीं, और हर नींद की कमी का कारण एक नहीं।",
+   "en": "Charaka separates the kinds of sleep, and that itself does the work of recognition: one sleep is born of the nature of the night — this he calls the mother that nourishes creatures; one of tamas; one of weariness of mind and body; one that forebodes disease; and one that follows in the wake of disease. So not every sleep is the same, and not every loss of it has the same cause.",
+   "verses": [
+    "Su.21.58",
+    "Su.21.59"
+   ]
+  },
+  "rupa": {
+   "hi": "चरक नींद को उतना ही आधार मानते हैं जितना अन्न को। वे कहते हैं कि सुख और दुख, वृद्धि और क्षय, बल और दुर्बलता, ज्ञान और अज्ञान, और जीवन स्वयं — सब निद्रा पर टिके हैं। और बेवक़्त, बहुत अधिक या बिल्कुल न लिया गया निद्रा-सुख जीवन को निगल जाता है। ठीक समय पर ली गई वही नींद जीवन को सुखी और लंबा करती है।",
+   "en": "Charaka holds sleep to be as much a foundation as food. Happiness and sorrow, growth and wasting, strength and weakness, knowledge and ignorance, and life itself — all rest on sleep, he says. Sleep taken out of time, or too much, or not at all, swallows up life and happiness. That same sleep, rightly taken, makes life happy and long.",
+   "verses": [
+    "Su.21.36",
+    "Su.21.37",
+    "Su.21.38",
+    "Su.21.51"
+   ]
+  },
+  "sutra": {
+   "hi": "चरक की सूची, जो खोई नींद को शीघ्र लौटाती है: अभ्यंग, तेल की मालिश और स्नान; स्निग्ध आहार; दूध; मन का प्रसन्न होना; अनुकूल गंध और सुखद ध्वनि; सिर, मुँह और आँखों पर सुखद लेप; सुखद बिस्तर और सुखद कमरा; और सबसे अंत में — रोज़ के नियत समय का आ जाना। इसी के साथ वे शमन की दिशा भी बताते हैं कि मन का सत्व बढ़ाना और तमस को दबाना अनुचित नींद को हटाता है।",
+   "en": "Charaka's list of what quickly brings back lost sleep: inunction, oil massage and bathing; unctuous food; milk; cheerfulness of mind; congenial perfumes and pleasant sound; soothing applications for the head, face and eyes; a comfortable bed and comfortable apartments; and last — the approach of the usual hour. Alongside, he gives the direction that strengthening the sattva of the mind and subduing tamas removes unwholesome sleep.",
+   "verses": [
+    "Su.21.52",
+    "Su.21.53",
+    "Su.21.54",
+    "Su.21.55",
+    "Su.21.56"
+   ]
+  },
+  "pathya": {
+   "hi": "सोने से पहले अभ्यंग या पैरों में तेल, गुनगुना स्नान, गरम दूध, हल्का और स्निग्ध भोजन; कमरा और बिस्तर सुखद; सुखद ध्वनि या सुगंध; और रोज़ एक ही समय पर सोना। दिन की नींद के बारे में चरक नियम देते हैं: गर्मी में, जब दिन लंबा और रातें छोटी होती हैं और धूप से वात बढ़ता है, दिन में सोना सराहा गया है। साथ ही वे उन लोगों की लंबी सूची देते हैं जिन्हें हर ऋतु में दिन में सोना चाहिए — थके, घायल, दुबले, वृद्ध, बालक, दुर्बल, और श्वास या हिक्का से पीड़ित।",
+   "en": "Before bed, an oil massage or oil on the feet, a warm bath, warm milk, light and unctuous food; a pleasant room and bed; pleasant sound or scent; and going to bed at the same hour each day. On daytime sleep Charaka gives rules: in summer, when the days are long and nights short and the sun's heat increases Vata, day sleep is commended. He also gives a long list of those who should sleep by day in every season — the tired, the injured, the emaciated, the aged, the young, the weak, and those suffering from dyspnea or hiccup.",
+   "verses": [
+    "Su.21.52",
+    "Su.21.53",
+    "Su.21.43",
+    "Su.21.39"
+   ]
+  },
+  "apathya": {
+   "hi": "सोने से पहले चिंता, क्रोध, भय; धूम्रपान; व्यायाम; उपवास; असुविधाजनक बिस्तर। दिन की नींद के लिए चरक चेतावनी देते हैं: गर्मी के अलावा अन्य ऋतुओं में यह कफ़ और पित्त बढ़ाती है, और स्थूल व्यक्ति, स्निग्ध आहार के अभ्यस्त, कफ़ प्रकृति और कफ़ के रोगों से पीड़ित लोगों को दिन में किसी हाल में नहीं सोना चाहिए। अनुचित दिन-निद्रा से वे सिरदर्द, जकड़न, शरीर का भारीपन, अग्नि का मंद पड़ना, सूजन, अरुचि, जी मिचलाना, ज़ुकाम, खाँसी और स्मृति-बुद्धि में भ्रम तक गिनाते हैं।",
+   "en": "Before bed: worry, anger, fear; smoking; exercise; fasting; an uncomfortable bed. On day sleep Charaka warns that outside summer it provokes Kapha and Pitta, and that the corpulent, those used to unctuous food, people of Kapha constitution and those with Kapha disorders should under no circumstances sleep by day. From unwholesome day sleep he lists headache, stiffness, heaviness of the limbs, loss of the digestive fire, oedema, loss of appetite, nausea, rhinitis, cough, and even a clouding of memory and intellect.",
+   "verses": [
+    "Su.21.55",
+    "Su.21.44",
+    "Su.21.45",
+    "Su.21.46",
+    "Su.21.47",
+    "Su.21.48",
+    "Su.21.49"
+   ]
+  },
+  "doctor": {
+   "hi": "कुछ स्थितियों में नींद की शिकायत अपने आप में रोग नहीं, किसी और चीज़ का संकेत है। खर्राटे के साथ रात में साँस रुक जाना और दिन भर नींद आना; तीन हफ़्ते से ज़्यादा नींद न आना; मन बहुत उदास, निराश या बेचैन रहना; या नींद की गोली पर निर्भरता — इनमें डॉक्टर से मिलें। नींद की दवा चल रही हो तो अपने मन से न छोड़ें; घटाना हो तो डॉक्टर के साथ। चरक भी एक निद्रा को रोग के आने का संकेत और एक को रोग के साथ आने वाली बताते हैं — यानी नींद को अकेला लक्षण मानकर नहीं छोड़ा जाता।",
+   "en": "In some cases a sleep complaint is not the illness but a sign of something else. Snoring with pauses in breathing at night and sleepiness through the day; sleeplessness running past three weeks; a mind persistently low, hopeless or restless; or dependence on a sleeping pill — in these, see a doctor. If a sleep medicine is running, do not stop it on your own; reduce it with your doctor. Charaka too describes one sleep as foreboding disease and another as coming in its wake — so sleep is not left as a symptom standing alone.",
+   "verses": [
+    "Su.21.58",
+    "Su.21.61"
+   ]
+  },
+  "why": {
+   "hi": "चरक की नींद लौटाने की सूची में आख़िरी चीज़ नियत समय का आना है — यानी आदत स्वयं एक औषधि है। इसीलिए सलाह घड़ी की दी जाती है, गोली की नहीं।",
+   "en": "The last item on Charaka's list for bringing sleep back is the approach of the usual hour — the habit is itself a remedy. That is why the advice is about the clock, not a pill.",
+   "verses": [
+    "Su.21.54",
+    "Su.21.36"
+   ]
+  }
+ }
+}
