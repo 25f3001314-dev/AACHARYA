@@ -23,7 +23,7 @@
   .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
   .chip { font-size:12px; padding:2px 8px; border-radius:999px; border:1px solid var(--line); background:#faf6ee; }
   .chip.nv { border-color:#e4c28b; background:#fff6e5; }
-  form { display:flex; gap:8px; margin-top:10px; }
+  form { display:flex; gap:8px; margin-top:10px; position:relative; align-items:center; }
   input[type=text] { flex:1; padding:11px 12px; font-size:16px; border:1px solid var(--line); border-radius:10px; }
   button { padding:10px 14px; font-size:15px; border:0; border-radius:10px; background:var(--accent); color:#fff; cursor:pointer; }
   button.ghost { background:#efe6d6; color:var(--ink); }
@@ -36,6 +36,12 @@
 
   /* The microphone. Held down to record, as in a messaging app: the button grows, a ring pulses out of it, and the
      hint beside it says what letting go will do. */
+  button.send { width:46px; height:46px; padding:0; border:none; border-radius:50%; background:var(--accent);
+                color:#fff; display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
+                flex:0 0 auto; transition:transform .14s ease, filter .14s ease; }
+  button.send svg { width:20px; height:20px; fill:currentColor; }
+  button.send:hover { filter:brightness(1.08); }
+  button.send:active { transform:scale(.94); }
   button.mic { position:relative; width:46px; height:46px; padding:0; border:none; border-radius:50%;
                background:#efe6d6; color:var(--ink); display:inline-flex; align-items:center; justify-content:center;
                cursor:pointer; flex:0 0 auto; touch-action:none; -webkit-user-select:none; user-select:none;
@@ -53,14 +59,30 @@
   @keyframes micpulse { from { transform:scale(.85); opacity:.9 } to { transform:scale(1.45); opacity:0 } }
   @keyframes micspin { to { transform:rotate(360deg) } }
   .rechint { display:none; align-items:center; gap:8px; font-size:13px; color:#7a6a55; padding:0 4px;
-             white-space:nowrap; overflow:hidden; }
-  .rechint.on { display:inline-flex; }
+             white-space:nowrap; overflow:hidden; flex:1 1 auto; min-width:0; }
+  .rechint.on { display:inline-flex; order:-1; }
+  .rechint .slide { overflow:hidden; text-overflow:ellipsis; }
+  form.recording #q, form.recording #send { display:none; }
   .rechint .dot { width:9px; height:9px; border-radius:50%; background:#c0392b; animation:micblink 1s steps(2) infinite; }
   .rechint .slide { opacity:.75; }
   .rechint.cancel { color:#8a8a8a; }
   .rechint.cancel .dot { background:#8a8a8a; animation:none; }
   @keyframes micblink { 50% { opacity:.25 } }
-  @media (max-width:560px) { .rechint .slide { display:none; } }
+  .rechint .recsend { display:none; background:var(--accent); color:#fff; border:none; border-radius:50%;
+                      width:28px; height:28px; padding:0; cursor:pointer; align-items:center; justify-content:center; }
+  .rechint .recsend svg { width:14px; height:14px; fill:currentColor; }
+  .rechint.locked .recsend { display:inline-flex; }
+  .rechint.locked .slide { opacity:.75; }
+
+  /* The lock cue sits above the microphone while a press is in progress, exactly where the thumb slides to. */
+  .reclock { position:absolute; bottom:70px; right:14px; display:none; flex-direction:column; align-items:center;
+             gap:2px; color:#8a7c66; pointer-events:none; }
+  .reclock.on { display:flex; }
+  .reclock.armed { color:var(--accent); }
+  .reclock svg { width:18px; height:18px; fill:currentColor; }
+  .reclock .up { font-size:11px; animation:lockhint 1.3s ease-in-out infinite; }
+  @keyframes lockhint { 0%,100% { transform:translateY(0); opacity:.5 } 50% { transform:translateY(-4px); opacity:1 } }
+
   .msg.old { opacity:.72; }
   .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:8px; }
   .quick button { background:#efe6d6; color:var(--ink); padding:6px 10px; font-size:14px; }
@@ -88,12 +110,25 @@
     <div id="log" aria-live="polite"></div>
     <form id="f">
       <input id="q" type="text" autocomplete="off" placeholder="अपना सवाल लिखिए, जैसे: सर्दियों में क्या खाना चाहिए?" aria-label="सवाल">
-      <button type="submit">भेजें</button>
+      <button type="submit" id="send" class="send" title="भेजें">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10.2 15.6 12 3.4 13.8Z"/></svg>
+        <span class="sr">भेजें</span>
+      </button>
       <button type="button" id="mic" class="mic" title="दबाए रखिए और बोलिए">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Z"/><path d="M18 11a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-2.1A6 6 0 0 0 18 11Z"/></svg>
         <span class="sr">बोलकर पूछें</span>
       </button>
-      <div id="rechint" class="rechint"><span class="dot"></span><span id="rectime">0:00</span><span class="slide">छोड़ने पर भेज दूँगा · हटाकर छोड़ें तो रद्द</span></div>
+      <div id="rechint" class="rechint">
+        <span class="dot"></span><span id="rectime">0:00</span>
+        <span class="slide" id="rechintmsg">◀ रद्द करने के लिए बाएँ खिसकाएँ</span>
+        <button type="button" id="recsend" class="recsend" title="भेजें">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10.2 15.6 12 3.4 13.8Z"/></svg>
+        </button>
+      </div>
+      <div id="reclock" class="reclock" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M17 9h-1V7a4 4 0 1 0-8 0v2H7a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1Zm-7-2a2 2 0 1 1 4 0v2h-4V7Z"/></svg>
+        <span class="up">▲</span>
+      </div>
     </form>
     <div class="row quick" id="quick"></div>
     <p class="note">यह सामान्य जानकारी है, डॉक्टर का विकल्प नहीं। गंभीर लक्षण में तुरंत डॉक्टर को दिखाइए या 112 पर कॉल कीजिए।</p>
@@ -296,21 +331,29 @@ async function toWav16k(blob) {                          // whatever the browser
 let rec = null, recCancelled = false, recTimer = null, recStarted = 0;
 // Declared here because startRecording() below reads `holding`: the press may be let go while the browser is still
 // asking for microphone permission, and then there is nothing to record.
-let holding = false, cancelling = false, pressAt = 0, startX = 0, startY = 0;
+let holding = false, cancelling = false, locked = false, pressAt = 0, startX = 0, startY = 0;
 
+// Four states, the same four a messaging app has: resting, recording while held, about to cancel because the
+// thumb has gone left, and locked because it went up and the person can now let go and keep talking.
 function micUi(state, seconds) {
-  const b = $("mic"), hint = $("rechint");
-  b.classList.toggle("rec", state === "rec" || state === "cancel");
+  const b = $("mic"), hint = $("rechint"), lock = $("reclock");
+  const live = state === "rec" || state === "cancel" || state === "locked";
+  b.classList.toggle("rec", live);
   b.classList.toggle("cancel", state === "cancel");
   b.classList.toggle("busy", state === "busy");
-  hint.classList.toggle("on", state === "rec" || state === "cancel");
+  hint.classList.toggle("on", live);
+  $("f").classList.toggle("recording", live);
   hint.classList.toggle("cancel", state === "cancel");
+  hint.classList.toggle("locked", state === "locked");
+  lock.classList.toggle("on", state === "rec" || state === "cancel");
   if (seconds !== undefined) {
     const m = Math.floor(seconds / 60), ss = String(Math.floor(seconds % 60)).padStart(2, "0");
     $("rectime").textContent = m + ":" + ss;
   }
-  hint.querySelector(".slide").textContent =
-    state === "cancel" ? "छोड़िए — रद्द हो जाएगा" : "छोड़ने पर भेज दूँगा · हटाकर छोड़ें तो रद्द";
+  $("rechintmsg").textContent =
+    state === "cancel" ? "छोड़िए — रद्द हो जाएगा"
+    : state === "locked" ? "बोलते रहिए — भेजने के लिए दबाएँ"
+    : "◀ रद्द करने के लिए बाएँ खिसकाएँ";
 }
 
 async function startRecording() {
@@ -326,11 +369,12 @@ async function startRecording() {
   rec = new MediaRecorder(stream);
   rec.ondataavailable = (e) => chunks.push(e.data);
   const stopAt = setTimeout(() => rec && rec.stop(), 30000);               // a hard ceiling, not the usual way to stop
-  recTimer = setInterval(() => micUi(cancelling ? "cancel" : "rec", (Date.now() - recStarted) / 1000), 200);
+  recTimer = setInterval(() => micUi(locked ? "locked" : cancelling ? "cancel" : "rec", (Date.now() - recStarted) / 1000), 200);
   micUi("rec", 0);
   rec.onstop = async () => {
     clearTimeout(stopAt); clearInterval(recTimer); recTimer = null;
     stream.getTracks().forEach((t) => t.stop()); rec = null;
+    locked = false;
     if (recCancelled) { micUi("idle"); return; }
     micUi("busy");
     try {
@@ -380,13 +424,13 @@ const canRecord = !!(navigator.mediaDevices && window.MediaRecorder && (window.A
 const mic = $("mic");
 
 function pressStart(ev) {
-  if (holding) return;
+  if (holding || locked) return;
   if (!(svc.voice && canRecord)) {
     if (SR) return browserListen();
     return add("bot", "इस ब्राउज़र में बोलकर पूछना उपलब्ध नहीं है। कृपया लिखकर पूछिए।");
   }
   ev.preventDefault();
-  holding = true; cancelling = false; pressAt = Date.now();
+  holding = true; cancelling = false; locked = false; pressAt = Date.now();
   const p = ev.touches ? ev.touches[0] : ev;
   startX = p.clientX; startY = p.clientY;
   if (mic.setPointerCapture && ev.pointerId !== undefined) { try { mic.setPointerCapture(ev.pointerId); } catch (e) {} }
@@ -394,15 +438,27 @@ function pressStart(ev) {
 }
 
 function pressMove(ev) {
-  if (!holding) return;
+  if (!holding || locked) return;
   const p = ev.touches ? ev.touches[0] : ev;
-  const away = Math.hypot(p.clientX - startX, p.clientY - startY) > 70;
+  const dx = p.clientX - startX, dy = p.clientY - startY;
+  // Up locks, left cancels — the two directions a thumb can go without lifting, and the same two a messaging app
+  // uses. Direction matters: cancelling on any movement meant a shaky hand threw the recording away.
+  if (dy < -60 && Math.abs(dy) > Math.abs(dx)) {
+    locked = true; holding = false; cancelling = false;
+    $("reclock").classList.remove("armed");
+    micUi("locked", (Date.now() - recStarted) / 1000);
+    return;
+  }
+  $("reclock").classList.toggle("armed", dy < -25 && Math.abs(dy) > Math.abs(dx));
+  const away = dx < -70 && Math.abs(dx) > Math.abs(dy);
   if (away !== cancelling) { cancelling = away; micUi(away ? "cancel" : "rec"); }
 }
 
 function pressEnd() {
+  if (locked) return;                 // locked: the press is over, the recording is not
   if (!holding) return;
   holding = false;
+  $("reclock").classList.remove("armed", "on");
   const held = Date.now() - pressAt;
   if (cancelling) { cancelling = false; stopRecording(true); return; }
   if (held < 350) {
@@ -415,14 +471,16 @@ function pressEnd() {
 }
 
 mic.addEventListener("pointerdown", (e) => {
+  if (locked) { locked = false; e.preventDefault(); stopRecording(false); return; }   // locked: tap to send
   if (mic.dataset.toggle === "1") { delete mic.dataset.toggle; stopRecording(false); return; }
   pressStart(e);
 });
+$("recsend").addEventListener("click", () => { if (locked) { locked = false; stopRecording(false); } });
 mic.addEventListener("pointermove", pressMove);
 mic.addEventListener("pointerup", pressEnd);
-mic.addEventListener("pointercancel", () => { holding = false; stopRecording(true); });
+mic.addEventListener("pointercancel", () => { if (!locked) { holding = false; stopRecording(true); } });
 mic.addEventListener("contextmenu", (e) => e.preventDefault());
-window.addEventListener("blur", () => { if (holding) { holding = false; stopRecording(true); } });
+window.addEventListener("blur", () => { if (holding && !locked) { holding = false; stopRecording(true); } });
 
 (async () => {
   await loadStatus();
