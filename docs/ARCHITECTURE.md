@@ -43,6 +43,14 @@ web demo shows both. All agents run inside `Brain._run`, which catches errors: o
 fallback sentence, never a crash (`tests/test_conversation.py::test_an_agent_that_crashes_...`).
 
 State is one SQLite file with a profile and a conversation per device (`brain/store.py`), guarded by a lock per
+**Two sources, asked in order.** Aacharya's own corpus (136 passages, Hindi, written for a person at home) answers
+first. When it has no direct answer, a second source is asked: the Siddhanta Kosha dataset of 162 classical principles
+with their Sanskrit verses (Sparsh Varshney, CC BY 4.0 — `brain/data/kosha/SOURCE.md`). It is kept in a separate index
+(`brain/kosha.py`), reached through its own agent (`brain/agents/kosha_agent.py`), and every answer taken from it names
+it and says the verse has not been checked against the printed text. It is not consulted when our own corpus answers
+well, and never for a question somebody asks about themselves: a definition of the embryo is not an answer to "I am
+pregnant, what should I eat".
+
 device. A short history (what was asked and answered) is kept unless `AACHARYA_HISTORY=0`, and erased with the profile; the agent
 trace is stored only with `AACHARYA_LOG_TURNS=1`. Optional Gemini (`brain/enhance.py`) never sees names, phones or addresses and never changes a verified answer's numbers, warnings or negations.
 

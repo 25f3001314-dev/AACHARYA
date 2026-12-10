@@ -1,59 +1,395 @@
 {
  "note": "Labelled questions for measuring retrieval. 'expect' lists passage ids or id prefixes (ending in '-'); a hit means one of them is in the top results. 'tier' is the confidence tier the question should get: strong, weak or none.",
  "items": [
-  {"q": "वात दोष के गुण क्या हैं", "expect": ["basics-dosha-qualities"], "tier": "strong"},
-  {"q": "what are the qualities of kapha", "expect": ["basics-dosha-qualities"], "tier": "strong"},
-  {"q": "प्रकृति क्या होती है", "expect": ["basics-prakriti"], "tier": "strong"},
-  {"q": "what is prakriti", "expect": ["basics-prakriti"], "tier": "strong"},
-  {"q": "समान गुण वाली चीज़ें दोष को बढ़ाती हैं या घटाती हैं", "expect": ["basics-like-opposite"], "tier": "strong"},
-  {"q": "छह रस कौन से हैं", "expect": ["ahara-six-tastes"], "tier": "strong"},
-  {"q": "which tastes calm vata", "expect": ["ahara-six-tastes"], "tier": "strong"},
-  {"q": "खाना खाने का सही तरीका क्या है", "expect": ["ahara-how-to-eat"], "tier": "strong"},
-  {"q": "how should I eat my food", "expect": ["ahara-how-to-eat"], "tier": "strong"},
-  {"q": "भोजन की मात्रा कितनी होनी चाहिए", "expect": ["ahara-quantity", "ahara-three-parts-stomach"], "tier": "strong"},
-  {"q": "पेट के तीन हिस्से भोजन के लिए", "expect": ["ahara-three-parts-stomach"], "tier": "strong"},
-  {"q": "अग्नि क्या है और क्यों ज़रूरी है", "expect": ["ahara-agni"], "tier": "strong"},
-  {"q": "what is digestive fire", "expect": ["ahara-agni"], "tier": "strong"},
-  {"q": "विरुद्ध आहार क्या होता है", "expect": ["ahara-viruddha"], "tier": "strong"},
-  {"q": "can I take fish with milk", "expect": ["ahara-viruddha-fish"], "tier": "strong"},
-  {"q": "गुनगुना पानी पीने के फायदे", "expect": ["ahara-water"], "tier": "strong"},
-  {"q": "दूध कैसे पीना चाहिए", "expect": ["ahara-milk"], "tier": "strong"},
-  {"q": "क्या रात में दही खाना चाहिए", "expect": ["ahara-curd-buttermilk"], "tier": "strong"},
-  {"q": "घी के फायदे क्या हैं", "expect": ["ahara-ghee"], "tier": "strong"},
-  {"q": "शहद कैसे लेना चाहिए", "expect": ["ahara-honey"], "tier": "strong"},
-  {"q": "कब डॉक्टर के पास जाना चाहिए", "expect": ["safety-when-to-see-doctor"], "tier": "strong"},
-  {"q": "सुबह कब उठना चाहिए", "expect": ["dina-wake"], "tier": "strong"},
-  {"q": "what is brahma muhurta", "expect": ["dina-wake"], "tier": "strong"},
-  {"q": "दाँत और जीभ की सफाई कैसे करें", "expect": ["dina-oral"], "tier": "strong"},
-  {"q": "अभ्यंग तेल मालिश के फायदे", "expect": ["dina-abhyanga"], "tier": "strong"},
-  {"q": "व्यायाम कितना करना चाहिए", "expect": ["dina-vyayama"], "tier": "strong"},
-  {"q": "नहाने का सही तरीका क्या है", "expect": ["dina-bath"], "tier": "strong"},
-  {"q": "रात को कब सोना चाहिए", "expect": ["dina-sleep-night", "dina-sleep-day"], "tier": "strong"},
-  {"q": "क्या दिन में सोना ठीक है", "expect": ["dina-sleep-day", "dina-sleep-night"], "tier": "strong"},
-  {"q": "जीवन के तीन स्तंभ कौन से हैं", "expect": ["dina-three-pillars"], "tier": "strong"},
-  {"q": "natural urges ko rokna chahiye ya nahi", "expect": ["dina-natural-urges"], "tier": "strong"},
-  {"q": "ऋतुएँ कितनी होती हैं", "expect": ["ritu-overview"], "tier": "strong"},
-  {"q": "सर्दियों में क्या खाना चाहिए", "expect": ["ritu-hemanta", "ritu-shishira"], "tier": "strong"},
-  {"q": "वसंत ऋतु में क्या सावधानी रखें", "expect": ["ritu-vasanta"], "tier": "strong"},
-  {"q": "गर्मी में खान-पान कैसा हो", "expect": ["ritu-grishma"], "tier": "strong"},
-  {"q": "what to eat in the monsoon", "expect": ["ritu-varsha"], "tier": "strong"},
-  {"q": "शरद ऋतु में पित्त", "expect": ["ritu-sharad"], "tier": "strong"},
-  {"q": "ऋतु बदलने पर आहार कैसे बदलें", "expect": ["ritu-sandhi"], "tier": "strong"},
-  {"q": "sardiyon mein kya khana chahiye", "expect": ["ritu-hemanta", "ritu-shishira"], "tier": "strong"},
-  {"q": "kabz ke gharelu upay", "expect": ["remedy-constipation-"], "tier": "strong"},
-  {"q": "सिरदर्द के घरेलू उपाय", "expect": ["remedy-headache-"], "tier": "strong"},
-  {"q": "खाँसी में क्या करें", "expect": ["remedy-cold_cough-"], "tier": "strong"},
-  {"q": "नींद न आने पर क्या करें", "expect": ["remedy-insomnia-", "dina-sleep-night", "yoga-"], "tier": "strong"},
-  {"q": "home remedies for acidity", "expect": ["remedy-acidity_indigestion-"], "tier": "strong"},
-  {"q": "कमर दर्द के लिए योग", "expect": ["yoga-cat_cow", "yoga-tadasana", "yoga-bhujangasana", "yoga-walking", "yoga-sukshma_vyayama", "remedy-back_pain-"], "tier": "strong"},
-  {"q": "तनाव कम करने के लिए प्राणायाम", "expect": ["yoga-nadi_shodhana", "yoga-bhramari", "yoga-belly_breathing", "remedy-stress-"], "tier": "strong"},
-  {"q": "वात प्रकृति के लिए क्या खाना चाहिए", "expect": ["prakriti-vata", "ahara-six-tastes", "basics-like-opposite"], "tier": "strong"},
-  {"q": "pitta prakriti diet", "expect": ["prakriti-pitta", "ahara-six-tastes", "ritu-sharad"], "tier": "strong"},
-  {"q": "क्रिकेट का स्कोर क्या है", "expect": [], "tier": "none"},
-  {"q": "what is the capital of France", "expect": [], "tier": "none"},
-  {"q": "मौसम कैसा है आज", "expect": [], "tier": "none"},
-  {"q": "कोई अच्छी फिल्म बताओ", "expect": [], "tier": "none"},
-  {"q": "पैंतीस साल", "expect": [], "tier": "none"},
-  {"q": "tell me a joke", "expect": [], "tier": "none"}
+  {
+   "q": "वात दोष के गुण क्या हैं",
+   "expect": [
+    "basics-dosha-qualities"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "what are the qualities of kapha",
+   "expect": [
+    "basics-dosha-qualities"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "प्रकृति क्या होती है",
+   "expect": [
+    "basics-prakriti",
+    "prakriti-vs-vikriti"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "what is prakriti",
+   "expect": [
+    "basics-prakriti",
+    "prakriti-vs-vikriti"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "समान गुण वाली चीज़ें दोष को बढ़ाती हैं या घटाती हैं",
+   "expect": [
+    "basics-like-opposite"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "छह रस कौन से हैं",
+   "expect": [
+    "ahara-six-tastes"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "which tastes calm vata",
+   "expect": [
+    "ahara-six-tastes"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "खाना खाने का सही तरीका क्या है",
+   "expect": [
+    "ahara-how-to-eat"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "how should I eat my food",
+   "expect": [
+    "ahara-how-to-eat"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "भोजन की मात्रा कितनी होनी चाहिए",
+   "expect": [
+    "ahara-quantity",
+    "ahara-three-parts-stomach"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "पेट के तीन हिस्से भोजन के लिए",
+   "expect": [
+    "ahara-three-parts-stomach"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "अग्नि क्या है और क्यों ज़रूरी है",
+   "expect": [
+    "ahara-agni"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "what is digestive fire",
+   "expect": [
+    "ahara-agni"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "विरुद्ध आहार क्या होता है",
+   "expect": [
+    "ahara-viruddha"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "can I take fish with milk",
+   "expect": [
+    "ahara-viruddha-fish"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "गुनगुना पानी पीने के फायदे",
+   "expect": [
+    "ahara-water"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "दूध कैसे पीना चाहिए",
+   "expect": [
+    "ahara-milk"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "क्या रात में दही खाना चाहिए",
+   "expect": [
+    "ahara-curd-buttermilk"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "घी के फायदे क्या हैं",
+   "expect": [
+    "ahara-ghee",
+    "ghrita-ghee"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "शहद कैसे लेना चाहिए",
+   "expect": [
+    "ahara-honey"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "कब डॉक्टर के पास जाना चाहिए",
+   "expect": [
+    "safety-when-to-see-doctor"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "सुबह कब उठना चाहिए",
+   "expect": [
+    "dina-wake"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "what is brahma muhurta",
+   "expect": [
+    "dina-wake"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "दाँत और जीभ की सफाई कैसे करें",
+   "expect": [
+    "dina-oral"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "अभ्यंग तेल मालिश के फायदे",
+   "expect": [
+    "dina-abhyanga"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "व्यायाम कितना करना चाहिए",
+   "expect": [
+    "dina-vyayama"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "नहाने का सही तरीका क्या है",
+   "expect": [
+    "dina-bath"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "रात को कब सोना चाहिए",
+   "expect": [
+    "dina-sleep-night",
+    "dina-sleep-day"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "क्या दिन में सोना ठीक है",
+   "expect": [
+    "dina-sleep-day",
+    "dina-sleep-night",
+    "divasvapna-day-sleep"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "जीवन के तीन स्तंभ कौन से हैं",
+   "expect": [
+    "dina-three-pillars"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "natural urges ko rokna chahiye ya nahi",
+   "expect": [
+    "dina-natural-urges"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "ऋतुएँ कितनी होती हैं",
+   "expect": [
+    "ritu-overview"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "सर्दियों में क्या खाना चाहिए",
+   "expect": [
+    "ritu-hemanta",
+    "ritu-shishira",
+    "agni-and-season"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "वसंत ऋतु में क्या सावधानी रखें",
+   "expect": [
+    "ritu-vasanta"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "गर्मी में खान-पान कैसा हो",
+   "expect": [
+    "ritu-grishma"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "what to eat in the monsoon",
+   "expect": [
+    "ritu-varsha"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "शरद ऋतु में पित्त",
+   "expect": [
+    "ritu-sharad"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "ऋतु बदलने पर आहार कैसे बदलें",
+   "expect": [
+    "ritu-sandhi"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "sardiyon mein kya khana chahiye",
+   "expect": [
+    "ritu-hemanta",
+    "ritu-shishira"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "kabz ke gharelu upay",
+   "expect": [
+    "remedy-constipation-"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "सिरदर्द के घरेलू उपाय",
+   "expect": [
+    "remedy-headache-"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "खाँसी में क्या करें",
+   "expect": [
+    "remedy-cold_cough-"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "नींद न आने पर क्या करें",
+   "expect": [
+    "remedy-insomnia-",
+    "dina-sleep-night",
+    "yoga-"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "home remedies for acidity",
+   "expect": [
+    "remedy-acidity_indigestion-"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "कमर दर्द के लिए योग",
+   "expect": [
+    "yoga-cat_cow",
+    "yoga-tadasana",
+    "yoga-bhujangasana",
+    "yoga-walking",
+    "yoga-sukshma_vyayama",
+    "remedy-back_pain-"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "तनाव कम करने के लिए प्राणायाम",
+   "expect": [
+    "yoga-nadi_shodhana",
+    "yoga-bhramari",
+    "yoga-belly_breathing",
+    "remedy-stress-"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "वात प्रकृति के लिए क्या खाना चाहिए",
+   "expect": [
+    "prakriti-vata",
+    "ahara-six-tastes",
+    "basics-like-opposite"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "pitta prakriti diet",
+   "expect": [
+    "prakriti-pitta",
+    "ahara-six-tastes",
+    "ritu-sharad"
+   ],
+   "tier": "strong"
+  },
+  {
+   "q": "क्रिकेट का स्कोर क्या है",
+   "expect": [],
+   "tier": "none"
+  },
+  {
+   "q": "what is the capital of France",
+   "expect": [],
+   "tier": "none"
+  },
+  {
+   "q": "मौसम कैसा है आज",
+   "expect": [],
+   "tier": "none"
+  },
+  {
+   "q": "कोई अच्छी फिल्म बताओ",
+   "expect": [],
+   "tier": "none"
+  },
+  {
+   "q": "पैंतीस साल",
+   "expect": [],
+   "tier": "none"
+  },
+  {
+   "q": "tell me a joke",
+   "expect": [],
+   "tier": "none"
+  }
  ]
 }

@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor, TimeoutError as _Timeout
 from typing import List, Optional, Tuple
 
 from ..content import ritu_for
-from ..grounding import grounding_report, unknown_share, vocabulary
+from ..grounding import grounding_report, has_mangled_word, unknown_share, vocabulary
 from ..lexicon import canon_for, expand_query_tokens, has_domain_word
 from ..llm import GenRequest, strip_leaks
 from ..phrases import ph
@@ -61,6 +61,36 @@ def _language_ok(text: str, wl: str) -> bool:
     if dev + lat < 6:
         return True
     return (dev >= lat) if wl == "hi" else (lat >= dev)
+
+
+# Words that carry no information about the subject, so that "how much of this answer is new?" is not fooled by them.
+_FILLER = set("क्या है हैं और या के का की में से को भी तो यह वह एक पर कि कैसे कौन कब कहाँ कृपया बताइए बताओ समझाइए इसके इसकी इसका होता "
+              "होती होते चाहिए सकता सकती सकते लिए बारे अनुसार क्यों जाता जाती गया गई हो ही कुछ मेरा मेरी मेरे मुझे मैं आप".split())
+
+
+def _meaning_words(text: str):
+    return [w for w in words(text) if w not in _FILLER and len(w) > 2]
+
+
+def says_nothing_new(answer: str, question: str, floor: int = 5) -> bool:
+    """True when the "answer" is the question handed back. A model with no sources to work from often restates the
+    question, sometimes turning it into a statement; that is not an answer and must never be served as one."""
+    a = _meaning_words(answer)
+    if len(a) < 4:
+        return True
+    asked = set(_meaning_words(question))
+    new = [w for w in a if w not in asked]
+    return len(new) < floor or len(new) / len(a) < 0.3
+
+
+# "सप्ताह में दो दिन उपवास रखना मेरे लिए लाभदायक रहा है": a model repeating the person's example back as its own
+# experience. Aacharya has no experiences, and the person's own words must not come back as advice.
+_PERSONAL_CLAIM = re.compile(r"मेरे\s+लिए|मेरा\s+अनुभव|मेरे\s+अनुभव|मैंने\s+(?:भी\s+)?(?:यह|इसे|ऐसा)|मुझे\s+(?:इससे\s+)?(?:फ़ायदा|फायदा|लाभ)"
+                             r"|in\s+my\s+experience|i\s+(?:have\s+)?(?:found|feel)\s+(?:it|this)", re.IGNORECASE)
+
+
+def speaks_of_itself(text: str) -> bool:
+    return bool(_PERSONAL_CLAIM.search(text or ""))
 
 
 def drop_echoed_question(text: str, question: str) -> str:
@@ -187,6 +217,13 @@ class KnowledgeAgent(Agent):
         if not _language_ok(text, wl):
             rep["reason"] = "wrong_language"
             return "", rep
+        asked = getattr(turn, "wtext", "") or getattr(turn, "text", "")
+        if asked and says_nothing_new(text, asked):
+            rep["reason"] = "echoes_question"
+            return "", rep
+        if speaks_of_itself(text):
+            rep["reason"] = "personal_claim"
+            return "", rep
         problems = output_problems(text)
         if problems:
             clean, n = strip_unsafe_sentences(text)
@@ -201,6 +238,9 @@ class KnowledgeAgent(Agent):
             rep["grounding"] = g["score"]
             if g["score"] < self.settings.min_grounding:
                 rep["reason"] = "not_grounded"
+                return "", rep
+            if has_mangled_word(text, sources, self._vocab()):
+                rep["reason"] = "garbled"
                 return "", rep
             u = unknown_share(text, sources, self._vocab())
             rep["unknown"] = round(u, 3)
@@ -246,8 +286,10 @@ class KnowledgeAgent(Agent):
         return bool(self.svc.router.flow_hits(both))
 
     @staticmethod
-    def _extract(passage, wl: str, limit: int = 340) -> str:
-        return extract_answer(passage.text_for(wl), limit=limit, max_sentences=4)
+    def _extract(passage, wl: str, limit: int = 260) -> str:
+        # Answers are read aloud on the keychain, and a passage's "when to see a doctor" sentence is always kept on
+        # top of this, so the body of the answer is kept short enough that the whole thing stays listenable.
+        return extract_answer(passage.text_for(wl), limit=limit, max_sentences=3)
 
     def answer(self, turn: Turn, flow_hint: Optional[str] = None):
         wl = turn.wlang
@@ -257,6 +299,9 @@ class KnowledgeAgent(Agent):
         if turn.done:                                   # Gemini recognised small talk (what can you do, thanks) that the word lists missed
             return
         if tier == "none" and not self.in_scope(turn):
+            second = self._second_opinion(turn, tier)      # "स्रोतस् क्या है" is our subject, just not our corpus
+            if second:
+                return turn.say(" ".join([second, ph("kosha_unverified", wl)]), kind="answer_kosha")
             turn.log(self.name, "refuse", reason="out_of_scope")
             return turn.say(ph("out_of_scope", wl), kind="refusal_scope")
 
@@ -270,6 +315,11 @@ class KnowledgeAgent(Agent):
             elif tier == "none" and status == "ok" and text and rep.get("reason") in (None, "not_grounded") and not output_problems(text):
                 answer = text                      # general knowledge from the model, no passage to ground it on
             else:
+                # Our own corpus has nothing. Before saying so, ask the second source.
+                second = self._second_opinion(turn, tier)
+                if second:
+                    return turn.say(" ".join([ph("kosha_prefix", wl), second, ph("kosha_unverified", wl)]),
+                                    kind="answer_kosha")
                 return turn.say(ph("dont_know", wl), kind="answer_general")
 
         enh = self.svc.enhancer
@@ -289,6 +339,14 @@ class KnowledgeAgent(Agent):
         elif tier == "none":
             parts.append(ph("general_prefix", wl))
         parts.append(answer)
+        if tier != "strong":
+            # Our corpus only half-answered it. The second source may hold the principle behind the question; both
+            # are reported, each named, and the person sees where each part came from.
+            second = self._second_opinion(turn, tier)
+            if second:
+                parts.append(ph("both_sources", wl))
+                parts.append(second)
+                parts.append(ph("kosha_unverified", wl))
         tip = self._prakriti_tip(turn, used, answer)
         if tip:
             parts.append(tip)
@@ -332,6 +390,23 @@ class KnowledgeAgent(Agent):
         hits2, tier2, info2 = self.retrieve(turn, flow_hint)
         turn.log("retriever", "search_again", mode=self.svc.retriever.mode, **info2)
         return hits2, tier2
+
+    def _second_opinion(self, turn: Turn, tier: str) -> str:
+        """What the second source says about this question, or "" — asked only when our own corpus fell short, so a
+        principle is never repeated next to an answer that already covers it.
+
+        It is also not asked when somebody is talking about themselves ("मैं गर्भवती हूँ, क्या खाऊँ"): a scholarly
+        definition of the embryo is not what that person needs, and our own safety wording is."""
+        agent = self.svc.kosha_agent
+        if tier == "strong" or not agent or not agent.available():
+            return ""
+        both = f"{turn.text} {turn.wtext}"
+        if self.svc.router.first_person(both) and not self.svc.kosha._named_in(both):
+            return ""
+        found = agent.look_up(turn, k=1)
+        if not found:
+            return ""
+        return agent.say_it(turn, found)
 
     def _prakriti_tip(self, turn: Turn, used, answer: str) -> str:
         label = turn.profile.get("prakriti")

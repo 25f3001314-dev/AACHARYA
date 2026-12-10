@@ -53,3 +53,13 @@ def unknown_share(answer: str, source_texts: List[str], vocab: Set[str]) -> floa
     if not toks:
         return 0.0
     return sum(1 for t in toks if t not in vocab and t not in src) / len(toks)
+
+
+def has_mangled_word(answer: str, source_texts: List[str], vocab: Set[str], length: int = 12) -> bool:
+    """One very long word that is in no passage and in no vocabulary. Hindi and Sanskrit words that long are almost
+    always two or three words run together by a model copying "almost right", and one of them is enough to spoil an
+    answer however well the rest of it scores."""
+    src = set()
+    for t in source_texts:
+        src.update(words(t))
+    return any(len(t) >= length and t not in vocab and t not in src for t in words(answer))

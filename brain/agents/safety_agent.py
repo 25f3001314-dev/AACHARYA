@@ -102,16 +102,22 @@ class SafetyAgent(Agent):
         if not turn.reply or turn.native:
             return
         lang, extras, kind = turn.out_lang, [], turn.kind
+        sess = turn.session
+        now_flags = set(caution_flags(f"{turn.text} {turn.wtext}", turn.profile))
         flags = risk_flags(turn)
         added = []
         if kind in _CAUTION_KINDS:
-            if flags & {"pregnancy", "diabetes", "bp", "medicine"}:
-                extras.append(caution_message(lang))
-                added.append("caution")
+            # At most one caution line per answer, and a caution remembered from an earlier question is repeated only
+            # now and then: three warnings stacked under every answer are read as noise and stop being read at all.
             age = turn.profile.get("age")
-            if "child" in flags or (isinstance(age, int) and age < 12):
-                extras.append(self._phrase(turn, "child_caution"))
-                added.append("child")
+            child = "child" in flags or (isinstance(age, int) and age < 12)
+            group = bool(flags & {"pregnancy", "diabetes", "bp", "medicine"})
+            fresh = bool(now_flags) or (isinstance(age, int) and age < 12)
+            due = turn.ts - sess.get("caution_ts", -1e18) >= DISCLAIMER_EVERY_S
+            if (child or group) and (fresh or due):
+                extras.append(self._phrase(turn, "child_caution") if child else caution_message(lang))
+                sess["caution_ts"] = turn.ts
+                added.append("child" if child else "caution")
         disclaim = kind in _ALWAYS_DISCLAIM
         if kind in _ANSWER_KINDS and turn.ts - turn.session.get("disclaimer_ts", -1e18) >= DISCLAIMER_EVERY_S:
             disclaim = True

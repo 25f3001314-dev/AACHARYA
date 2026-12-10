@@ -89,7 +89,10 @@ def sentences(text: str):
     return [s.strip() for s in _SENT.findall(text or "") if s.strip()]
 
 
-_DOCTOR_SENT = re.compile(r"डॉक्टर|वैद्य|अस्पताल|112|doctor|vaidya|hospital", re.IGNORECASE)
+# A sentence that tells the person when to have this looked at. It is the one sentence of a passage that must survive
+# shortening, so the list covers the specialists a passage may name, not only the word "doctor".
+_DOCTOR_SENT = re.compile(r"डॉक्टर|वैद्य|अस्पताल|112|विशेषज्ञ|जाँच करा|जांच करा|जाँच करानी|दिखाएँ|दिखाइए|doctor|vaidya|hospital|"
+                          r"gynae|specialist|physician|get (?:it |this )?(?:checked|examined)|see a ", re.IGNORECASE)
 
 
 def extract_answer(text: str, limit: int = 340, max_sentences: int = 3) -> str:
@@ -105,6 +108,10 @@ def extract_answer(text: str, limit: int = 340, max_sentences: int = 3) -> str:
         if len(out) >= max_sentences:
             break
     doctor = next((s for s in reversed(sents) if _DOCTOR_SENT.search(s)), None)
-    if doctor and doctor not in out and len(out) > 1:
-        out = out[:-1] + [doctor] if len(out) >= max_sentences or used + len(doctor) > limit else out + [doctor]
+    if doctor and doctor not in out:
+        # When to have this looked at is the one sentence worth going over the limit for.
+        if len(out) > 1 and (len(out) >= max_sentences or used + len(doctor) > limit):
+            out = out[:-1] + [doctor]
+        else:
+            out = out + [doctor]
     return " ".join(out)

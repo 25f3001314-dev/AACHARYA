@@ -190,6 +190,7 @@ async function loadStatus() {
     const bits = [];
     bits.push(svc.voice ? "आवाज़: Sarvam ✓" : "आवाज़: ब्राउज़र");
     if (svc.gemini) bits.push("Gemini ✓");
+    if (s.kosha) bits.push("कोश " + s.kosha);
     $("svc").textContent = bits.join(" · ");
     if (svc.voice && store("aacharya_speak") !== "0") $("speak").checked = true;
   } catch (e) { /* status is only a label */ }

@@ -6,7 +6,7 @@ from brain.textutil import sentences
 from conftest import FakeLLM, NOW, answer_ptest, make_brain, onboard
 
 Q_STRONG = "सर्दियों में क्या खाना चाहिए"          # a passage covers this fully
-Q_NO_PASSAGE = "मधुमेह में क्या खाएँ"              # a health question with no passage of its own
+Q_NO_PASSAGE = "थायरॉयड में कौन सा आहार लें"        # a health question with no passage of its own
 
 
 def grounded(req):

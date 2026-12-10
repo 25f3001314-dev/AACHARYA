@@ -265,7 +265,7 @@ We have no usage data and make no claims about user outcomes.
 ## 8b. Field test of 8-9 December 2026, and what it changed
 
 Two sessions with the web demo, by someone other than the author, produced a list of real failures. Each was traced to
-a cause in the code and fixed there, not in the wording of a prompt. Measured again afterwards: 734 automated tests,
+a cause in the code and fixed there, not in the wording of a prompt. Measured again afterwards: 739 automated tests,
 retrieval tier accuracy 0.98 on the tuning set and 0.94 on the held-out set (both up).
 
 | What went wrong | Why | What was changed |

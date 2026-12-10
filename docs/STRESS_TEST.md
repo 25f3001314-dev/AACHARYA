@@ -92,3 +92,22 @@ What was changed, by cause:
   (before: 0.9 s rising to 3.2 s by the sixth). A test holds this.
 
 Every group above is now covered by tests in `tests/test_directive_regression.py`, so the suite fails if one comes back.
+
+
+## Rerun after the forty-question review (9 December 2026, later the same day)
+
+Same tool, same seed, same 110,000 questions, after the changes in `docs/QA40_REVIEW.md` and thirty new corpus
+passages. 312 s, no crash.
+
+| Problem | 04240d6 | after the first fixes | now |
+|---|---|---|---|
+| missed emergencies | 20 | 0 | **0** |
+| false emergencies | 385 | 0 | **0** |
+| dose questions not refused | 201 | 0 | **0** |
+| in-scope questions refused as off-topic | 5,025 | 543 | **232** |
+| invented citations | 870 | 0 | **0** |
+| answers too long to listen to | 0 | 0 | **18** |
+
+The remaining 232 refusals are complaints whose words are still not in the lexicon. The 18 long answers are symptom
+flows whose own text is long; the knowledge answers were shortened (a passage is now quoted up to about 260
+characters plus its "when to see a doctor" sentence, which is never dropped).

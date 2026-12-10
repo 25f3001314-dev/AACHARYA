@@ -22,6 +22,7 @@ carry on the next time the person speaks. Every agent call is wrapped: a bug in 
 reset conversation, never a crash.
 """
 import json
+import os
 import threading
 from collections import defaultdict
 from typing import Optional
@@ -29,6 +30,7 @@ from typing import Optional
 from . import __version__
 from .agents import FLOW_MODES, Reply, Services, Turn
 from .agents.knowledge import KnowledgeAgent, LLMGuard
+from .agents.kosha_agent import KoshaAgent
 from .agents.language import LanguageAgent
 from .agents.profile import ProfileAgent
 from .agents.router import Router
@@ -39,6 +41,7 @@ from .config import Settings
 from .content import Content, load_passages, local_now, ritu_for
 from .enhance import Enhancer
 from .gemini import Gemini
+from .kosha import Kosha, load_kosha
 from .llm import make_llm
 from .nlu import extract_name_statement, split_questions
 from .phrases import ph
@@ -51,6 +54,15 @@ FLOW_STALE_S = 30 * 60        # a question that was not answered for half an hou
 OFFER_STALE_S = 5 * 60
 
 
+def _kosha_hindi(data_dir: str) -> dict:
+    """Aacharya's own Hindi for the second source's principles, keyed by passage id."""
+    path = os.path.join(data_dir, "kosha", "hindi.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return {("kosha-" + k): v for k, v in json.load(f).items()}
+
+
 class Brain:
     def __init__(self, settings: Optional[Settings] = None, store=None, llm=None, sarvam=None, retriever=None, content=None, gemini=None):
         self.settings = settings or Settings()
@@ -61,11 +73,13 @@ class Brain:
         self.retriever = retriever or HybridRetriever(self.passages, s.dense_model or None)
         self.guard = LLMGuard(llm or make_llm(s), deadline=s.llm_deadline, cool_down=s.llm_cooldown)
         self.sarvam = sarvam or Sarvam(s, cache=self.store)
+        self.kosha = Kosha(load_kosha(os.path.join(s.data_dir, "kosha", "siddhanta_kosha.json"),
+                                      hindi=_kosha_hindi(s.data_dir)))
         self.gemini = gemini if gemini is not None else Gemini(s)
         self.enhancer = Enhancer(self.gemini, s)
         self.ptest = PrakritiTest(self.content.questionnaire)
         svc = Services(settings=s, content=self.content, store=self.store, retriever=self.retriever, llm=self.guard.llm,
-                       sarvam=self.sarvam, ptest=self.ptest, llm_guard=self.guard, enhancer=self.enhancer)
+                       sarvam=self.sarvam, ptest=self.ptest, llm_guard=self.guard, enhancer=self.enhancer, kosha=self.kosha)
         self.svc = svc
         self.language = LanguageAgent(svc)
         self.safety = SafetyAgent(svc)
@@ -75,6 +89,8 @@ class Brain:
         self.symptom = SymptomAgent(svc)
         self.yoga = YogaAgent(svc)
         svc.symptom, svc.yoga = self.symptom, self.yoga
+        self.kosha_agent = KoshaAgent(svc)
+        svc.kosha_agent = self.kosha_agent
         self.knowledge = KnowledgeAgent(svc)
         self.enhancer.vocab_fn = self.knowledge._vocab
         self._locks = defaultdict(threading.Lock)
@@ -141,7 +157,7 @@ class Brain:
         return {"version": __version__, "llm": self.guard.name, "llm_last_error": self.guard.last_error,
                 "retrieval": self.retriever.mode, "passages": len(self.passages), "flows": len(self.content.flows),
                 "yoga": len(self.content.yoga), "prakriti_questions": self.ptest.n_questions,
-                "sarvam": self.sarvam.available, "gemini": self.gemini.available, "gemini_model": self.settings.gemini_model if self.gemini.available else "",
+                "kosha": len(self.kosha), "sarvam": self.sarvam.available, "gemini": self.gemini.available, "gemini_model": self.settings.gemini_model if self.gemini.available else "",
                 "gemini_roles": list(self.settings.gemini_roles) if self.gemini.available else [], "history": self.store.keep_history, **self.store.stats()}
 
     # ------------------------------------------------------------------ turn plumbing
@@ -272,8 +288,32 @@ class Brain:
         turn.wtext = asked
         if not replies:
             return
+        replies, kinds = self._merge_parts(replies, kinds, turn.wlang)
         best = "answer" if "answer" in kinds else kinds[0]
         turn.say(" ".join(replies), kind=best)
+
+    @staticmethod
+    def _merge_parts(replies, kinds, wl):
+        """Two answers become one. Each part carries its own framing sentence and, when it knows nothing, the whole
+        "I am not sure, ask your Vaidya" line; repeated under one answer they read as a stutter."""
+        dunno = ph("dont_know", wl)
+        keep_r, keep_k, seen = [], [], set()
+        answered = any(k in ("answer", "answer_weak") for k in kinds)
+        for text, kind in zip(replies, kinds):
+            if text in seen:
+                continue
+            if answered and dunno in text:
+                text = text.replace(dunno, "").strip()
+                if not text:
+                    continue
+            if keep_r:
+                for pre in (ph("weak_prefix", wl), ph("general_prefix", wl)):
+                    if text.startswith(pre):
+                        text = text[len(pre):].lstrip()
+            seen.add(text)
+            keep_r.append(text)
+            keep_k.append(kind)
+        return (keep_r or replies[:1]), (keep_k or kinds[:1])
 
     def _leave_flow(self, turn: Turn, mode: str):
         """A new question never cancels what we were doing: the half-finished check is kept so that "जारी रखो" can
@@ -326,6 +366,9 @@ class Brain:
         if intent == "howareyou":
             return turn.say(ph("howareyou", wl), kind="smalltalk")
         if intent == "no_verse":
+            found = self.kosha_agent.verse_for(turn)      # we may actually hold this one
+            if found:
+                return self.kosha_agent.give_verse(turn, found)
             return turn.say(ph("no_verse", wl), kind="refusal_scope", next="listen")
         if intent == "research":
             return turn.say(ph("no_research", wl), kind="refusal_scope")

@@ -189,6 +189,8 @@ class Router(Agent):
         fp, gq = self.first_person(both), self.general_question(both)
         if fp:
             hits = self._nearest_to_speaker(both, hits)
+        if hits and self._asks_about_the_subject(both, n_words, hits):
+            hits = []                                   # a question about Ayurveda, not a complaint of their own
 
         # 1. commands that change the conversation or the stored data. "प्रकृति परीक्षण जारी रखो" contains the words of
         #    both "start the test" and "carry on with the test": when a test is paused, carrying on wins.
@@ -263,6 +265,23 @@ class Router(Agent):
         return any(p in t for p in ("हो रहा", "हो रही", "लग रहा", "लग रही", "है मुझे", "i have", "i feel", "i've", "i am having", "मुझे",
                                       "mujhe ", "mughe ", "muje ", "mujko ", "mujhko ", "mjhe "))
 
+    # A long question that asks what Ayurveda teaches, or that describes somebody else, is not a complaint to be
+    # screened: "गर्मियों में भूख कम लगती है, क्या आयुर्वेद में ऋतु के अनुसार पाचन का वर्णन है?" must be answered,
+    # not met with "आपने एसिडिटी बताई, क्या खून की उल्टी हुई है?".
+    _ABOUT_THE_SUBJECT = ("आयुर्वेद में", "आयुर्वेद के अनुसार", "शास्त्र", "ग्रंथ", "अवधारणा", "सिद्धांत", "वर्णन", "समझाइए", "समझाएँ",
+                          "समझाओ", "बताया गया है", "माना जाता है", "माना गया", "कहा गया", "नियम क्या", "क्या महत्व", "किस प्रकार",
+                          "उदाहरण सहित", "अंतर है", "अंतर क्या", "according to ayurveda", "concept of", "explain", "difference between")
+    _SOMEBODY_ELSE = ("एक व्यक्ति को", "एक महिला को", "एक पुरुष को", "किसी व्यक्ति", "मेरे दोस्त", "मेरे एक दोस्त", "दोस्तों को", "एक मरीज़",
+                      "a person has", "someone has", "my friend")
+
+    def _asks_about_the_subject(self, both: str, n_words: int, hits) -> bool:
+        if _has_any(both, self._SOMEBODY_ELSE):
+            return True
+        if n_words < 18:
+            return False                                # a short sentence is a complaint: "मुझे दस्त लगे हैं"
+        strongest = max(h[1] for h in hits)
+        return strongest <= 1 and _has_any(both, self._ABOUT_THE_SUBJECT)
+
     def interrupt(self, turn: Turn) -> Optional[dict]:
         """In the middle of a flow: is this a clear new request rather than an answer to our question?"""
         if turn.yesno() in ("yes", "no", "skip", "repeat", "stop"):
@@ -295,10 +314,15 @@ class Router(Agent):
     # "सुश्रुत संहिता के अध्याय 159 का पूरा श्लोक सुनाओ": we hold summaries, not the verses, and will not invent one.
     _VERSE_ASK = ("श्लोक", "शलोक", "sloka", "shloka", "verse", "पेज", "page", "पृष्ठ", "अध्याय", "chapter", "सूत्र", "sutra")
 
+    _GIVE_ME = ("सुनाओ", "सुनाइए", "सुना दीजिए", "बताइए", "बताओ", "बता दीजिए", "दीजिए", "लिखिए", "quote", "recite", "read out",
+                "give me", "tell me", "show me")
+
     def _asks_for_a_verse(self, both: str) -> bool:
-        if not _has_any(both, self.SOURCE_WORDS) or not _has_any(both, self._VERSE_ASK):
+        """Somebody wants the verse itself: "आम का श्लोक सुनाइए", "अध्याय 159 का श्लोक". A question *about* the texts
+        ("दोनों ग्रंथों में अलग वर्णन हो तो क्या करें") is not this, and is answered like any other question."""
+        if not (_has_any(both, self.SOURCE_WORDS) and _has_any(both, self._VERSE_ASK)):
             return False
-        return bool(re.search(r"[0-9०-९]", both))
+        return _has_any(both, self._GIVE_ME) or bool(re.search(r"[0-9०-९]", both))
 
     def asks_progress(self, turn) -> bool:
         """"और कितने सवाल बाकी हैं?" during the prakriti test."""

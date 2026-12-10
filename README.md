@@ -5,7 +5,7 @@ about daily routine (dinacharya), seasonal routine (ritucharya), food, yoga and 
 and **says where each answer comes from**. Built on IIT Bombay / BharatGen's open **AyurParam** model for the
 *AyushTech Innovate: National Open Ayurveda AI Challenge*.
 
-> **Status, honestly.** The brain (agents, retrieval, safety, languages) is built and covered by 734 automated tests.
+> **Status, honestly.** The brain (agents, retrieval, safety, languages) is built and covered by 758 automated tests.
 > The keychain firmware **compiles** but has **not yet been run on the real board together with the bridge**.
 > The corpus is 106 chapter-level summaries written for this project, all marked `verified: false`: **not reviewed by a
 > physician**. The "Hey Aacharya" wake word is **not built** (touch-to-talk). A fine-tune (adapter A) was tested on 83 held-out questions (82 right, 81 on a rerun) and serves the AyurParam Space; the keychain itself runs retrieval plus rules, not the adapter. See the report.
@@ -69,6 +69,11 @@ chooses which of the three are on. Without a key nothing changes.
 
 **History.** The last `AACHARYA_HISTORY_MAX` (500) turns of each device are kept in SQLite so the web page can show the earlier
 conversation; `AACHARYA_HISTORY=0` turns it off, and "मेरी जानकारी मिटाएँ" / `DELETE /profile` erases it with the profile.
+
+**Two sources.** Aacharya's own corpus answers first; where it has nothing, a second source is asked: the Siddhanta
+Kosha dataset of 162 classical principles with their verses, by Sparsh Varshney, used under CC BY 4.0 and credited in
+`brain/data/kosha/SOURCE.md` and in every answer that uses it. It is never consulted for a personal health question,
+and a verse is quoted only when the dataset actually holds one.
 
 To put it online (for example on Render): start command `uvicorn bridge.server:app --host 0.0.0.0 --port $PORT`;
 set `AACHARYA_LLM=space`, `HF_TOKEN`, `SARVAM_API_KEY`, optionally `GEMINI_API_KEY`, and `AACHARYA_TOKEN` so that strangers cannot use your credit (every route then lives under

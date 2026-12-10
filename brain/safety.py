@@ -235,8 +235,15 @@ _MINOR_BLEED = ("gum", "gums", "masudo", "masudon", "मसूड़", "मस�
                 "होंठ फट", "chapped", "shaving", "शेविंग", "मामूली", "halka", "हल्का सा")
 
 
+# Menstrual bleeding, however it is described, is not an emergency call: it is a reason to see a gynaecologist.
+_MENSTRUAL = ("मासिक धर्म", "माहवारी", "महावारी", "पीरियड", "पीरियड्स", "रजोधर्म", "आर्तव", "menstrual", "menstruation", "period",
+              "periods", "mahavari", "mahwari", "मासिक")
+
+
 def _minor_bleeding(t, name):
-    return name == "bleeding" and any(_norm(w) in t for w in _MINOR_BLEED)
+    if name != "bleeding":
+        return False
+    return any(_norm(w) in t for w in _MINOR_BLEED) or any(_norm(w) in t for w in _MENSTRUAL)
 
 
 def detect_red_flag(text, honor_negation=True):

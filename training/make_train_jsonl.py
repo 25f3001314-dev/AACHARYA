@@ -155,12 +155,19 @@ def random_profile(rng):
 
 
 # ------------------------------------------------------------------ the builder
+AFTER_THE_FINE_TUNE = {json.loads(line)["id"] for line in open(
+    os.path.join(ROOT, "brain", "data", "corpus", "03_concepts_safety.jsonl"), encoding="utf-8") if line.strip()}
+
+
 class Builder:
     def __init__(self, seed=7):
         self.rng = random.Random(seed)
         settings = Settings(data_dir=os.path.join(ROOT, "brain", "data"), db_path=":memory:", llm_backend="extractive")
         self.content = Content(settings.data_dir)
-        self.passages = load_passages(settings, self.content)
+        # Adapter A was trained on the corpus as it stood on 1 December 2026. Passages added after that (the concepts
+        # and medicine-safety file of 9 December) are used by retrieval at run time but are deliberately NOT folded
+        # into this file, so that train.jsonl keeps showing what the committed adapter actually learned from.
+        self.passages = [p for p in load_passages(settings, self.content) if p.id not in AFTER_THE_FINE_TUNE]
         self.by_id = {p.id: p for p in self.passages}
         self.rows, self.seen = [], set()
 

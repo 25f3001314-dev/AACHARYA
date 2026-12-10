@@ -20,6 +20,15 @@ P = {
         "hi": "पहले वाली जाँच रोक दी है; जब कहें, \"जारी रखो\" कहकर वहीं से आगे बढ़ा दूँगा।",
         "en": "I have paused the earlier check; say \"continue\" whenever you want to pick it up again."},
     "sx_resume": {"hi": "ठीक है, वहीं से आगे बढ़ते हैं।", "en": "All right, let us carry on from where we stopped."},
+    "kosha_unverified": {
+        "hi": "यह सिद्धांत-कोश (Siddhanta Kosha, CC BY 4.0) से है; श्लोक और संदर्भ वहीं से लिए गए हैं और मैंने उन्हें मूल ग्रंथ से मिलाकर नहीं देखा है।",
+        "en": "This is from the Siddhanta Kosha dataset (CC BY 4.0); the verse and its reference come from there and I have not checked them against the printed text."},
+    "kosha_prefix": {
+        "hi": "मेरे अपने स्रोतों में इसका उत्तर नहीं है, पर शास्त्रीय सिद्धांतों के संग्रह में यह मिलता है:",
+        "en": "My own sources do not cover this, but the collection of classical principles has it:"},
+    "both_sources": {
+        "hi": "शास्त्रीय सिद्धांत की दृष्टि से:",
+        "en": "In terms of the classical principle:"},
     "no_verse": {
         "hi": "मेरे पास ग्रंथों का पूरा मूल पाठ नहीं है, इसलिए मैं किसी पेज या श्लोक संख्या का पाठ नहीं सुना सकता; अंदाज़े से श्लोक गढ़ना गलत होगा। "
               "मेरे पास अध्याय-स्तर के सारांश हैं और उन्हीं के आधार पर मैं विषय समझा सकता हूँ। किस विषय पर जानना है?",
