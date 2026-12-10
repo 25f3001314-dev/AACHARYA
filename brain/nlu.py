@@ -9,11 +9,15 @@ from .textutil import words
 
 _YES = {
     "हाँ", "हां", "हा", "जी", "जी हाँ", "जी हां", "बिल्कुल", "बिलकुल", "सही", "ठीक", "ठीक है", "है", "होता", "होती", "होते", "हूँ", "हूं",
-    "haan", "han", "ha", "haa", "ji", "jee", "yes", "yeah", "yep", "yup", "ok", "okay", "sure", "correct", "right", "bilkul", "theek", "thik",
+    "haan", "han", "ha", "haa", "hn", "haanji", "haaji", "ji", "jee", "jii", "yes", "yeah", "yep", "yup", "ya", "yaa",
+    "ok", "okay", "oky", "sure", "correct", "right", "bilkul", "theek", "thik", "thk",
     "ஆம்", "ஆமாம்", "ஆமா", "சரி", "అవును", "అవునండి", "ఔను", "సరే", "ఉంది",
 }
 _NO = {
-    "नहीं", "नही", "ना", "न", "नहिं", "नही", "कभी नहीं", "बिल्कुल नहीं", "nahi", "nahin", "nahi", "na", "no", "nope", "not", "never",
+    "नहीं", "नही", "ना", "न", "नहिं", "कभी नहीं", "बिल्कुल नहीं",
+    # "nhi" is how the word is typed far more often than "nahi"; without it a plain "no" fell through to a
+    # scope refusal, which is what a reviewer hit on the live site.
+    "nahi", "nahin", "nhi", "nhin", "nahee", "nai", "na", "no", "nope", "not", "never",
     "இல்லை", "இல்ல", "வேண்டாம்", "కాదు", "లేదు", "వద్దు", "లేదండి",
 }
 _SKIP = {"आगे", "अगला", "पता नहीं", "मालूम नहीं", "skip", "next", "pass", "pata nahi", "don't know", "not sure",
@@ -53,6 +57,23 @@ def _tokens(text):
     return words((text or "").translate(_DIGITS))
 
 
+_DOUBLED = re.compile(r"([a-z])\1+")
+
+
+def _squeeze(tok: str) -> str:
+    """"hii" -> "hi", "okk" -> "ok", "heyy" -> "hey".
+
+    People lengthen short words when typing, and no word list will ever hold every spelling of a stretched one. The
+    squeezed form is only ever tried *in addition* to the token as typed, so a real word that happens to contain a
+    double letter ("sorry") is never mistaken for its squeezed version."""
+    return _DOUBLED.sub(r"\1", tok) if tok.isascii() else tok
+
+
+def _in(words_, bag) -> bool:
+    """Any of these tokens in the set, as typed or with its doubled letters squeezed out."""
+    return any(w in bag or _squeeze(w) in bag for w in words_)
+
+
 def parse_yesno(text: str) -> Optional[str]:
     """'yes', 'no', 'skip', 'repeat', 'stop' or None when it cannot be told.
 
@@ -75,14 +96,14 @@ def parse_yesno(text: str) -> Optional[str]:
                 return kind
     first = toks[0]
     if n_tok > 3:
-        if first in _NO:
+        if first in _NO or _squeeze(first) in _NO:
             return "no"
-        if first in _YES and first not in _YES_WEAK:
+        if (first in _YES or _squeeze(first) in _YES) and first not in _YES_WEAK:
             return "yes"
         if n_tok > 6:
             return None
-    y = [w for w in toks if w in _YES and (w not in _YES_FILLER or n_tok <= 2) and (w not in _YES_VERB or n_tok <= 4)]
-    n = [w for w in toks if w in _NO]
+    y = [w for w in toks if (w in _YES or _squeeze(w) in _YES) and (w not in _YES_FILLER or n_tok <= 2) and (w not in _YES_VERB or n_tok <= 4)]
+    n = [w for w in toks if w in _NO or _squeeze(w) in _NO]
     if n and y:
         y = [w for w in y if w not in _POLITE]          # "जी नहीं" is a polite no
         if not y:
@@ -187,6 +208,10 @@ def parse_name(text: str) -> Optional[str]:
     parts = t.split()[:3]
     if not parts or any(p.lower() in _NOT_NAMES for p in parts) or any(ch.isdigit() for ch in t):
         return None
+    if is_greeting(" ".join(parts)):
+        # Somebody who answers "what is your name?" with "nmaste" or "hii" is greeting again, not introducing
+        # themselves. Taking it as a name leaves Aacharya calling them "Nmaste" for the rest of the conversation.
+        return None
     if any(p.lower() in _NOT_NAME_WORDS or p in _NUM_HI or p in _TENS or p in _ONES for p in parts):
         return None
     name = " ".join(parts)
@@ -237,15 +262,19 @@ def clean_place(text: str) -> Optional[str]:
 # ------------------------------------------------------------------ short commands anywhere in the conversation
 def is_greeting(text: str) -> bool:
     toks = set(_tokens(text))
-    g = {"नमस्ते", "नमस्कार", "प्रणाम", "hello", "hi", "hey", "namaste", "namaskar", "आचार्य", "aacharya", "acharya", "वणक्कम்", "வணக்கம்", "నమస్కారం", "హలో"}
-    return bool(toks) and len(toks) <= 4 and bool(toks & g)
+    g = {"नमस्ते", "नमस्कार", "प्रणाम", "hello", "helo", "hlo", "hallo", "hi", "hey", "yo",
+         "namaste", "namastey", "namaskar", "namaskaar", "namste", "nmaste", "nmste", "namskar",
+         "pranam", "salaam", "salam", "आचार्य", "aacharya", "acharya", "वणक्कम்", "வணக்கம்",
+         "నమస్కారం", "హలో"}
+    return bool(toks) and len(toks) <= 4 and _in(toks, g)
 
 
 def is_thanks_or_bye(text: str) -> Optional[str]:
     toks = set(_tokens(text))
-    if toks & {"धन्यवाद", "शुक्रिया", "thanks", "thank", "shukriya", "dhanyavad", "நன்றி", "ధన్యవాదాలు"} and len(toks) <= 6:
+    if _in(toks, {"धन्यवाद", "शुक्रिया", "thanks", "thank", "thanx", "thx", "tnx", "shukriya", "dhanyavad",
+                  "நன்றி", "ధన్యవాదాలు"}) and len(toks) <= 6:
         return "thanks"
-    if toks & {"अलविदा", "bye", "goodbye", "टाटा", "alvida"} and len(toks) <= 4:
+    if _in(toks, {"अलविदा", "bye", "byee", "goodbye", "gudbye", "टाटा", "tata", "alvida"}) and len(toks) <= 4:
         return "bye"
     return None
 
