@@ -381,7 +381,11 @@ async function startRecording() {
       const wav = await toWav16k(new Blob(chunks));
       // Why the recording failed matters more than that it failed. An empty answer from the speech service is
       // almost always a recording that was too short or too quiet, and "speak again" does not tell anyone that.
-      const pcm = new Int16Array(wav.slice(44));
+      //
+      // toWav16k hands back a Blob, and Blob.slice() returns another Blob — reading it as samples needs the bytes
+      // first. Getting that wrong made every recording measure as zero seconds, so every one of them was turned
+      // away here and the speech service was never called at all.
+      const pcm = new Int16Array(await wav.arrayBuffer(), 44);
       const seconds = pcm.length / 16000;
       let peak = 0;
       for (let i = 0; i < pcm.length; i += 7) { const v = Math.abs(pcm[i]); if (v > peak) peak = v; }

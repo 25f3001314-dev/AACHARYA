@@ -66,3 +66,23 @@ def test_greeting_and_no_work_with_gemini_switched_off(monkeypatch):
     assert b.chat("t1", "hii", now=NOW).kind != "refusal_scope"
     b.chat("t2", "मेरी प्रकृति क्या है", now=NOW)
     assert b.chat("t2", "nhi", now=NOW).kind != "refusal_scope"
+
+
+@pytest.mark.parametrize("t", ["nm aste", "na maste", "nam aste", "hel lo", "namas te"])
+def test_a_greeting_broken_by_a_stray_space_is_still_a_greeting(t):
+    """A thumb puts a space in the middle of a word often enough that treating the halves as separate words loses
+    the greeting entirely, and the person gets "that is outside what I can help with" for saying hello."""
+    assert is_greeting(t)
+
+
+@pytest.mark.parametrize("t,want", [("na hi", "no"), ("nah i", "no"), ("ha an", "yes")])
+def test_a_yes_or_no_broken_by_a_stray_space_is_still_understood(t, want):
+    assert parse_yesno(t) == want
+
+
+def test_joining_words_does_not_invent_a_greeting_or_an_answer():
+    """Only two or three short tokens are joined, and only against the word lists — a sentence is never glued."""
+    assert not is_greeting("hill station")
+    assert not is_greeting("सर्दियों में क्या खाना चाहिए")
+    assert parse_yesno("sardi me kya khaye") is None
+    assert parse_yesno("naak band hai") is None

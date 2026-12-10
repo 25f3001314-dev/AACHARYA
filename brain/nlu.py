@@ -70,8 +70,18 @@ def _squeeze(tok: str) -> str:
 
 
 def _in(words_, bag) -> bool:
-    """Any of these tokens in the set, as typed or with its doubled letters squeezed out."""
-    return any(w in bag or _squeeze(w) in bag for w in words_)
+    """Any of these tokens in the set, as typed or with its doubled letters squeezed out.
+
+    A short run of tokens joined together counts too: a thumb puts a space in the middle of a word often enough
+    ("nm aste", "na maste") that treating the pieces as separate words loses the greeting entirely."""
+    ws = list(words_)
+    if any(w in bag or _squeeze(w) in bag for w in ws):
+        return True
+    if 2 <= len(ws) <= 3:
+        joined = "".join(ws)
+        if joined in bag or _squeeze(joined) in bag:
+            return True
+    return False
 
 
 def parse_yesno(text: str) -> Optional[str]:
@@ -102,6 +112,12 @@ def parse_yesno(text: str) -> Optional[str]:
             return "yes"
         if n_tok > 6:
             return None
+    if 2 <= len(toks) <= 3:
+        glued = "".join(toks)
+        if glued in _NO or _squeeze(glued) in _NO:
+            return "no"      # "na hi", "nah i"
+        if glued in _YES or _squeeze(glued) in _YES:
+            return "yes"     # "ha an"
     y = [w for w in toks if (w in _YES or _squeeze(w) in _YES) and (w not in _YES_FILLER or n_tok <= 2) and (w not in _YES_VERB or n_tok <= 4)]
     n = [w for w in toks if w in _NO or _squeeze(w) in _NO]
     if n and y:
@@ -261,7 +277,7 @@ def clean_place(text: str) -> Optional[str]:
 
 # ------------------------------------------------------------------ short commands anywhere in the conversation
 def is_greeting(text: str) -> bool:
-    toks = set(_tokens(text))
+    toks = _tokens(text)
     g = {"नमस्ते", "नमस्कार", "प्रणाम", "hello", "helo", "hlo", "hlw", "hallo", "hi", "hy", "hey", "heya", "hiya", "yo", "hola",
          "namaste", "namastey", "namaskar", "namaskaar", "namste", "nmaste", "nmste", "namskar",
          "pranam", "salaam", "salam", "आचार्य", "aacharya", "acharya", "वणक्कम்", "வணக்கம்",
@@ -270,7 +286,7 @@ def is_greeting(text: str) -> bool:
 
 
 def is_thanks_or_bye(text: str) -> Optional[str]:
-    toks = set(_tokens(text))
+    toks = _tokens(text)
     if _in(toks, {"धन्यवाद", "शुक्रिया", "thanks", "thank", "thanx", "thx", "tnx", "shukriya", "dhanyavad",
                   "நன்றி", "ధన్యవాదాలు"}) and len(toks) <= 6:
         return "thanks"
