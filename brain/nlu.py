@@ -262,7 +262,7 @@ def clean_place(text: str) -> Optional[str]:
 # ------------------------------------------------------------------ short commands anywhere in the conversation
 def is_greeting(text: str) -> bool:
     toks = set(_tokens(text))
-    g = {"नमस्ते", "नमस्कार", "प्रणाम", "hello", "helo", "hlo", "hallo", "hi", "hey", "yo",
+    g = {"नमस्ते", "नमस्कार", "प्रणाम", "hello", "helo", "hlo", "hlw", "hallo", "hi", "hy", "hey", "heya", "hiya", "yo", "hola",
          "namaste", "namastey", "namaskar", "namaskaar", "namste", "nmaste", "nmste", "namskar",
          "pranam", "salaam", "salam", "आचार्य", "aacharya", "acharya", "वणक्कम்", "வணக்கம்",
          "నమస్కారం", "హలో"}

@@ -271,13 +271,30 @@ async function recordAndAsk() {
     $("mic").classList.remove("rec"); $("mic").textContent = "…";
     try {
       const wav = await toWav16k(new Blob(chunks));
+      // Why the recording failed matters more than that it failed. An empty answer from the speech service is
+      // almost always a recording that was too short or too quiet, and "speak again" does not tell anyone that.
+      const pcm = new Int16Array(wav.slice(44));
+      const seconds = pcm.length / 16000;
+      let peak = 0;
+      for (let i = 0; i < pcm.length; i += 7) { const v = Math.abs(pcm[i]); if (v > peak) peak = v; }
+      if (seconds < 0.6) {
+        add("bot", "रिकॉर्डिंग बहुत छोटी थी। माइक दबाकर पूरा सवाल बोलिए, फिर रोकिए।");
+        $("mic").textContent = "🎤"; return;
+      }
+      if (peak < 600) {
+        add("bot", "आवाज़ बहुत धीमी थी। माइक के पास, थोड़ा ज़ोर से बोलिए — या लिखकर पूछिए।");
+        $("mic").textContent = "🎤"; return;
+      }
       const lang = $("lang").value;
       const res = await fetch(api("stt") + "?device_id=" + encodeURIComponent(device) + (lang ? "&lang=" + lang : ""), { method: "POST", body: wav });
       if (!res.ok) throw new Error("HTTP " + res.status);
       const r = await res.json();
       if (r.text) ask(r.text, r.lang || undefined);
-      else add("bot", "आवाज़ साफ़ सुनाई नहीं दी। कृपया दोबारा बोलिए या लिखकर पूछिए।");
-    } catch (e) { add("bot", "आवाज़ समझ नहीं आई (" + e.message + "). कृपया लिखकर पूछिए।"); }
+      else add("bot", "बोली पहचान नहीं पाया। थोड़ा धीरे और साफ़ बोलिए, या लिखकर पूछिए।");
+    } catch (e) {
+      const why = /503/.test(e.message) ? "आवाज़ की सेवा अभी बंद है" : /413/.test(e.message) ? "रिकॉर्डिंग बहुत लंबी थी" : e.message;
+      add("bot", "आवाज़ समझ नहीं आई (" + why + ")। कृपया लिखकर पूछिए।");
+    }
     $("mic").textContent = "🎤";
   };
   rec.start();

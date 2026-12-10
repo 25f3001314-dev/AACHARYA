@@ -13,6 +13,7 @@ from conftest import make_brain, NOW
 
 
 @pytest.mark.parametrize("t", ["hi", "hii", "hiii", "hey", "heyy", "helo", "hllo", "hello", "hlo",
+                               "hy", "hyy", "hlw", "hiya", "heya", "hola",
                                "namaste", "namste", "nmaste", "nmste", "namaskar", "namaskaar", "pranam",
                                "नमस्ते", "नमस्कार", "प्रणाम"])
 def test_a_greeting_is_recognised_however_it_is_spelled(t):
@@ -39,7 +40,7 @@ def test_thanks_is_understood(t):
     assert is_thanks_or_bye(t) == "thanks"
 
 
-@pytest.mark.parametrize("t", ["nmaste", "hii", "namste", "helo", "hello"])
+@pytest.mark.parametrize("t", ["nmaste", "hii", "hyy", "hy", "hlw", "namste", "helo", "hello"])
 def test_a_greeting_is_never_taken_as_a_persons_name(t):
     """Answering "what is your name?" with another greeting left Aacharya calling the person "Nmaste"."""
     assert extract_name_statement(t) is None
