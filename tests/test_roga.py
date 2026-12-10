@@ -307,3 +307,44 @@ def test_the_disease_layer_stays_quiet_inside_a_running_symptom_check(brain, tal
 
 def test_health_reports_the_third_source(brain):
     assert brain.status()["roga"] == 5
+
+
+# ---------------------------------------------------------------- gaps found in live testing (10 Dec)
+def test_dosha_imbalance_is_answered_with_symptoms_not_only_qualities(brain, talk):
+    """A reviewer asked what an imbalance looks like and got only the qualities of the doshas back — true, but not
+    an answer to the question. Charaka's rule (Su.18.52-53) is that an increased humour's own actions increase, and
+    the symptoms follow from that."""
+    onboard(brain, talk)
+    brain.reset("d1")
+    r = talk(brain, "d1", "वात, पित्त और कफ में असंतुलन होने पर शरीर में कौन-कौन से लक्षण दिखाई देते हैं?")
+    assert r.kind == "answer"
+    for dosha in ("वात बढ़ने", "पित्त बढ़ने", "कफ बढ़ने"):
+        assert dosha in r.text, (dosha, r.text)
+
+
+def test_a_fever_lasting_weeks_sends_the_person_for_tests_without_naming_them(brain, talk):
+    """Naming which tests to run is a doctor's job. Saying that a weeks-long fever needs examining is ours, and the
+    answer has to carry the action, not only the worry."""
+    onboard(brain, talk)
+    brain.reset("d1")
+    r = talk(brain, "d1", "क्या बार-बार बुखार आने पर मलेरिया, टाइफाइड और टीबी की जाँच करवानी चाहिए?")
+    assert "चिकित्सक" in r.text or "डॉक्टर" in r.text
+    assert "जाँच" in r.text
+    for named_test in ("मलेरिया", "टाइफाइड", "टीबी", "सीबीसी"):
+        assert named_test not in r.text, f"named a test: {named_test}"
+
+
+def test_night_sweats_alone_do_not_trigger_the_emergency_number(brain, talk):
+    """112 is for an emergency. Printing it under every worrying-sounding question is how people learn to ignore it."""
+    onboard(brain, talk)
+    brain.reset("d1")
+    r = talk(brain, "d1", "क्या रात में ज्यादा पसीना आना किसी बीमारी का संकेत हो सकता है?")
+    assert "112" not in r.text
+    assert r.kind != "emergency"
+
+
+def test_a_real_emergency_still_gets_the_number(brain, talk):
+    onboard(brain, talk)
+    brain.reset("d1")
+    r = talk(brain, "d1", "सीने में तेज़ दर्द हो रहा है और पसीना आ रहा है")
+    assert "112" in r.text or "108" in r.text

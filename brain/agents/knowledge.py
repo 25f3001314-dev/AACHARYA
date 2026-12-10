@@ -147,6 +147,17 @@ class LLMGuard:
         print(f"[llm] {why}; using passages directly for {self.cool_down:.0f}s")
 
 
+_DOCTOR_MARK = ("डॉक्टर", "वैद्य", "अस्पताल", "112", "108", "doctor", "hospital", "emergency")
+_CONTENT_MARK = ("दोष", "वात", "पित्त", "कफ", "अग्नि", "आहार", "पथ्य", "उपाय", "चरक", "संहिता", "आयुर्वेद",
+                 "dosha", "vata", "pitta", "kapha", "charaka", "ayurveda", "remedy")
+
+
+def _is_a_doctor_redirect(answer: str) -> bool:
+    """True when the reply is only sending the person to a doctor, with no claim of its own to source."""
+    low = (answer or "").lower()
+    return any(w in low for w in _DOCTOR_MARK) and not any(w in low for w in _CONTENT_MARK)
+
+
 class KnowledgeAgent(Agent):
     name = "knowledge"
 
@@ -162,7 +173,11 @@ class KnowledgeAgent(Agent):
             asked_flows.add(flow_hint)
         hits = self.svc.retriever.search(query, k=self.settings.top_k + 3, boost_tags=boost, asked_flows=asked_flows)
         dropped = 0
-        if prof.get("diet") == "veg":
+        # Same rule as the output filter: a vegetarian is never *offered* meat or fish, but a vegetarian who asks
+        # about one is answered. Dropping the passage here is what made "क्या दूध और मछली साथ खाना गलत है" come back
+        # with a general note on food combinations that never mentioned fish.
+        asked_about_it = has_nonveg(turn.text) or (turn.wtext != turn.text and has_nonveg(turn.wtext))
+        if prof.get("diet") == "veg" and not asked_about_it:
             kept = [h for h in hits if "nonveg" not in h.passage.tags and not has_nonveg(h.passage.text_for(wl))]
             dropped = len(hits) - len(kept)
             hits = kept
@@ -345,7 +360,10 @@ class KnowledgeAgent(Agent):
         parts = []
         if tier == "weak":
             parts.append(ph("weak_prefix", wl))
-        elif tier == "none":
+        elif tier == "none" and not _is_a_doctor_redirect(answer):
+            # "I have no direct source for this, but in general: these symptoms could be serious, see a doctor" —
+            # the hedge is not only noise there, it undercuts the one instruction that matters. Telling somebody to
+            # see a doctor is not a knowledge claim and needs no source.
             parts.append(ph("general_prefix", wl))
         parts.append(answer)
         if tier == "strong":

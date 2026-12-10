@@ -346,6 +346,7 @@
   {
    "q": "वात प्रकृति के लिए क्या खाना चाहिए",
    "expect": [
+    "ahara-vata-prakriti",
     "prakriti-vata",
     "ahara-six-tastes",
     "basics-like-opposite"
@@ -355,6 +356,7 @@
   {
    "q": "pitta prakriti diet",
    "expect": [
+    "ahara-pitta-prakriti",
     "prakriti-pitta",
     "ahara-six-tastes",
     "ritu-sharad"

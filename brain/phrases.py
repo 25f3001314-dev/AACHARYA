@@ -84,8 +84,11 @@ P = {
     "wait_ok": {"hi": "ठीक है, जब आप तैयार हों तब मुझे फिर बुला लीजिए।", "en": "All right. Call me again whenever you are ready."},
     "unclear_yesno": {"hi": "कृपया हाँ या नहीं में बताइए।", "en": "Please answer yes or no."},
     "no_model": {"hi": "अभी मेरा मॉडल उपलब्ध नहीं है, इसलिए स्रोत से सीधा उत्तर दे रहा हूँ।", "en": "My language model is not available right now, so I am answering straight from the source."},
-    "weak_prefix": {"hi": "मेरे स्रोतों में इसका सीधा उत्तर नहीं मिला, पर संबंधित जानकारी यह है:", "en": "I could not find a direct answer in my sources, but here is related information:"},
-    "general_prefix": {"hi": "मेरे पास इसका सीधा स्रोत नहीं है, पर सामान्य जानकारी के अनुसार:", "en": "I do not have a direct source for this, but in general:"},
+    # Both of these are read aloud. The old wording spent a dozen words apologising before the answer began, which
+    # on a speaker buries the answer and, in front of a warning, makes the warning sound optional. The honest signal
+    # survives in three words; the citations under the reply carry the rest.
+    "weak_prefix": {"hi": "इससे जुड़ी बात यह है:", "en": "Related, from my sources:"},
+    "general_prefix": {"hi": "सामान्य जानकारी के तौर पर:", "en": "In general:"},
     "dont_know": {
         "hi": "मुझे इसका पक्का जवाब नहीं पता। कृपया अपने वैद्य या डॉक्टर से पूछें।",
         "en": "I do not know this for sure. Please ask your Vaidya or doctor."},

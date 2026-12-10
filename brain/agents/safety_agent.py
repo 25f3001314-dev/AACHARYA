@@ -95,7 +95,13 @@ class SafetyAgent(Agent):
             if not text:
                 text = ph("dont_know", turn.wlang)
         diet_removed = 0
-        if turn.profile.get("diet") == "veg" and turn.kind not in _DIET_EXEMPT and has_nonveg(text):
+        # The vegetarian filter is there so Aacharya never *suggests* meat or fish to someone who does not eat it.
+        # It is not there to refuse a question about a food the person themselves just named: asked whether milk with
+        # fish is a bad combination, a vegetarian should get the answer, not a reply with the fish quietly cut out of
+        # it. So when the question names it, the answer may name it back.
+        asked_about_it = has_nonveg(turn.text) or (turn.wtext != turn.text and has_nonveg(turn.wtext))
+        if (turn.profile.get("diet") == "veg" and turn.kind not in _DIET_EXEMPT
+                and not asked_about_it and has_nonveg(text)):
             kept = [s for s in sentences(text) if not has_nonveg(s)]
             diet_removed = len(sentences(text)) - len(kept)
             text = " ".join(kept) or diet_fallback(turn.wlang)

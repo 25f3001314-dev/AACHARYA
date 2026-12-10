@@ -150,7 +150,11 @@ def split_questions(text: str, limit: int = 2) -> list:
     good = []
     for p in parts:
         low = p.lower()
-        if len(words(p)) >= 3 and any(m in low for m in _Q_MARK):
+        # A part that ends in a question mark is a question, whatever words it uses. The word list below only has to
+        # carry the parts that carry no "?" — the ones joined by "और" — so it is not asked to recognise every way a
+        # question can be phrased, which it never could.
+        asks = low.rstrip().endswith(("?", "？")) or any(m in low for m in _Q_MARK)
+        if len(words(p)) >= 3 and asks:
             good.append(p)
     if len(good) < 2:
         return [t]

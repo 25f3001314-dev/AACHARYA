@@ -99,7 +99,7 @@ def test_a_health_question_without_a_passage_gets_a_general_answer_without_citat
     llm = FakeLLM(answer="संतुलित भोजन लें, मीठा कम करें और रोज़ टहलें।")
     r = ask(make_brain(llm=llm), Q_NO_PASSAGE)
     assert r.kind == "answer_general" and not r.citations
-    assert "सीधा स्रोत नहीं" in r.text
+    assert "सामान्य जानकारी के तौर पर" in r.text      # the short prefix; the old long one was dropped
     assert "संतुलित भोजन" in r.text
 
 

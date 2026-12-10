@@ -42,9 +42,17 @@ def test_a_winter_question_finds_the_winter_seasons_not_the_spring_passage_that_
         assert set(ids) == {"ritu-hemanta", "ritu-shishira"}, (q, ids)
 
 
-def test_pitta_prakriti_returns_the_pure_pitta_passage_first(shared_brain):
-    assert shared_brain.retriever.search("pitta prakriti diet", k=1)[0].passage.id == "prakriti-pitta"
-    assert shared_brain.retriever.search("वात प्रकृति के लिए क्या खाना चाहिए", k=1)[0].passage.id == "prakriti-vata"
+def test_a_question_about_a_body_type_returns_that_exact_body_type(shared_brain):
+    """The pure pitta passage, not the vata-pitta or pitta-kapha one."""
+    assert shared_brain.retriever.search("pitta prakriti kya hai", k=1)[0].passage.id == "prakriti-pitta"
+    assert shared_brain.retriever.search("वात प्रकृति किसे कहते हैं", k=1)[0].passage.id == "prakriti-vata"
+
+
+def test_asking_what_a_body_type_should_eat_returns_food_not_the_body_type(shared_brain):
+    """Asked what a Vata person should eat, the retriever used to hand back a description of what a Vata person is
+    like — true, and not the question. A reviewer caught it on 10 Dec."""
+    assert shared_brain.retriever.search("pitta prakriti diet", k=1)[0].passage.id == "ahara-pitta-prakriti"
+    assert shared_brain.retriever.search("वात प्रकृति के लिए क्या खाना चाहिए", k=1)[0].passage.id == "ahara-vata-prakriti"
 
 
 @pytest.mark.parametrize("q", ["पैंतीस साल", "क्रिकेट का स्कोर क्या है", "what is the capital of France", "tell me a joke", "कोई अच्छी फिल्म बताओ"])

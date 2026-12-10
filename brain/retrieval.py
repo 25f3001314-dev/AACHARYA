@@ -103,6 +103,7 @@ class Hit:
     anchored: bool = False      # a question word is one of the passage's own keywords or tags (not just a stray word in its text)
     n_concepts: int = 0         # how many different things the question asks about (a long, specific question has more)
     off_topic: bool = False     # the passage is about something else (a remedy for another complaint), whatever words it shares
+    unknown_subject: str = ""   # a content word of the question that no passage in the corpus has ever used
 
 
 def tier_for(best: Optional[Hit], strong: float, minimum: float) -> str:
@@ -112,6 +113,14 @@ def tier_for(best: Optional[Hit], strong: float, minimum: float) -> str:
       not anchored  it only matches by accident: no question word is one of its own keywords or tags
       off topic     it is advice for a different complaint ("चक्कर" remedy found by a diabetes question)
       thin          it shares only a little of what was asked: related information, never a confident answer
+
+    A fourth was tried and taken out: refusing to answer whenever the question used a word no passage had ever used.
+    It sounds right — coverage is counted over the concepts the system knows, so a question about tea on an empty
+    stomach can score as fully covered on खाली, पेट and पीना alone. But with a corpus this size the words that turn
+    up missing are ordinary ones like "फायदे", and the rule silenced correct answers about ghee, warm water and
+    abhyanga. The honest fix for a subject we do not hold is to write the passage, not to widen a guess about which
+    questions we are failing. `Hit.unknown_subject` is still filled in, because it is useful in the logs for finding
+    the next gap to fill.
     """
     if best is None or not best.anchored or best.off_topic:
         return "none"
@@ -173,6 +182,23 @@ class BM25Index:
             toks = [t for t in every if t not in _STOP and len(t) > 1]
             h.update(canon_for(t) or t for t in expand_query_tokens(toks, every))
         return h
+
+    def unknown_subject(self, query: str) -> str:
+        """A content word of the question that appears in no passage at all, or "" when every word is known.
+
+        This is the corpus admitting the limits of what it holds. A word the index has never seen cannot be covered
+        by anything, so it never lowers a coverage score — it simply disappears from the arithmetic, and the question
+        looks answered by whatever matched the words around it. Returning it lets the tier be set honestly.
+
+        Only the longest such word is returned, and only words of real length: a stray particle or a mis-typed short
+        word should not silence an answer that is otherwise right."""
+        toks = [t for t in content_tokens(query) if len(t) >= 3]
+        unseen = [t for t in toks if not self.df.get(t) and not self.df.get(canon_for(t) or t)]
+        if not unseen or len(unseen) == len(toks):
+            # Every word unknown means the question is in words we simply do not index (another script, a typo
+            # storm); that is the retriever having nothing to say, which the coverage score already reports.
+            return ""
+        return max(unseen, key=len)
 
     def _weight(self, concept: str) -> float:
         w = self._idf(concept)
@@ -322,6 +348,7 @@ class HybridRetriever:
         if self.dense:
             for r, h in enumerate(self.dense.search(query, k=pool)):
                 scores[h.passage.id] = scores.get(h.passage.id, 0.0) + 0.3 / (1 + r)
+        unknown = self.bm25.unknown_subject(query)
         by_id = {p.id: p for p in self.passages}
         boost = {t.lower() for t in boost_tags if t}
         asked = self._asked_tags(query)
@@ -341,7 +368,7 @@ class HybridRetriever:
                     scores[pid] -= 0.06 * len((tags & _DOSHAS) ^ asked_doshas)
         ranked = sorted(scores.items(), key=lambda kv: kv[1], reverse=True)[:k]
         hits = [Hit(by_id[i], s, cov.get(i, 0.0), anchored=anchor.get(i, False), n_concepts=nc.get(i, 0),
-                    off_topic=self._off_topic(by_id[i], asked_flows)) for i, s in ranked]
+                    off_topic=self._off_topic(by_id[i], asked_flows), unknown_subject=unknown) for i, s in ranked]
         return [h for h in hits if not h.off_topic]
 
     @staticmethod
