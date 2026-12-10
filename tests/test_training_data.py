@@ -56,8 +56,12 @@ def test_a_doctor_sentence_in_a_source_is_kept_in_the_answer(rows):
 
 def test_refusals_and_warnings_use_exactly_the_wording_the_safety_layer_uses(rows):
     from brain.safety import _SCOPE_MESSAGE, red_flag_message
+    # Every category the safety layer can produce, not just two of them: "head" and "breath" have words of their
+    # own, and a training file that teaches the generic line for them would teach the model to say something the
+    # product does not say.
+    from brain.safety import _MESSAGES
     allowed = {_SCOPE_MESSAGE[l] for l in ("hi", "en")} | {red_flag_message(c, l) for c in
-              ("default", "selfharm") for l in ("hi", "en")}
+              _MESSAGES for l in ("hi", "en")}
     for r in rows:
         if r["kind"] in ("refusal", "red_flag"):
             assert r["answer"] in allowed, r["answer"]

@@ -131,3 +131,32 @@ for _k, _v in {
     "menstrual": ["माहवारी", "पीरियड", "मासिक धर्म", "mahavari", "period", "periods", "menstrual", "रजोधर्म", "अनियमित माहवारी"],
 }.items():
     EXTRA_FORMS.setdefault(_k, []).extend(f for f in _v if f not in EXTRA_FORMS.get(_k, []))
+
+# ---------------------------------------------------------------------------------------------------------------
+# How people actually type, when they type Hinglish
+#
+# A tester wrote "Khasi chal rhi he hath per bhi dukh rahe he or thodi sardi bhi he" and got "I do not know this
+# for sure". The same sentence in Devanagari worked perfectly. The difference was spelling: "khansi" was known but
+# "khasi" and "khaansi" were not, "sardi" resolved to the *season*, and "dard"/"dukh" were not words at all.
+#
+# Nobody checks a dictionary before typing a symptom into a chat box. Every spelling below is one a person could
+# reasonably produce for the same word, including the ones that drop a nasal or double a vowel.
+for _k, _v in {
+    "cough": ["khaansi", "khasi", "khaasi", "khansee", "kaansi", "khaansee", "khhansi", "kkhansi"],
+    "cold": ["sardi", "sardee", "sardi jukam", "jukam", "jukaam", "zukaam", "nazla", "nazala", "naak behna",
+             "नज़ला", "नजला", "सर्दी जुकाम"],
+    "fever": ["bukhaar", "bukhar", "buhkar", "bhukar", "taap", "ताप"],
+    "pain": ["दर्द", "dard", "dukh", "dukhna", "dukh raha", "dukh rahe", "dard ho raha", "pain", "ache", "aching",
+             "दुख रहा", "दुख रहे", "पीड़ा", "peeda"],
+    "body ache": ["बदन दर्द", "शरीर दर्द", "हाथ पैर दर्द", "हाथ पैर में दर्द", "badan dard", "sharir dard",
+                  "hath pair dard", "hath per dukh", "haath pair me dard", "body ache", "body pain"],
+    "breath": ["saans", "sans", "saas", "saans fool", "saans phool", "saans fulna", "saans phoolna",
+               "saans lene me dikkat", "breathless", "breathlessness", "short of breath",
+               "साँस फूल", "सांस फूल", "दम फूल", "dam fool", "dam phool"],
+    "headache": ["sardard", "sar dard", "sir me dard", "sardard ho raha", "head ache"],
+    "stomach": ["pet", "pait", "pet dard", "pet me dard", "pet kharab", "stomach", "tummy", "पेट"],
+    "throat": ["gala", "gale me dard", "gala kharab", "gale mein kharash", "throat", "sore throat",
+               "गला", "गले में दर्द", "गला खराब", "गले में खराश"],
+    "weakness": ["kamzori", "kamjori", "weakness", "weak", "thakan", "thakaan", "tiredness", "कमज़ोरी", "थकान"],
+}.items():
+    EXTRA_FORMS.setdefault(_k, []).extend(f for f in _v if f not in EXTRA_FORMS.get(_k, []))

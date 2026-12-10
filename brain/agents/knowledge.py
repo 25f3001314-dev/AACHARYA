@@ -35,7 +35,8 @@ _WORK_HI = {
     "Ayurvedic prakriti guidance (project summary)": "प्रकृति मार्गदर्शन", "Aacharya safety guidance (project)": "आचार्य सुरक्षा मार्गदर्शन",
 }
 _LOC_HI = {"Sutrasthana": "सूत्रस्थान", "Chikitsasthana": "चिकित्सास्थान", "Vimanasthana": "विमानस्थान", "Sharirasthana": "शारीरस्थान",
-           "Nidanasthana": "निदानस्थान", "Indriyasthana": "इंद्रियस्थान", "Uttarasthana": "उत्तरस्थान", "Kalpasthana": "कल्पस्थान"}
+           "Nidanasthana": "निदानस्थान", "Indriyasthana": "इंद्रियस्थान", "Uttarasthana": "उत्तरस्थान", "Kalpasthana": "कल्पस्थान", "Siddhisthana": "सिद्धिस्थान",
+           "Cikitsasthana": "चिकित्सास्थान", "Sutra Sthana": "सूत्रस्थान"}
 _CLASSICAL = {"Charaka Samhita", "Sushruta Samhita", "Ashtanga Hridaya"}
 _PERSONAL_TAGS = {"ahara", "dinacharya", "ritucharya", "diet", "nidra", "agni", "digestion"}
 def spoken_source(p, lang: str) -> str:
@@ -304,6 +305,13 @@ class KnowledgeAgent(Agent):
     def _extract(passage, wl: str, limit: int = 260) -> str:
         # Answers are read aloud on the keychain, and a passage's "when to see a doctor" sentence is always kept on
         # top of this, so the body of the answer is kept short enough that the whole thing stays listenable.
+        #
+        # A remedy passage is the exception. Its sentences are the measures themselves — sip warm water, gargle,
+        # take steam, keep the chest covered — and three sentences of 260 characters left a person with one of
+        # them. One measure out of four reads as a thin answer and is a thin answer. These passages are already
+        # written as short, separate lines, so they are given room for four.
+        if getattr(passage, "kind", "") == "remedy":
+            return extract_answer(passage.text_for(wl), limit=max(limit, 420), max_sentences=5)
         return extract_answer(passage.text_for(wl), limit=limit, max_sentences=3)
 
     def answer(self, turn: Turn, flow_hint: Optional[str] = None):

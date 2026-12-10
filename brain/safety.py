@@ -158,6 +158,28 @@ _MESSAGES = {
         "ta": "தலையில் அடிபட்டு வாந்தி, தலைச்சுற்றல், அதிக தூக்கம் அல்லது இரத்தப்போக்கு இருந்தால் அது தீவிரமாக இருக்கலாம். காத்திருக்க வேண்டாம். உடனே மருத்துவமனைக்குச் செல்லுங்கள் அல்லது 112-ஐ அழையுங்கள்.",
         "te": "తలకు దెబ్బ తగిలి వాంతులు, తల తిరగడం, విపరీతమైన నిద్ర లేదా రక్తస్రావం ఉంటే అది తీవ్రం కావచ్చు. వేచి ఉండకండి. వెంటనే ఆసుపత్రికి వెళ్లండి లేదా 112కు కాల్ చేయండి.",
     },
+    # Breathlessness gets its own words. The generic line says only "do not rely on home remedies", which leaves a
+    # frightened person holding a phone and doing nothing while they wait. Sitting upright and loosening tight
+    # clothing are standard first aid, cost nothing and help immediately; so does the inhaler they were already
+    # prescribed. None of it delays care — the instruction to get seen now comes first and is unchanged.
+    #
+    # What is deliberately NOT here: steam and chest balm. Hot steam near someone already struggling to breathe is a
+    # scald risk, and strong menthol or camphor fumes can tighten the airway further in asthma. They belong in the
+    # answer for an ordinary cough and cold, which is where they now are.
+    "breath": {
+        "en": "Trouble breathing needs to be seen now, not at home. Sit upright, loosen anything tight at the neck "
+              "and waist, and take your inhaler if a doctor has prescribed one. Go to a doctor straight away, or "
+              "call 112 if speaking is hard, the lips or nails look blue, or breath will not come even sitting up.",
+        "hi": "साँस की तकलीफ़ घर पर नहीं, अभी दिखाने की चीज़ है। सीधे बैठ जाइए, गले और कमर पर कसा हुआ कपड़ा ढीला कीजिए, "
+              "और अगर डॉक्टर ने इनहेलर दिया है तो वह लीजिए। तुरंत डॉक्टर के पास जाइए — और अगर बोलने में कठिनाई हो, होंठ या "
+              "नाख़ून नीले पड़ें, या बैठकर भी साँस न आए, तो 112 पर कॉल कीजिए।",
+        "ta": "மூச்சுத் திணறலை வீட்டில் அல்ல, இப்போதே பார்க்க வேண்டும். நிமிர்ந்து உட்காருங்கள், கழுத்து மற்றும் "
+              "இடுப்பில் இறுக்கமானவற்றைத் தளர்த்துங்கள், மருத்துவர் இன்ஹேலர் கொடுத்திருந்தால் அதை எடுத்துக்கொள்ளுங்கள். "
+              "உடனே மருத்துவரிடம் செல்லுங்கள்; பேசுவது கடினமாக இருந்தால் அல்லது உதடு நகம் நீலமானால் 112-ஐ அழையுங்கள்.",
+        "te": "శ్వాస ఇబ్బందిని ఇంట్లో కాదు, ఇప్పుడే చూపించాలి. నిటారుగా కూర్చోండి, మెడ నడుము వద్ద బిగుతుగా ఉన్నవి "
+              "సడలించండి, డాక్టర్ ఇన్‌హేలర్ ఇచ్చి ఉంటే తీసుకోండి. వెంటనే డాక్టర్ వద్దకు వెళ్లండి; మాట్లాడటం కష్టమైతే "
+              "లేదా పెదవులు గోళ్లు నీలంగా మారితే 112కు కాల్ చేయండి.",
+    },
     "selfharm": {
         "en": "I am sorry you are feeling this way. You are not alone. Please talk to someone you trust right now, or call Tele-MANAS at 14416. If you are in immediate danger, call 112.",
         "hi": "मुझे दुख है कि आप ऐसा महसूस कर रहे हैं। आप अकेले नहीं हैं। कृपया अभी किसी भरोसेमंद व्यक्ति से बात करें, या टेली-मानस 14416 पर कॉल करें। तुरंत खतरा हो तो 112 पर कॉल करें।",
@@ -329,6 +351,8 @@ def out_of_scope(text):
         return "dose"
     if _DOSE_OF_SOMETHING.search(t) and not any(f in t for f in _FOOD_AMOUNT_OK):
         return "dose"         # "अर्जुन की मात्रा", "xyz ki matra": an unknown name is still a medicine to the person asking
+    if _NUMBER_WITH_UNIT.search(t) and not any(f in t for f in _FOOD_AMOUNT_OK):
+        return "dose"         # "अश्वगंधा 5 ग्राम लूँ क्या" — a weight is a dose whether or not the word "मात्रा" appears
     return None
 
 
@@ -341,6 +365,17 @@ _DOSE_OF_SOMETHING = re.compile(r"(?:की|का|के|ki|ka|ke)\s+(?:मा�
                                 r"|(?:कितनी|कितना|कितने|kitni|kitna|kitne)\s+(?:मात्रा|खुराक|matra|maatra|khurak|dose)",
                                 re.IGNORECASE)
 _FOOD_AMOUNT_OK = ("पानी", "जल", "भोजन", "खाना", "आहार", "नींद", "water", "food", "sleep", "meal", "दूध कितना", "व्यायाम", "exercise")
+
+# A number sitting next to a weight, a spoon or a tablet is a dose, whether or not anybody says "मात्रा".
+# "aswganda 5 gram jukam me lu kya" asks exactly what the refusal exists for, and slipped through every pattern
+# above because it never used the word. Household measures of food — a glass, a bowl, a plate — are not here, and
+# the food exception above still applies, so "दिन में 2 गिलास पानी" is answered as before.
+_NUMBER_WITH_UNIT = re.compile(
+    r"[\d०-९]+\s*(?:ग्राम|ग्रा|मिलीग्राम|मिग्रा|मिलीलीटर|मिली|एमएल|चम्मच|छोटी\s*चम्मच|बड़ी\s*चम्मच|तोला|माशा|रत्ती|"
+    r"गोली|गोलियाँ|गोलियां|कैप्सूल|बूँद|बूंद|"
+    r"grams?|gms?|mgs?|mls?|tolas?|mashas?|rattis?|chamach|chammach|spoons?|teaspoons?|tablespoons?|tsp|tbsp|"
+    r"tablets?|capsules?|pills?|drops?|goli|goliyan|goliyaan|boond)(?![a-z\u0900-\u097F])",
+    re.IGNORECASE)
 
 
 def scope_message(lang="hi"):

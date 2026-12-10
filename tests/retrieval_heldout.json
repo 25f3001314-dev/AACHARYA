@@ -102,6 +102,7 @@
   {
    "q": "पित्त प्रकृति वालों को क्या नहीं खाना चाहिए",
    "expect": [
+    "ahara-pitta-prakriti",
     "prakriti-pitta"
    ],
    "tier": "strong"

@@ -29,7 +29,38 @@
   button.ghost { background:#efe6d6; color:var(--ink); }
   button.danger { background:var(--warn); }
   button.rec { background:var(--warn); }
-  button.say { background:none; color:var(--accent2); padding:2px 6px; font-size:13px; border:1px solid #cfe3dc; }
+  button.say { background:none; color:var(--accent2); padding:2px 8px; font-size:13px; border:1px solid #cfe3dc;
+               display:inline-flex; align-items:center; gap:5px; }
+  button.say svg { width:14px; height:14px; fill:currentColor; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  /* The microphone. Held down to record, as in a messaging app: the button grows, a ring pulses out of it, and the
+     hint beside it says what letting go will do. */
+  button.mic { position:relative; width:46px; height:46px; padding:0; border:none; border-radius:50%;
+               background:#efe6d6; color:var(--ink); display:inline-flex; align-items:center; justify-content:center;
+               cursor:pointer; flex:0 0 auto; touch-action:none; -webkit-user-select:none; user-select:none;
+               transition:transform .14s ease, background .14s ease, box-shadow .14s ease; }
+  button.mic svg { width:22px; height:22px; fill:currentColor; pointer-events:none; }
+  button.mic:hover { background:#e7dbc6; }
+  button.mic:active { transform:scale(.94); }
+  button.mic.rec { background:var(--accent); color:#fff; transform:scale(1.12);
+                   box-shadow:0 0 0 6px rgba(166,76,42,.16); }
+  button.mic.rec::after { content:""; position:absolute; inset:-6px; border-radius:50%;
+                          border:2px solid rgba(166,76,42,.45); animation:micpulse 1.4s ease-out infinite; }
+  button.mic.cancel { background:#8a8a8a; box-shadow:0 0 0 6px rgba(138,138,138,.18); }
+  button.mic.busy { background:#efe6d6; color:#9a8f7d; }
+  button.mic.busy svg { animation:micspin 1s linear infinite; transform-origin:50% 50%; }
+  @keyframes micpulse { from { transform:scale(.85); opacity:.9 } to { transform:scale(1.45); opacity:0 } }
+  @keyframes micspin { to { transform:rotate(360deg) } }
+  .rechint { display:none; align-items:center; gap:8px; font-size:13px; color:#7a6a55; padding:0 4px;
+             white-space:nowrap; overflow:hidden; }
+  .rechint.on { display:inline-flex; }
+  .rechint .dot { width:9px; height:9px; border-radius:50%; background:#c0392b; animation:micblink 1s steps(2) infinite; }
+  .rechint .slide { opacity:.75; }
+  .rechint.cancel { color:#8a8a8a; }
+  .rechint.cancel .dot { background:#8a8a8a; animation:none; }
+  @keyframes micblink { 50% { opacity:.25 } }
+  @media (max-width:560px) { .rechint .slide { display:none; } }
   .msg.old { opacity:.72; }
   .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:8px; }
   .quick button { background:#efe6d6; color:var(--ink); padding:6px 10px; font-size:14px; }
@@ -58,7 +89,11 @@
     <form id="f">
       <input id="q" type="text" autocomplete="off" placeholder="अपना सवाल लिखिए, जैसे: सर्दियों में क्या खाना चाहिए?" aria-label="सवाल">
       <button type="submit">भेजें</button>
-      <button type="button" id="mic" class="ghost" title="बोलकर पूछें">🎤</button>
+      <button type="button" id="mic" class="mic" title="दबाए रखिए और बोलिए">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Z"/><path d="M18 11a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-2.1A6 6 0 0 0 18 11Z"/></svg>
+        <span class="sr">बोलकर पूछें</span>
+      </button>
+      <div id="rechint" class="rechint"><span class="dot"></span><span id="rectime">0:00</span><span class="slide">छोड़ने पर भेज दूँगा · हटाकर छोड़ें तो रद्द</span></div>
     </form>
     <div class="row quick" id="quick"></div>
     <p class="note">यह सामान्य जानकारी है, डॉक्टर का विकल्प नहीं। गंभीर लक्षण में तुरंत डॉक्टर को दिखाइए या 112 पर कॉल कीजिए।</p>
@@ -103,7 +138,10 @@ function chips(r) {
   m.textContent = "भाषा: " + r.lang + " · प्रकार: " + r.kind + (r.next === "listen" ? " · आचार्य आपके जवाब का इंतज़ार कर रहा है" : "");
   box.appendChild(m);
   const sb = document.createElement("button");
-  sb.type = "button"; sb.className = "say"; sb.textContent = "🔊 सुनें";
+  sb.type = "button"; sb.className = "say";
+  sb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/>'
+    + '<path d="M16.5 8.5a1 1 0 0 1 1.4 0 5 5 0 0 1 0 7 1 1 0 1 1-1.4-1.4 3 3 0 0 0 0-4.2 1 1 0 0 1 0-1.4Z"/>'
+    + '</svg><span>सुनें</span>';
   sb.onclick = () => speak(r.text, r.lang, true);
   box.appendChild(sb);
   if (r.citations && r.citations.length) {
@@ -255,20 +293,46 @@ async function toWav16k(blob) {                          // whatever the browser
   const src = off.createBufferSource(); src.buffer = audio; src.connect(off.destination); src.start();
   return wavFromPcm((await off.startRendering()).getChannelData(0), 16000);
 }
-let rec = null;
-async function recordAndAsk() {
-  if (rec) { rec.stop(); return; }                       // second tap: stop
+let rec = null, recCancelled = false, recTimer = null, recStarted = 0;
+// Declared here because startRecording() below reads `holding`: the press may be let go while the browser is still
+// asking for microphone permission, and then there is nothing to record.
+let holding = false, cancelling = false, pressAt = 0, startX = 0, startY = 0;
+
+function micUi(state, seconds) {
+  const b = $("mic"), hint = $("rechint");
+  b.classList.toggle("rec", state === "rec" || state === "cancel");
+  b.classList.toggle("cancel", state === "cancel");
+  b.classList.toggle("busy", state === "busy");
+  hint.classList.toggle("on", state === "rec" || state === "cancel");
+  hint.classList.toggle("cancel", state === "cancel");
+  if (seconds !== undefined) {
+    const m = Math.floor(seconds / 60), ss = String(Math.floor(seconds % 60)).padStart(2, "0");
+    $("rectime").textContent = m + ":" + ss;
+  }
+  hint.querySelector(".slide").textContent =
+    state === "cancel" ? "छोड़िए — रद्द हो जाएगा" : "छोड़ने पर भेज दूँगा · हटाकर छोड़ें तो रद्द";
+}
+
+async function startRecording() {
+  if (rec) return;
   stopSpeaking();
   let stream;
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
   catch (e) { add("bot", "माइक की अनुमति नहीं मिली। कृपया लिखकर पूछिए।"); return; }
+  if (!holding) { stream.getTracks().forEach((t) => t.stop()); return; }   // let go while permission was pending
   const chunks = [];
+  recCancelled = false;
+  recStarted = Date.now();
   rec = new MediaRecorder(stream);
   rec.ondataavailable = (e) => chunks.push(e.data);
-  const timer = setTimeout(() => rec && rec.stop(), 15000);
+  const stopAt = setTimeout(() => rec && rec.stop(), 30000);               // a hard ceiling, not the usual way to stop
+  recTimer = setInterval(() => micUi(cancelling ? "cancel" : "rec", (Date.now() - recStarted) / 1000), 200);
+  micUi("rec", 0);
   rec.onstop = async () => {
-    clearTimeout(timer); stream.getTracks().forEach((t) => t.stop()); rec = null;
-    $("mic").classList.remove("rec"); $("mic").textContent = "…";
+    clearTimeout(stopAt); clearInterval(recTimer); recTimer = null;
+    stream.getTracks().forEach((t) => t.stop()); rec = null;
+    if (recCancelled) { micUi("idle"); return; }
+    micUi("busy");
     try {
       const wav = await toWav16k(new Blob(chunks));
       // Why the recording failed matters more than that it failed. An empty answer from the speech service is
@@ -277,14 +341,8 @@ async function recordAndAsk() {
       const seconds = pcm.length / 16000;
       let peak = 0;
       for (let i = 0; i < pcm.length; i += 7) { const v = Math.abs(pcm[i]); if (v > peak) peak = v; }
-      if (seconds < 0.6) {
-        add("bot", "रिकॉर्डिंग बहुत छोटी थी। माइक दबाकर पूरा सवाल बोलिए, फिर रोकिए।");
-        $("mic").textContent = "🎤"; return;
-      }
-      if (peak < 600) {
-        add("bot", "आवाज़ बहुत धीमी थी। माइक के पास, थोड़ा ज़ोर से बोलिए — या लिखकर पूछिए।");
-        $("mic").textContent = "🎤"; return;
-      }
+      if (seconds < 0.6) { add("bot", "बहुत छोटा था। माइक दबाए रखिए, पूरा सवाल बोलिए, फिर छोड़िए।"); micUi("idle"); return; }
+      if (peak < 600) { add("bot", "आवाज़ बहुत धीमी थी। माइक के पास, थोड़ा ज़ोर से बोलिए — या लिखकर पूछिए।"); micUi("idle"); return; }
       const lang = $("lang").value;
       const res = await fetch(api("stt") + "?device_id=" + encodeURIComponent(device) + (lang ? "&lang=" + lang : ""), { method: "POST", body: wav });
       if (!res.ok) throw new Error("HTTP " + res.status);
@@ -295,11 +353,17 @@ async function recordAndAsk() {
       const why = /503/.test(e.message) ? "आवाज़ की सेवा अभी बंद है" : /413/.test(e.message) ? "रिकॉर्डिंग बहुत लंबी थी" : e.message;
       add("bot", "आवाज़ समझ नहीं आई (" + why + ")। कृपया लिखकर पूछिए।");
     }
-    $("mic").textContent = "🎤";
+    micUi("idle");
   };
   rec.start();
-  $("mic").classList.add("rec"); $("mic").textContent = "⏹";
 }
+
+function stopRecording(cancel) {
+  recCancelled = !!cancel;
+  if (rec) rec.stop();
+  else micUi("idle");
+}
+
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 function browserListen() {
   const r = new SR();
@@ -309,11 +373,56 @@ function browserListen() {
   r.start();
 }
 const canRecord = !!(navigator.mediaDevices && window.MediaRecorder && (window.AudioContext || window.webkitAudioContext));
-$("mic").onclick = () => {
-  if (svc.voice && canRecord) return recordAndAsk();
-  if (SR) return browserListen();
-  add("bot", "इस ब्राउज़र में बोलकर पूछना उपलब्ध नहीं है। कृपया लिखकर पूछिए।");
-};
+
+// Held down to talk, as in a messaging app. Letting go sends it; sliding away from the button first and then
+// letting go throws it away. A tap that is over in a blink is treated as "you probably meant to hold it", because
+// the alternative is a recording of nothing, which is exactly what people were getting.
+const mic = $("mic");
+
+function pressStart(ev) {
+  if (holding) return;
+  if (!(svc.voice && canRecord)) {
+    if (SR) return browserListen();
+    return add("bot", "इस ब्राउज़र में बोलकर पूछना उपलब्ध नहीं है। कृपया लिखकर पूछिए।");
+  }
+  ev.preventDefault();
+  holding = true; cancelling = false; pressAt = Date.now();
+  const p = ev.touches ? ev.touches[0] : ev;
+  startX = p.clientX; startY = p.clientY;
+  if (mic.setPointerCapture && ev.pointerId !== undefined) { try { mic.setPointerCapture(ev.pointerId); } catch (e) {} }
+  startRecording();
+}
+
+function pressMove(ev) {
+  if (!holding) return;
+  const p = ev.touches ? ev.touches[0] : ev;
+  const away = Math.hypot(p.clientX - startX, p.clientY - startY) > 70;
+  if (away !== cancelling) { cancelling = away; micUi(away ? "cancel" : "rec"); }
+}
+
+function pressEnd() {
+  if (!holding) return;
+  holding = false;
+  const held = Date.now() - pressAt;
+  if (cancelling) { cancelling = false; stopRecording(true); return; }
+  if (held < 350) {
+    // Too quick to be speech. Keep recording and let the next tap stop it, so a tap still works like a toggle.
+    micUi("rec");
+    mic.dataset.toggle = "1";
+    return;
+  }
+  stopRecording(false);
+}
+
+mic.addEventListener("pointerdown", (e) => {
+  if (mic.dataset.toggle === "1") { delete mic.dataset.toggle; stopRecording(false); return; }
+  pressStart(e);
+});
+mic.addEventListener("pointermove", pressMove);
+mic.addEventListener("pointerup", pressEnd);
+mic.addEventListener("pointercancel", () => { holding = false; stopRecording(true); });
+mic.addEventListener("contextmenu", (e) => e.preventDefault());
+window.addEventListener("blur", () => { if (holding) { holding = false; stopRecording(true); } });
 
 (async () => {
   await loadStatus();

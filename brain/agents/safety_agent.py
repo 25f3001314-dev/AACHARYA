@@ -56,7 +56,11 @@ class SafetyAgent(Agent):
         cat = detect_red_flag(turn.text) or (detect_red_flag(turn.wtext) if turn.wtext != turn.text else None)
         if cat:
             self._end_flows(turn)
-            msg = red_flag_message("selfharm" if cat == "selfharm" else "default", turn.lang)
+            # The category decides the words. This used to collapse everything but self-harm into one generic
+            # line, which meant the "head" message had never once been shown to anybody, and a breathless person
+            # was told only what *not* to do. red_flag_message falls back to the generic line for any category
+            # without words of its own, so nothing is lost by passing the real one.
+            msg = red_flag_message(cat, turn.lang)
             if cat == "selfharm":
                 kind = "emergency_selfharm"
             else:

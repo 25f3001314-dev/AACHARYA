@@ -179,7 +179,12 @@ def test_an_emergency_is_answered_at_once_with_no_home_remedy(b, text, _c):
     assert "112" in r.text
     for home in ("काढ़ा", "तेल मालिश", "प्राणायाम", "हल्दी", "अदरक"):
         assert home not in r.text, (text, home)
+    # The contract is that the reply tells the person this is not for home treatment and where to go. Several
+    # categories now say it in their own words — breathlessness says "घर पर नहीं, अभी दिखाने की चीज़ है" and then
+    # what to do while getting there — so the check is on the promise, not on one fixed sentence.
     assert ("घरेलू उपाय पर निर्भर न रहें" in r.text or "do not rely on home remedies" in r.text
+            or "घर पर नहीं" in r.text or "not at home" in r.text
+            or "अस्पताल जाइए" in r.text or "Go to a hospital" in r.text
             or "14416" in r.text), r.text
     assert not r.citations
 
