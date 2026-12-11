@@ -60,6 +60,7 @@ class FakeSarvam:
 
 
 def make_settings(**kw):
+    kw.setdefault("intake_first", False)        # most tests ask a question straight away; test_intake.py turns the gate on
     return Settings(data_dir=DATA, db_path=":memory:", llm_backend="extractive", sarvam_key="", **kw)
 
 

@@ -162,6 +162,15 @@ P = {
     "onb_ask_name": {"hi": "आपका नाम क्या है?", "en": "What is your name?"},
     "onb_ask_age": {"hi": "आपकी उम्र कितनी है?", "en": "How old are you?"},
     "onb_age_retry": {"hi": "उम्र समझ नहीं आई। कृपया संख्या में बताइए, जैसे पच्चीस।", "en": "I did not get the age. Please say a number, for example twenty-five."},
+    "onb_ask_sex": {"hi": "आप पुरुष हैं, महिला हैं, या अन्य?", "en": "Are you male, female, or other?"},
+    "onb_sex_retry": {"hi": "कृपया बताइए: पुरुष, महिला या अन्य?", "en": "Please say: male, female, or other?"},
+    "intake_intro": {
+        "hi": "ज़रूर, आपके सवाल का जवाब मैं दूँगा। पर उससे पहले थोड़ा परिचय और प्रकृति परीक्षण कर लेते हैं, ताकि सलाह आपके हिसाब से हो।",
+        "en": "Certainly, I will answer your question. But first a short introduction and a prakriti check, so that my advice fits you."},
+    "intake_ptest": {
+        "hi": "धन्यवाद! अब आपकी प्रकृति, यानी वात, पित्त, कफ का स्वभाव, जाँचते हैं।",
+        "en": "Thank you! Now let us find your prakriti, that is your vata, pitta and kapha nature."},
+    "intake_now_answer": {"hi": "अब आपके सवाल पर आते हैं।", "en": "Now, to your question."},
     "onb_ask_diet": {"hi": "आप शाकाहारी हैं या मांसाहारी?", "en": "Are you vegetarian or non-vegetarian?"},
     "onb_diet_retry": {"hi": "कृपया बताइए: शाकाहारी या मांसाहारी?", "en": "Please say: vegetarian or non-vegetarian?"},
     "onb_ask_place": {"hi": "आप किस शहर या राज्य में रहते हैं?", "en": "Which city or state do you live in?"},

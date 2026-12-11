@@ -26,6 +26,27 @@ def parse_diet(text: str):
     return None
 
 
+_OTHER_SEX = re.compile(r"non[\s-]*binary|transgender|\bother\b|अन्य|ट्रांसजेंडर|किन्नर|\btrans\b", re.I)
+_FEMALE = re.compile(r"female|woman|women|\bgirl\b|\blady\b|महिला|औरत|स्त्री|लडकी|बेटी|\bladki\b|\bmahila\b|\baurat\b|\bstri\b|^\s*f\s*$", re.I)
+_MALE = re.compile(r"\bmale\b|\bman\b|\bboy\b|\bgentleman\b|पुरुष|आदमी|मर्द|लडका|\bladka\b|\bpurush\b|\baadmi\b|\badmi\b|\bmard\b|^\s*m\s*$", re.I)
+
+
+def parse_sex(text: str):
+    """'female', 'male', 'other' or None."""
+    t = (text or "").replace("\u093c", "")          # drop the nukta, so लड़की and लडकी are one spelling
+    if _OTHER_SEX.search(t):
+        return "other"
+    if _FEMALE.search(t):
+        return "female"
+    if _MALE.search(t):
+        return "male"
+    return None
+
+
+# what the person is asked before their first question is answered; "diet" and "place" only come with an explicit "setup"
+_INTAKE_ORDER = ["name", "age", "sex"]
+
+
 class ProfileAgent(Agent):
     name = "profile"
 
@@ -71,6 +92,8 @@ class ProfileAgent(Agent):
     def greet(self, turn: Turn):
         prof, sess = turn.profile, turn.session
         wl = self._wl(turn)
+        if self.needs_intake(turn):
+            return self.intake_start(turn, hold=False)
         if not prof and not sess.get("paused"):
             return self.onboarding_start(turn, first=True)
         if sess.get("paused"):
@@ -85,7 +108,8 @@ class ProfileAgent(Agent):
     def offer_onboarding(self, turn: Turn):
         """Add a gentle invitation after an ordinary answer, once, to a person we know nothing about."""
         prof, sess = turn.profile, turn.session
-        if prof.get("name") or prof.get("onboarded") or prof.get("declined") or sess.get("offered_onboard") or turn.next == "listen":
+        if (prof.get("name") or prof.get("onboarded") or prof.get("declined") or sess.get("offered_onboard") or turn.next == "listen"
+                or (self.settings.intake_first and prof.get("intake_done"))):
             return
         sess["offered_onboard"] = True
         sess["offer"] = {"kind": "onboard", "ask": "onb_offer"}
@@ -104,7 +128,44 @@ class ProfileAgent(Agent):
             return turn.say(ph("greet_first", self._wl(turn)), kind="onboard", next="listen")
         return self.onboarding_ask(turn)
 
-    _ASK_KEY = {"name": "onb_ask_name", "age": "onb_ask_age", "diet": "onb_ask_diet", "place": "onb_ask_place"}
+    _ASK_KEY = {"name": "onb_ask_name", "age": "onb_ask_age", "sex": "onb_ask_sex", "diet": "onb_ask_diet", "place": "onb_ask_place"}
+
+    def _full_order(self):
+        return ["name", "age", "sex", "diet", "place"] if self.settings.intake_first else ["name", "age", "diet", "place"]
+
+    # ------------------------------------------------------------------ intake: introduce yourself, take the test, then be answered
+    def needs_intake(self, turn: Turn) -> bool:
+        """A person we know nothing about is asked who they are and takes the prakriti test before their first
+        question is answered. Somebody who has a result, who has already been through this, who once said no to being
+        asked, or whose flow is merely paused is left alone."""
+        prof, sess = turn.profile, turn.session
+        return bool(self.settings.intake_first and not prof.get("intake_done") and not prof.get("prakriti")
+                    and not prof.get("declined") and not sess.get("paused"))
+
+    def intake_start(self, turn: Turn, hold: bool = True):
+        """Keep what was asked, ask for what we do not know yet (name, age, sex); onboarding_finish then starts the test."""
+        sess, wl = turn.session, self._wl(turn)
+        if hold and (turn.wtext or turn.text):
+            sess["held"] = {"text": turn.text, "wtext": turn.wtext}
+        order = [k for k in _INTAKE_ORDER if not turn.profile.get(k)]
+        turn.profile["intake_done"] = True
+        turn.log(self.name, "intake_start", asking=order, held=bool(sess.get("held")))
+        if not order:
+            return self._intake_ptest(turn)
+        sess["onboard"] = {"step": order[0], "retry": 0, "order": order, "gate": True}
+        sess["mode"] = "onboard"
+        sess.pop("offer", None)
+        if hold:
+            text = ph("intake_intro", wl) + " " + ph(self._ASK_KEY[order[0]], wl)
+        elif order[0] == "name":
+            text = ph("greet_first", wl)               # a plain greeting from somebody new: introduce ourselves, ask the name
+        else:
+            text = ph(self._ASK_KEY[order[0]], wl)
+        turn.say(text, kind="onboard", next="listen")
+
+    def _intake_ptest(self, turn: Turn):
+        turn.profile["lang"] = turn.lang
+        self.ptest_start(turn, short=True, lead=ph("intake_ptest", self._wl(turn)))
 
     def onboarding_ask(self, turn: Turn):
         ob = turn.session["onboard"]
@@ -145,6 +206,8 @@ class ProfileAgent(Agent):
             return parse_name(turn.text) is not None
         if step == "age":
             return parse_age(turn.text) is not None
+        if step == "sex":
+            return parse_sex(turn.text) is not None or parse_sex(turn.wtext) is not None
         if step == "diet":
             return parse_diet(turn.text) is not None
         if step == "place":
@@ -172,6 +235,8 @@ class ProfileAgent(Agent):
                 value = parse_name(turn.text)
             elif step == "age":
                 value = parse_age(turn.text)
+            elif step == "sex":
+                value = parse_sex(turn.text) or parse_sex(turn.wtext)
             elif step == "diet":
                 value = parse_diet(turn.text)
             elif step == "place":
@@ -179,7 +244,7 @@ class ProfileAgent(Agent):
         if value is None and not skip:
             if ob["retry"] == 0:
                 ob["retry"] = 1
-                retry_key = {"name": "onb_name_retry", "age": "onb_age_retry", "diet": "onb_diet_retry", "place": "onb_ask_place"}[step]
+                retry_key = {"name": "onb_name_retry", "age": "onb_age_retry", "sex": "onb_sex_retry", "diet": "onb_diet_retry", "place": "onb_ask_place"}[step]
                 return turn.say(ph(retry_key, wl), kind="onboard", next="listen")
         ob["retry"] = 0
         if value is not None:
@@ -190,7 +255,7 @@ class ProfileAgent(Agent):
         elif step == "place" and self.settings.default_place:
             self._save(turn, place=self.settings.default_place, desha=desha_for(self.settings.default_place))
         turn.log(self.name, "onboarding_step", at=step, saved=value is not None)
-        order = ["name", "age", "diet", "place"]
+        order = ob.get("order") or self._full_order()
         nxt = order.index(step) + 1
         if nxt < len(order):
             ob["step"] = order[nxt]
@@ -199,9 +264,11 @@ class ProfileAgent(Agent):
 
     def onboarding_finish(self, turn: Turn):
         sess, wl = turn.session, self._wl(turn)
-        sess.pop("onboard", None)
+        gate = (sess.pop("onboard", None) or {}).get("gate")
         sess["mode"] = "idle"
         self._save(turn, onboarded=True, lang=turn.lang)
+        if gate and not turn.profile.get("prakriti"):
+            return self._intake_ptest(turn)
         turn.log(self.name, "onboarding_done")
         if turn.profile.get("prakriti"):
             return turn.say(ph("profile_saved", wl), kind="onboard_done", address=True)
@@ -216,7 +283,7 @@ class ProfileAgent(Agent):
         low = f"{turn.text} {turn.wtext}".lower()
         return any(w in low for w in self._FULL_WORDS)
 
-    def ptest_start(self, turn: Turn, short: Optional[bool] = None):
+    def ptest_start(self, turn: Turn, short: Optional[bool] = None, lead: str = ""):
         """The short test is the default: fifteen questions, five per dosha.
 
         Sixty-two questions read aloud one at a time is a long sitting, and a vaidya testing this said so directly.
@@ -229,7 +296,7 @@ class ProfileAgent(Agent):
         sess["mode"] = "ptest"
         sess.pop("offer", None)
         turn.log(self.name, "ptest_start", n=len(sess["ptest"]["order"]), short=short)
-        self.ptest_ask(turn, intro=ph("pt_start", self._wl(turn)))
+        self.ptest_ask(turn, intro=(lead + " " if lead else "") + ph("pt_start", self._wl(turn)))
 
     def ptest_ask(self, turn: Turn, intro: str = ""):
         pt, wl = turn.session["ptest"], self._wl(turn)

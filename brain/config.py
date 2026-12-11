@@ -61,6 +61,10 @@ class Settings:
         self.default_lang = env("AACHARYA_LANG", "hi")
         self.tz_offset_min = int(env("AACHARYA_TZ_OFFSET_MIN", "330"))   # minutes east of UTC; 330 = India (IST)
         self.default_place = env("AACHARYA_PLACE", "")        # e.g. "Lucknow, Uttar Pradesh"
+        # A person we know nothing about is asked name, age and sex, then takes the short prakriti test, and only then
+        # gets the answer to what they first asked (which is kept for them meanwhile). AACHARYA_INTAKE_FIRST=0 goes
+        # back to answering at once and only inviting them to introduce themselves afterwards.
+        self.intake_first = _bool(env("AACHARYA_INTAKE_FIRST"), True)
 
         # retrieval and verification. Deliberately looser than the strict phase-2 values, so that the
         # assistant answers more often; the safety rules (emergencies, doses) are not affected by these.

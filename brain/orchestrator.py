@@ -274,7 +274,10 @@ class Brain:
                     return self.profile.onboarding_reask(turn)
                 self._leave_flow(turn, mode)
                 return self._route(turn, new)
-            return self._continue_flow(turn, mode)
+            self._continue_flow(turn, mode)
+            if mode in ("onboard", "ptest") and sess.get("held") and sess.get("mode", "idle") == "idle" and not sess.get("offer"):
+                self._answer_held(turn)             # the introduction and the test are over (or paused): now their question
+            return
         offer = sess.pop("offer", None)
         if offer:
             yn = turn.yesno()
@@ -286,7 +289,29 @@ class Brain:
             turn.log("router", "offer_dropped", kind=offer["kind"])
         decision = self.router.classify(turn)
         turn.log("router", "route", **decision)
+        if decision["intent"] in self.GATED and self.profile.needs_intake(turn):
+            return self.profile.intake_start(turn)
         self._route(turn, decision)
+
+    # what a stranger asks that must wait until we know who they are; greetings, thanks and commands never wait
+    GATED = ("knowledge", "symptom", "yoga", "no_verse", "unknown")
+
+    def _answer_held(self, turn: Turn):
+        """The question the person asked before the introduction and the prakriti test, answered now, after their result."""
+        sess = turn.session
+        held = sess.pop("held", None)
+        if not held:
+            return
+        lead, lead_kind = turn.reply, turn.kind
+        turn.text, turn.wtext = held.get("text", ""), held.get("wtext", "")
+        turn.done, turn.reply, turn.kind, turn.next, turn.native = False, "", "", "idle", False
+        decision = self.router.classify(turn)
+        turn.log("router", "held_question", **decision)
+        self._route(turn, decision)
+        if lead and turn.reply:
+            turn.reply = f"{lead.rstrip()} {ph('intake_now_answer', turn.wlang)} {turn.reply}"
+        elif lead:
+            turn.reply = lead
 
     def _answer_each(self, turn: Turn, parts):
         """Two questions in one message get two answers, one after the other, each with its own sources."""
