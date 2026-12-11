@@ -127,6 +127,28 @@ P = {
     "diet_veg_filtered": {
         "hi": "आपके आहार के हिसाब से मैं इसका उत्तर नहीं दे रहा हूँ। कृपया किसी आयुर्वेद वैद्य से पूछें।",
         "en": "I am not giving this answer because it does not match your diet. Please ask an Ayurvedic doctor."},
+    # The team's own safety rules: a child under twelve gets no medicine, no kadha and no home remedy from us —
+    # the parents are spoken to, only general food and routine are discussed, and the danger signs send them to a
+    # doctor. A caution line under a honey remedy was not enough; the remedy itself has to go.
+    # Pregnancy: the team's rules say no herb advice at all, and the caution goes into every answer. Triphala was
+    # being described to a pregnant person as though she had asked an ordinary question about a fruit.
+    "pregnancy_no_herb": {
+        "hi": "गर्भावस्था में मैं कोई जड़ी-बूटी या योग लेने-न लेने की सलाह नहीं दूँगा — कई द्रव्य इस समय वर्जित हैं, और यह "
+              "निर्णय आपको देख रहे वैद्य या डॉक्टर का है। उनसे इसी नाम से पूछ लीजिए। भोजन, दिनचर्या, नींद और हल्की चर्या पर "
+              "मैं ज़रूर मदद कर सकता हूँ। रक्तस्राव, तेज़ पेट दर्द, पानी जैसा स्राव या बच्चे की हलचल में कमी हो तो तुरंत डॉक्टर के पास जाइए।",
+        "en": "In pregnancy I will not advise for or against any herb or preparation — several are forbidden at this "
+              "time, and that decision belongs to the vaidya or doctor who is seeing you. Please ask them by name. I can "
+              "certainly help with food, daily routine, sleep and gentle activity. Bleeding, severe belly pain, watery "
+              "discharge, or the baby moving less — go to a doctor at once."},
+    "child_no_remedy": {
+        "hi": "बच्चों के लिए मैं घरेलू नुस्खा, काढ़ा या दवा नहीं बताता — छोटे शरीर में मात्रा और असर दोनों अलग होते हैं। "
+              "सामान्य बातें ये हैं: हल्का, ताज़ा और गरम भोजन, पूरा आराम, और थोड़ा-थोड़ा पानी या तरल बार-बार। "
+              "बुखार, दस्त, तेज़ साँस, बहुत सुस्ती, या दूध-पानी छोड़ देना — इनमें से कुछ भी हो तो बाल-रोग विशेषज्ञ को दिखाइए। "
+              "एक साल से छोटे बच्चे को शहद बिलकुल न दें।",
+        "en": "For a child I do not give a home remedy, a kadha or a medicine — in a small body both the amount and the "
+              "effect are different. The general measures are these: light, fresh, warm food, full rest, and small sips "
+              "of water or fluid often. Fever, loose motions, fast breathing, great lethargy, or refusing milk and water "
+              "— with any of these, please see a paediatrician. Never give honey to a child under one year."},
     "child_caution": {
         "hi": "बच्चों में कोई भी घरेलू उपाय करने से पहले बाल-रोग विशेषज्ञ से पूछ लें।",
         "en": "For children, please check with a paediatrician before trying any home remedy."},

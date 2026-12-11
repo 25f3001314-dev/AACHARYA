@@ -9,7 +9,9 @@ Safety agent. Three moments in every turn:
 None of this is delegated to the language model.
 """
 from ..phrases import ph
-from ..safety import (DISCLAIMER, belief_message, caution_flags, caution_message, detect_red_flag, diet_fallback,
+from ..dravya import is_dravya
+from ..safety import (
+    about_a_young_child, caution_flags,DISCLAIMER, belief_message, caution_flags, caution_message, detect_red_flag, diet_fallback,
                       has_nonveg, out_of_scope, output_problems, red_flag_message, scope_message,
                       strip_unsafe_sentences, unsafe_belief)
 from ..textutil import sentences
@@ -26,6 +28,9 @@ _ANSWER_KINDS = {"answer", "answer_weak", "answer_general", "yoga"}
 _ALWAYS_DISCLAIM = {"symptom_result", "caution"}
 _CAUTION_KINDS = _ANSWER_KINDS | {"symptom_result"}
 # fixed profile questions are not advice: "आप शाकाहारी हैं या मांसाहारी?" must still be asked to someone who is vegetarian
+# Kinds whose body tells the person to do something for a complaint. A plain concept answer ("वात क्या है") is not
+# one of these, and a child question about food or routine still gets its answer.
+_REMEDY_KINDS = {"answer_weak", "sx_result", "sx_remedy", "remedy", "answer_remedy"}
 _DIET_EXEMPT = {"onboard", "onboard_done", "profile"}
 
 
@@ -109,8 +114,22 @@ class SafetyAgent(Agent):
             kept = [s for s in sentences(text) if not has_nonveg(s)]
             diet_removed = len(sentences(text)) - len(kept)
             text = " ".join(kept) or diet_fallback(turn.wlang)
+        # A child under twelve gets no remedy from us. This sits here rather than in one agent because the honey
+        # answer that prompted it came from the knowledge path while the symptom flow had its own, separate rule.
+        # Pregnancy and a named herb: no advice either way, and the danger signs are said every time.
+        if is_dravya(f"{turn.text} {turn.wtext}") and (
+                turn.profile.get("pregnant") or "pregnancy" in caution_flags(f"{turn.text} {turn.wtext}", turn.profile)):
+            turn.reply = ph("pregnancy_no_herb", turn.wlang)
+            turn.log(self.name, "check", pregnancy_herb_blocked=True)
+            return
+
+        child_blocked = False
+        if turn.kind in _REMEDY_KINDS and about_a_young_child(f"{turn.text} {turn.wtext}", turn.profile):
+            text = ph("child_no_remedy", turn.wlang)
+            child_blocked = True
         turn.reply = text
-        turn.log(self.name, "check", dose_or_diagnosis_removed=removed, diet_removed=diet_removed, problems=problems)
+        turn.log(self.name, "check", dose_or_diagnosis_removed=removed, diet_removed=diet_removed,
+                 problems=problems, child_blocked=child_blocked)
 
     # ------------------------------------------------------------------ the final reply
     def append(self, turn: Turn):

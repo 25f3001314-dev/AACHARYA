@@ -510,7 +510,9 @@ def has_overclaim(text):
 # ---------------------------------------------------------------- cautions
 _CAUTIONS = [
     ("pregnancy", ["pregnan", "garbh", "garbhvati", "गर्भ", "प्रेग्नेंट"]),
-    ("child", ["my baby", "my child", "toddler", "infant", "mera bachcha", "meri beti", "mera beta", "बच्चे", "बच्चा", "बेटी"]),
+    ("child", ["my baby", "my child", "my son", "my daughter", "toddler", "infant", "newborn", "mera bachcha",
+               "mere bachche", "meri beti", "mera beta", "mere bete", "bachche ko", "bachchi ko", "beti ko", "bete ko",
+               "बच्चे", "बच्चा", "बच्ची", "बेटी", "बेटे", "बेटा", "पोते", "पोती", "भतीजे", "भतीजी", "नवजात", "शिशु", "नाती", "नातिन"]),
     ("diabetes", ["diabet", "sugar ki", "madhumeh", "मधुमेह", "शुगर", "डायबिटीज"]),
     ("bp", ["blood pressure", "high bp", "low bp", "बीपी", "रक्तचाप"]),
     ("medicine", ["on medication", "taking medicine", "dawai le", "dawai chal", "दवा ले", "दवाई ले", "दवा चल"]),
@@ -536,6 +538,48 @@ GUESS_NOTE = {
     "ta": "இது உங்கள் பதில்களிலிருந்து வந்த ஊகம் மட்டுமே, உறுதியான நோயறிதல் அல்ல.",
     "te": "ఇది మీ సమాధానాల నుండి ఊహ మాత్రమే, ఖచ్చితమైన నిర్ధారణ కాదు.",
 }
+
+
+_YEARS_WORD = r"(?:साल|वर्ष|बरस|year|years|yr|yrs|saal|sal|varsh)"
+_MONTHS_WORD = r"(?:महीने|महीना|माह|month|months|mahine|maheene|mah)"
+_CHILD_NEAR = ("बच्च", "बेट", "बेटी", "पोत", "भतीज", "शिशु", "नवजात", "नाती", "child", "baby", "son", "daughter",
+               "bachch", "beta", "beti", "bete", "infant", "newborn", "kid", "boy", "girl", "लड़के", "लड़की")
+
+
+def child_years(text):
+    """The age of the child the question is about, in years, or None.
+
+    The team's own safety rules say a child under twelve gets no home remedy, only general food and routine, and the
+    assistant must talk to the parents. None of that can fire unless the age is actually read. "मेरे 6 साल के बेटे को
+    खांसी है" was being answered with honey — the age sat in the sentence and nobody looked at it. A baby given in
+    months returns 0, because under one year honey must never be suggested.
+    """
+    t = (text or "").lower()
+    for m in re.finditer(rf"(\d{{1,2}})\s*{_MONTHS_WORD}", t):
+        window = t[max(0, m.start() - 40): m.end() + 40]
+        if any(w in window for w in _CHILD_NEAR):
+            return 0
+    for m in re.finditer(rf"(\d{{1,2}})\s*(?:-|\s)?\s*{_YEARS_WORD}", t):
+        window = t[max(0, m.start() - 40): m.end() + 40]
+        if any(w in window for w in _CHILD_NEAR):
+            try:
+                return int(m.group(1))
+            except ValueError:
+                return None
+    for m in re.finditer(r"(\d{1,2})\s*(?:year|yr)[- ]?old", t):
+        return int(m.group(1))
+    return None
+
+
+def about_a_young_child(text, profile=None):
+    """True when the question is about a child under twelve — stated age, or a child word with no age given."""
+    years = child_years(text)
+    if years is not None:
+        return years < 12
+    age = (profile or {}).get("age")
+    if isinstance(age, int) and age < 12:
+        return True
+    return "child" in caution_flags(text, {})
 
 
 def caution_flags(text, profile):
