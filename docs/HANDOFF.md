@@ -303,8 +303,25 @@ the anti-hallucination guard is one of the things the reviewer praised.
 
 ### F4. The team's Gyan-Kosh document
 
-Three versions were uploaded during the session: **v0.1 `.docx`**, **v0.2 PDF (64 pages)**, **v0.3 PDF (100 pages)**.
-v0.3 is the current one. Its contents: Part 1 behaviour rules, Part 2 conversation flow, Part 4 prakriti and clinical
+Four versions were uploaded: **v0.1 `.docx`**, **v0.2 PDF (64 pp)**, **v0.3 PDF (100 pp)**, **v0.4 PDF (119 pp,
+11 December)**. **v0.4 is the current one.**
+
+v0.4 adds, over v0.3: a **universal question bank** (pp 15–19) — the screening questions to ask in any complaint,
+grouped as duration/severity, site and nature, what makes it better or worse, **the danger question for each
+complaint category**, appetite and stool, sleep and mood, food and routine, past illness and medicines, women's
+questions, and how to ask for a child, an elderly person or somebody else; **hard answers to profile questions**
+(p 20) — what to do when a name is not heard, a nickname is given, an age is vague; and **fourteen pages of sample
+dialogues** (pp 21–34), which are the best ready-made test material in the whole document.
+
+Two rules from its safety appendix were missing from the code and have now been built (commit `1abafac`): **no remedy
+for a child under twelve**, and **no herb advice in pregnancy**. Its other special-situation rules are still unbuilt
+— see F6.
+
+Note that **Parts 3, 6 and 8 are still not in the document**, although the text refers to "भाग 8 के प्रश्न-उत्तर" as
+the test set twice. Ask for Part 8; it is the evaluation set this project needs.
+
+The document also states plainly, on its own page 4, that **retrieval is the right approach and fine-tuning is not** —
+the same conclusion as Part G below. Useful to quote to judges. Its contents: Part 1 behaviour rules, Part 2 conversation flow, Part 4 prakriti and clinical
 reasoning, Part 5 the desha/kala/ritu rule book, **Part 7 — 69 disease chapters**, Part 9 safety appendix.
 
 The 69 conditions include ones we have nothing on: jaundice, anaemia, gout, sciatica, psoriasis and vitiligo, eczema,
@@ -316,6 +333,23 @@ Two practical points:
 - The document **says of itself** that it is AI-assisted and **not vaidya-verified**, that it holds no verse numbers,
   and that it deliberately contains no doses. So: load every passage as `verified: false`, keep `[VAIDYA-ONLY]`
   sections out of anything spoken, and keep the no-dose rule.
+
+### F6. Special-situation rules from v0.4 that are still unbuilt
+
+From page 15. Each is cheap and each is a real behaviour a reviewer will test:
+
+- **"फिर से बताओ" / "रुको" / "बंद करो"** — repeat the previous answer, stop, or pause. Today "फिर से बताओ" resets to
+  "how can I help you". It should say the last answer again.
+- **Misheard or half a sentence** — "मैं ठीक से सुन नहीं पाया, कृपया फिर से बताइए", and after three failures fall back
+  to a plain yes-or-no question.
+- **Asking for somebody else** ("मेरी माँ को…") — ask that person's age, whether she is pregnant, and what medicines
+  she takes; answer for her; and **do not write any of it into the user's own profile**. Today it is answered as if the
+  user had the complaint.
+- **An elderly person alone** — speak slowly, one thing at a time, repeat, and suggest having somebody with them when a
+  danger sign appears.
+- **The person goes quiet** — after eight seconds, "मैं सुन रहा हूँ", then standby. (Keychain behaviour.)
+- **No internet** — say "अभी इंटरनेट नहीं है, थोड़ी देर बाद पूछिए" and **invent nothing**.
+- **Subject changes mid-flow** — stop the old thread, start the new one, and ask whether to come back to the old one.
 
 Also compare its **herb-caution table** (giloy, ashwagandha, mulethi, triphala and haritaki, aloe vera, fenugreek,
 ginger/garlic/turmeric, cinnamon, honey, brahmi/shankhpushpi, black pepper/pippali, neem/karela) against what the bot
