@@ -63,8 +63,15 @@ def gate():
         with sync_playwright() as p:
             try:
                 browser = p.chromium.launch()
-            except Exception as exc:                      # no browser installed on this machine
-                pytest.skip(f"chromium unavailable: {exc}")
+            except Exception:
+                # Inside a container — a Codespace, most CI — Chromium will not start with its own sandbox, and
+                # these three tests were quietly skipping on the one machine the owner actually works from. The
+                # page under test is local and of our own making, so dropping the browser sandbox here costs
+                # nothing. If even that fails, there is no browser at all and skipping is right.
+                try:
+                    browser = p.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage"])
+                except Exception as exc:
+                    pytest.skip(f"chromium unavailable: {exc}")
             page = browser.new_page()
             page.goto(f"http://127.0.0.1:{port}/app", wait_until="networkidle")
             page.wait_for_timeout(500)
