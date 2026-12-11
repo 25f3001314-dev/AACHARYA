@@ -417,6 +417,13 @@ When that is built, these are the constraints it must honour — they follow fro
 
 # PART I — How to test, every time, before you push
 
+On a fresh machine or a new Codespace, install first — nothing is preinstalled:
+
+```bash
+pip install -r requirements-dev.txt
+python3 -m playwright install chromium    # only for tests/test_web_mic.py
+```
+
 ```bash
 python3 -m pytest -q                      # 939 passed at 325eaa3
 python3 tools/eval_retrieval.py           # tuned: hit@1 ≥ 0.938 (now 0.958), tier_accuracy 0.981

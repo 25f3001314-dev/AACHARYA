@@ -97,8 +97,8 @@ set `AACHARYA_LLM=space`, `HF_TOKEN`, `SARVAM_API_KEY`, optionally `GEMINI_API_K
 ## Tests and evaluation
 
 ```
-pip install pytest httpx
-python3 -m pytest tests -q                       # 488 tests, about 40 s, no network
+pip install -r requirements-dev.txt
+python3 -m pytest tests -q                       # 939 tests, about 2.5 min, no network
 python3 tools/eval_retrieval.py                  # tuning set (54 questions)
 python3 tools/eval_retrieval.py --heldout        # held-out set (34 questions, written before tuning)
 ```
