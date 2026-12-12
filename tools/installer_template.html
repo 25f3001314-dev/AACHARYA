@@ -5,73 +5,112 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>आचार्य Keychain Installer</title>
 <style>
-  :root { --bg:#f6f0e0; --card:#fffaf0; --ink:#3d3a24; --muted:#6b6448; --brand:#6a3311; --ok:#4f6b1d; --bad:#a3361f; --line:#e1d5b5; }
+  :root { --bg:#f6f0e0; --card:#fffaf0; --ink:#3d3a24; --muted:#6b6448; --brand:#6a3311; --ok:#4f6b1d; --bad:#a3361f; --line:#e1d5b5; --blue:#1565c0; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font-family:"Noto Sans Devanagari","Mangal","Segoe UI",system-ui,sans-serif; font-size:18px; line-height:1.6; }
-  main { max-width:720px; margin:0 auto; padding:28px 18px 60px; }
+  main { max-width:760px; margin:0 auto; padding:24px 18px 70px; }
   h1 { color:var(--brand); font-size:30px; margin:0 0 4px; }
-  .sub { color:var(--muted); margin:0 0 22px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 20px 22px; margin-bottom:18px; }
-  .card h2 { margin:0 0 8px; font-size:22px; color:var(--brand); }
+  .sub { color:var(--muted); margin:0 0 16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px 20px; margin-bottom:16px; }
+  .card.done { border-color:#9db36b; background:#f6fbe9; }
+  .card h2 { margin:0 0 8px; font-size:21px; color:var(--brand); }
   .num { display:inline-flex; width:32px; height:32px; border-radius:50%; background:var(--brand); color:#fff; align-items:center; justify-content:center; font-size:17px; margin-right:8px; }
-  ol { margin:6px 0 14px; padding-left:22px; }
-  button { font:inherit; font-size:20px; padding:12px 24px; border-radius:10px; border:0; background:var(--brand); color:#fff; cursor:pointer; }
-  button:disabled { opacity:.5; cursor:not-allowed; }
+  .done .num { background:var(--ok); }
+  button { font:inherit; font-size:19px; padding:11px 22px; border-radius:10px; border:0; background:var(--brand); color:#fff; cursor:pointer; margin:4px 6px 4px 0; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
   button.secondary { background:#fff; color:var(--brand); border:2px solid var(--brand); }
-  label { display:block; margin:12px 0 4px; font-weight:600; }
+  button.danger { background:var(--bad); }
+  label { display:block; margin:10px 0 4px; font-weight:600; }
   input { width:100%; font:inherit; padding:10px 12px; border-radius:8px; border:1px solid #c9bb93; background:#fff; }
-  .bar { height:16px; background:#eadfc3; border-radius:8px; overflow:hidden; margin:14px 0 6px; display:none; }
+  input:disabled { background:#eee9d8; }
+  .bar { height:16px; background:#eadfc3; border-radius:8px; overflow:hidden; margin:12px 0 6px; display:none; }
   .bar > div { height:100%; width:0; background:var(--ok); transition:width .2s; }
-  .msg { margin-top:10px; font-weight:600; min-height:1.6em; }
+  .msg { margin-top:8px; font-weight:600; min-height:1.5em; }
   .msg.ok { color:var(--ok); } .msg.bad { color:var(--bad); }
-  .warn { background:#fbebeb; border:1px solid #e9b9ad; color:var(--bad); border-radius:10px; padding:14px 16px; margin-bottom:18px; display:none; }
-  details { margin-top:10px; color:var(--muted); font-size:15px; }
-  pre { white-space:pre-wrap; font-size:13px; max-height:220px; overflow:auto; background:#f3ead4; padding:10px; border-radius:8px; }
-  .hint { color:var(--muted); font-size:16px; }
+  .warn { background:#fbebeb; border:1px solid #e9b9ad; color:var(--bad); border-radius:10px; padding:14px 16px; margin-bottom:16px; display:none; }
+  .hint { color:var(--muted); font-size:16px; margin:4px 0 8px; }
+  .status { border:2px solid var(--blue); background:#eef5fd; color:var(--blue); font-weight:700; font-size:21px; }
+  .status div { margin:2px 0; }
+  #err { display:none; border:2px solid var(--bad); background:#fdf0ed; border-radius:12px; padding:14px 16px; margin-bottom:16px; }
+  #err h3 { margin:0 0 6px; color:var(--bad); font-size:20px; }
+  #err code { display:block; background:#fff; border:1px solid #e9b9ad; border-radius:6px; padding:8px; font-size:14px; white-space:pre-wrap; word-break:break-all; margin:8px 0; }
+  textarea { width:100%; height:200px; font:13px/1.4 Consolas,monospace; border:1px solid #c9bb93; border-radius:8px; padding:8px; background:#f3ead4; }
+  a.btnlink { display:inline-block; background:#fff; color:var(--brand); border:2px solid var(--brand); border-radius:10px; padding:9px 18px; text-decoration:none; font-size:18px; margin:4px 6px 4px 0; }
 </style>
 </head>
 <body>
 <main>
   <h1>आचार्य Keychain</h1>
-  <p class="sub">इस page से keychain में software डालिए और Wi-Fi सेट कीजिए। इंटरनेट की ज़रूरत नहीं, सब इसी फ़ाइल में है। (Firmware __FW_VERSION__)</p>
+  <p class="sub">computer के <b>Chrome या Edge</b> में खोलिए। यहाँ से software डालिए, Wi-Fi सेट कीजिए और जाँच कीजिए। (Firmware __FW_VERSION__)</p>
 
-  <div class="warn" id="noSerial">यह page <b>computer के Chrome या Edge</b> में खोलिए। मोबाइल फ़ोन या दूसरे browser में USB से device नहीं जुड़ता।</div>
+  <div class="warn" id="noSerial">यह page <b>computer के Chrome या Edge</b> में खोलिए। फ़ोन या दूसरे browser में USB से device नहीं जुड़ता।</div>
 
-  <div class="card">
-    <h2><span class="num">1</span>Software डालिए</h2>
-    <ol>
-      <li>Keychain को USB cable से computer में लगाइए।</li>
-      <li>नीचे का बटन दबाइए। एक छोटी खिड़की खुलेगी, उसमें device चुनकर <b>Connect</b> दबाइए।</li>
-      <li>पट्टी पूरी भरने तक cable मत निकालिए (लगभग 1 मिनट)।</li>
-    </ol>
+  <div class="card status" id="status">
+    <div id="stUsb">○ USB device: Not connected</div>
+    <div id="stWifi">○ Wi-Fi: Not connected</div>
+    <div id="stSrv">○ Server: Not connected</div>
+  </div>
+
+  <div id="err">
+    <h3 id="errTitle"></h3>
+    <div id="errHint"></div>
+    <code id="errRaw"></code>
+    <a class="btnlink" id="errGoogle" target="_blank" rel="noopener">Google पर खोजें</a>
+    <button class="secondary" id="btnErrSave">Error फ़ाइल सेव करें</button>
+  </div>
+
+  <div class="card" id="c0">
+    <h2><span class="num">0</span>Reset: पुराना सब साफ़ करें</h2>
+    <p class="hint">device में पुराना software और Wi-Fi मिट जाता है और नीचे के सारे step फिर से खुल जाते हैं। पहली बार या कुछ अटकने पर दबाइए।</p>
+    <button class="danger" id="btnReset">Reset (सब मिटाएँ)</button>
+    <div class="msg" id="m0"></div>
+  </div>
+
+  <div class="card" id="c1">
+    <h2><span class="num">1</span>Device जोड़ें (Connect)</h2>
+    <p class="hint">keychain के <b>ESP32 वाले USB-C</b> को <b>data वाली</b> केबल से computer में लगाइए (सिर्फ़ चार्जिंग वाली केबल से नहीं दिखेगा)। बैटरी अभी न जोड़ें।</p>
+    <button id="btnConnect">Device चुनें / Connect</button>
+    <div class="msg" id="m1"></div>
+  </div>
+
+  <div class="card" id="c2">
+    <h2><span class="num">2</span>Software डालिए (Install)</h2>
+    <p class="hint">पट्टी पूरी भरने तक केबल मत निकालिए (लगभग 1 मिनट)।</p>
     <button id="btnFlash">Install करें</button>
+    <button class="secondary" id="btnSkip">पहले से installed है? यह step छोड़ें</button>
     <div class="bar" id="bar"><div></div></div>
-    <div class="msg" id="flashMsg"></div>
-    <p class="hint">Device न दिखे या जुड़े नहीं, तो cable निकालिए, keychain का <b>BOOT</b> बटन दबाकर रखिए, cable लगाइए, फिर बटन छोड़कर दोबारा कोशिश कीजिए।</p>
+    <div class="msg" id="m2"></div>
+    <p class="hint">Device न जुड़े तो केबल निकालिए, बोर्ड का <b>BOOT</b> बटन दबाकर केबल लगाइए, फिर बटन छोड़कर Reset से दोबारा शुरू कीजिए।</p>
   </div>
 
-  <div class="card">
-    <h2><span class="num">2</span>Wi-Fi सेट कीजिए</h2>
-    <p class="hint">Install के बाद device अपने-आप restart होगा। फिर ये भरकर Save दबाइए।</p>
-    <label for="ssid">Wi-Fi का नाम</label>
-    <input id="ssid" autocomplete="off" placeholder="जैसे: Sharma-Home">
-    <label for="pass">Wi-Fi का password</label>
-    <input id="pass" type="password" autocomplete="off">
+  <div class="card" id="c3">
+    <h2><span class="num">3</span>Wi-Fi सेट कीजिए (Save)</h2>
+    <label for="ssid">Wi-Fi का नाम (2.4 GHz वाला)</label>
+    <input id="ssid" autocomplete="off" placeholder="जैसे: Sharma-Home" maxlength="32">
+    <label for="pass">Wi-Fi का password (8 से 63 अक्षर)</label>
+    <input id="pass" type="text" autocomplete="off" maxlength="63" placeholder="जैसा है वैसा ही लिखिए">
     <label for="url">Bridge server का पता</label>
-    <input id="url" autocomplete="off" value="__DEFAULT_BRIDGE__" placeholder="http://192.168.1.10:8000">
-    <p class="hint">यह पता उस व्यक्ति से लीजिए जिसने bridge server चलाया है।</p>
+    <input id="url" autocomplete="off" value="__DEFAULT_BRIDGE__" placeholder="https://aacharya-p9ma.onrender.com">
+    <p class="hint">आख़िर में <b>/app</b> न लगाइए, अपने-आप हट जाएगा। टोकन लगा हो तो ऐसे: https://....onrender.com/टोकन</p>
     <button id="btnSave">Device में Save करें</button>
-    <div class="msg" id="saveMsg"></div>
+    <div class="msg" id="m3"></div>
+  </div>
+
+  <div class="card" id="c4">
+    <h2><span class="num">4</span>जाँचिए</h2>
+    <button class="secondary" id="btnCheck">Device की हालत देखें</button>
+    <button class="secondary" id="btnMon">Touch टेस्ट (60 सेकंड)</button>
+    <p class="hint">Touch टेस्ट: बटन दबाइए, फिर keychain का पैड छूकर बोलिए। यहाँ दिखेगा कि device server तक पहुँचा या नहीं और क्यों नहीं।</p>
+    <div class="msg" id="m4"></div>
   </div>
 
   <div class="card">
-    <h2><span class="num">3</span>जाँचिए</h2>
-    <p class="hint">Device की स्क्रीन पर "Chhuiye aur boliye" आए तो सब ठीक है। यहाँ से भी देख सकते हैं:</p>
-    <button class="secondary" id="btnCheck">Device की हालत देखें</button>
-    <div class="msg" id="checkMsg"></div>
+    <h2>दोस्त को भेजने के लिए (Log)</h2>
+    <p class="hint">कोई एरर हो तो <b>aacharya_error.txt</b> अपने-आप Downloads में सेव होती है। नीचे का पूरा text भी copy करके भेज सकते हैं। इसमें Wi-Fi password छिपा रहता है।</p>
+    <textarea id="log" readonly></textarea>
+    <button class="secondary" id="btnCopy">Copy करें</button>
+    <button class="secondary" id="btnSaveLog">Log फ़ाइल सेव करें</button>
   </div>
-
-  <details><summary>तकनीकी जानकारी (log)</summary><pre id="log"></pre></details>
 </main>
 
 <script id="esptool" type="text/plain">__ESPTOOL_B64__</script>
@@ -82,52 +121,300 @@ const FILES = [
   { address: 0xe000,  b64: "__BIN_BOOTAPP0__" },
   { address: 0x10000, b64: "__BIN_APP__" },
 ];
+const FW_VERSION = "__FW_VERSION__";
 
 const $ = (id) => document.getElementById(id);
-const logBox = $("log");
-function log(t) { logBox.textContent += t + "\n"; logBox.scrollTop = logBox.scrollHeight; }
-function setMsg(el, text, kind) { el.textContent = text; el.className = "msg" + (kind ? " " + kind : ""); }
-function b64ToBytes(b64) { const s = atob(b64); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const b64ToBytes = (b64) => { const s = atob(b64); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+const setMsg = (id, text, kind) => { const el = $(id); el.textContent = text; el.className = "msg" + (kind ? " " + kind : ""); };
 
-if (!("serial" in navigator)) {
-  $("noSerial").style.display = "block";
-  ["btnFlash", "btnSave", "btnCheck"].forEach((id) => ($(id).disabled = true));
+// ------------------------------------------------------------------ state
+const st = { port: null, picked: false, usb: false, installed: false, saved: false, busy: false,
+             wifi: "unknown", ssid: "", server: "unknown", serverNote: "" };
+
+function setStatus() {
+  $("stUsb").textContent = (st.usb ? "● USB device: Connected" : "○ USB device: Not connected");
+  $("stWifi").textContent = st.wifi === "ok" ? "● Wi-Fi: Connected" + (st.ssid ? " (" + st.ssid + ")" : "")
+    : st.wifi === "no" ? "○ Wi-Fi: Not connected" : "○ Wi-Fi: Not connected (जाँचा नहीं)";
+  $("stSrv").textContent = st.server === "ok" ? "● Server: Connected" + (st.serverNote ? " (" + st.serverNote + ")" : "")
+    : st.server === "no" ? "○ Server: Not connected" + (st.serverNote ? " (" + st.serverNote + ")" : "") : "○ Server: Not connected (जाँचा नहीं)";
 }
 
+function render() {
+  const sup = "serial" in navigator;
+  const free = sup && !st.busy;
+  $("btnReset").disabled = !free;
+  $("btnConnect").disabled = !free || st.usb;
+  $("btnFlash").disabled = !free || !st.usb || st.installed;
+  $("btnSkip").disabled = !free || !st.usb || st.installed;
+  const canSave = free && st.usb && st.installed && !st.saved;
+  $("btnSave").disabled = !canSave;
+  ["ssid", "pass", "url"].forEach((i) => ($(i).disabled = !canSave));
+  $("btnCheck").disabled = !free || !st.usb || !st.installed;
+  $("btnMon").disabled = !free || !st.usb || !st.installed;
+  $("c1").classList.toggle("done", st.usb);
+  $("c2").classList.toggle("done", st.installed);
+  $("c3").classList.toggle("done", st.saved);
+  if (st.usb && !$("m1").textContent) setMsg("m1", "Device जुड़ गया ✔", "ok");
+  if (!st.usb && $("m1").className.includes("ok")) setMsg("m1", "");
+  setStatus();
+}
+
+if (!("serial" in navigator)) $("noSerial").style.display = "block";
+
+// ------------------------------------------------------------------ log, report, errors
+const logLines = [];
+function log(t) {
+  String(t).split(/\r?\n/).forEach((l) => { if (l.trim()) logLines.push(new Date().toLocaleTimeString() + "  " + l); });
+  while (logLines.length > 400) logLines.shift();
+  $("log").value = redact(logLines.join("\n"));
+  $("log").scrollTop = $("log").scrollHeight;
+}
+function redact(t) {
+  const pw = $("pass").value;
+  if (pw && pw.length >= 3) t = t.split(pw).join("[password]");
+  return t.replace(/(https?:\/\/[^\/\s]+)\/(?!app\b)[^\s]+/g, "$1/[hidden]");
+}
+function report(why) {
+  return redact(["Aacharya installer report", new Date().toString(), "Firmware: " + FW_VERSION, navigator.userAgent,
+    "Step/problem: " + (why || "-"), "USB=" + st.usb + " installed=" + st.installed + " saved=" + st.saved + " wifi=" + st.wifi + " server=" + st.server,
+    "Server address: " + $("url").value, "---- log ----", logLines.join("\n")].join("\r\n"));
+}
+function download(name, text) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + text], { type: "text/plain" }));
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+let lastWhy = "", saved = 0, lastSaveAt = 0;
+function explain(s) {
+  const t = s.toLowerCase();
+  if (/notfound/.test(t) || /no port selected/.test(t)) return ["E01", "कोई device नहीं चुना गया। खिड़की में device का नाम चुनकर Connect दबाइए।"];
+  if (/failed to open serial port|networkerror|access denied|busy|in use/.test(t)) return ["E02", "USB पोर्ट किसी और program में खुला है। Arduino IDE, Serial Monitor या दूसरे Chrome tab बंद कीजिए, केबल निकालकर दोबारा लगाइए।"];
+  if (/wrong boot mode|failed to connect|no serial data|timeout|sync/.test(t)) return ["E03", "Device से बात नहीं हुई। केबल data वाली है? BOOT बटन दबाकर केबल लगाइए, फिर बटन छोड़िए और Reset से दोबारा शुरू कीजिए।"];
+  if (/device has been lost|disconnected|lost/.test(t)) return ["E04", "केबल बीच में निकल गई या ढीली है। दूसरी केबल या दूसरा USB पोर्ट आज़माइए।"];
+  if (/esp32-s3/.test(t)) return ["E05", "यह ESP32-S3 बोर्ड नहीं लगता। सही बोर्ड लगा है?"];
+  if (/wi-?fi/.test(t)) return ["E06", "Wi-Fi नहीं जुड़ा। नाम और password जाँचिए, Wi-Fi 2.4 GHz पर हो (5 GHz पर ESP32 नहीं चलता)। फ़ोन hotspot हो तो 'Maximize compatibility' चालू कीजिए।"];
+  if (/server|render|fetch|failed to fetch/.test(t)) return ["E07", "Server तक नहीं पहुँचा। पता सही है? Render सो रहा हो तो 1 मिनट बाद फिर कोशिश कीजिए।"];
+  return ["E99", "अनजान एरर। नीचे का technical text Google पर खोजिए या दोस्त को भेजिए।"];
+}
+function fail(step, e, msgId, plain) {
+  const raw = (e && (e.name ? e.name + ": " : "") + (e.message || e)) || String(e);
+  const [code, hint] = plain ? ["V01", e.message] : explain(raw);
+  log("ERROR [" + code + "] " + step + ": " + raw);
+  $("errTitle").textContent = "⚠ " + step + " में दिक्कत (कोड " + code + ")";
+  $("errHint").textContent = hint;
+  $("errRaw").textContent = raw;
+  $("errGoogle").href = "https://www.google.com/search?q=" + encodeURIComponent("esp32-s3 web serial esptool " + raw.slice(0, 120));
+  $("err").style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (msgId) setMsg(msgId, hint, "bad");
+  lastWhy = step + ": " + raw;
+  autoSave(lastWhy);
+}
+function problem(step, text, msgId) {      // a validation or logic problem, not an exception
+  fail(step, new Error(text), msgId, true);
+}
+function autoSave(why) {
+  const now = Date.now();
+  if (saved >= 6 || now - lastSaveAt < 15000) return;
+  saved++; lastSaveAt = now;
+  try { download("aacharya_error.txt", report(why)); } catch (_) {}
+}
+function clearErr() { $("err").style.display = "none"; }
+$("btnErrSave").onclick = () => download("aacharya_error.txt", report(lastWhy));
+$("btnSaveLog").onclick = () => download("aacharya_log.txt", report("log"));
+$("btnCopy").onclick = async () => { try { await navigator.clipboard.writeText(report(lastWhy)); setMsg("m4", "Copy हो गया ✔", "ok"); } catch (_) { $("log").select(); } };
+window.addEventListener("error", (e) => log("JS ERROR: " + e.message));
+window.addEventListener("unhandledrejection", (e) => log("JS ERROR: " + (e.reason && e.reason.message || e.reason)));
+
+// ------------------------------------------------------------------ esptool
 let esptoolMod = null;
 async function loadEsptool() {
   if (esptoolMod) return esptoolMod;
   const code = new TextDecoder().decode(b64ToBytes($("esptool").textContent.trim()));
-  const url = URL.createObjectURL(new Blob([code], { type: "text/javascript" }));
-  esptoolMod = await import(url);
+  esptoolMod = await import(URL.createObjectURL(new Blob([code], { type: "text/javascript" })));
   return esptoolMod;
 }
 
-$("btnFlash").onclick = async () => {
-  const btn = $("btnFlash"), msg = $("flashMsg"), bar = $("bar"), fill = bar.firstElementChild;
+// ------------------------------------------------------------------ USB port handling
+async function refreshUsb() {
+  let ports = [];
+  try { ports = await navigator.serial.getPorts(); } catch (_) {}
+  if (st.picked) {
+    if (st.port && ports.includes(st.port)) st.usb = true;
+    else if (ports.length) { st.port = ports[0]; st.usb = true; }     // the board came back under a new handle
+    else st.usb = false;
+  } else st.usb = false;
+  if (!st.usb) { st.wifi = "unknown"; }
+  render();
+}
+if ("serial" in navigator) {
+  navigator.serial.addEventListener("connect", () => setTimeout(refreshUsb, 500));
+  navigator.serial.addEventListener("disconnect", () => setTimeout(refreshUsb, 300));
+}
+async function pickPort() {
+  st.port = await navigator.serial.requestPort();
+  st.picked = true;
+  try { const i = st.port.getInfo(); log("Port chosen: vendor=" + (i.usbVendorId || "?").toString(16) + " product=" + (i.usbProductId || "?").toString(16)); } catch (_) {}
+  await refreshUsb();
+}
+async function needPort() {
+  await refreshUsb();
+  if (!st.usb) await pickPort();
+  if (!st.usb) throw new Error("Device not connected");
+}
+
+async function busy(fn) {
+  st.busy = true; render();
+  try { return await fn(); } finally { st.busy = false; render(); }
+}
+
+// serial conversation with the running firmware (115200 baud)
+async function openIo() {
+  const port = st.port;
+  await port.open({ baudRate: 115200, bufferSize: 8192 });
+  try { await port.setSignals({ dataTerminalReady: false, requestToSend: false }); } catch (_) {}
+  const writer = port.writable.getWriter(), reader = port.readable.getReader();
+  const dec = new TextDecoder();
+  const io = { buf: "", part: "", err: null };
+  io.pump = (async () => {
+    try {
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        if (!value) continue;
+        const t = dec.decode(value, { stream: true });
+        io.buf += t;
+        io.part += t;
+        const ls = io.part.split(/\r?\n/);
+        io.part = ls.pop();
+        ls.forEach((l) => { if (l.trim()) log("device> " + l); });
+      }
+    } catch (e) { io.err = e; }
+  })();
+  io.send = (t) => writer.write(new TextEncoder().encode(t));
+  io.waitFor = async (re, ms) => {
+    const end = Date.now() + ms;
+    while (Date.now() < end) { const m = io.buf.match(re); if (m) return m; if (io.err) break; await sleep(100); }
+    return io.buf.match(re);
+  };
+  io.close = async () => {
+    try { await reader.cancel(); } catch (_) {}
+    try { await io.pump; } catch (_) {}
+    try { reader.releaseLock(); } catch (_) {}
+    try { writer.releaseLock(); } catch (_) {}
+    try { await port.close(); } catch (_) {}
+  };
+  await sleep(1200);
+  return io;
+}
+async function withIo(fn) {
+  await needPort();
+  const io = await openIo();
+  try { return await fn(io); } finally { await io.close(); }
+}
+const PING_RE = /AACHARYA (\S+) ssid=(.*?) url=(\S*) wifi=(\w+) id=(\S+)/;
+async function ping(io) {
+  for (let i = 0; i < 6; i++) {
+    await io.send("PING\n");
+    const m = await io.waitFor(PING_RE, 1200);
+    if (m) return m;
+  }
+  return null;
+}
+
+// ------------------------------------------------------------------ validation
+function isPrivateHost(h) {
+  return h === "localhost" || /^127\./.test(h) || /^10\./.test(h) || /^192\.168\./.test(h) || /^172\.(1[6-9]|2\d|3[01])\./.test(h);
+}
+function parseBridge(raw) {
+  let u = raw.trim();
+  if (!u) return { err: "Bridge server का पता खाली है।" };
+  if (/\s/.test(u)) return { err: "पते में space नहीं होनी चाहिए।" };
+  if (/[?#]/.test(u)) return { err: "पते में ? या # नहीं होना चाहिए।" };
+  u = u.replace(/\/+$/, "");
+  let note = "";
+  while (/\/app$/i.test(u)) { u = u.replace(/\/app$/i, "").replace(/\/+$/, ""); note = "आख़िर का /app हटा दिया"; }
+  const m = u.match(/^(https?):\/\/([A-Za-z0-9.-]+)(:\d{1,5})?(\/[A-Za-z0-9_.~-]+)?$/);
+  if (!m) return { err: "पता ऐसा होना चाहिए: https://aacharya-p9ma.onrender.com (या अंत में /टोकन)।" };
+  const host = m[2].toLowerCase();
+  if (m[1] === "http" && !isPrivateHost(host)) return { err: "इंटरनेट वाले server के लिए पता https:// से शुरू होना चाहिए।" };
+  if (!isPrivateHost(host) && !host.includes(".")) return { err: "server का नाम अधूरा लगता है: " + host };
+  return { url: u, note };
+}
+function validate() {
+  const ssid = $("ssid").value, pass = $("pass").value;
+  const enc = new TextEncoder();
+  if (!ssid.trim()) return { err: "Wi-Fi का नाम भरिए।" };
+  if (ssid !== ssid.trim()) return { err: "Wi-Fi के नाम के आगे या पीछे space है। हटाइए (अगर असली नाम में है तो पक्का कीजिए)।" };
+  if (enc.encode(ssid).length > 32) return { err: "Wi-Fi का नाम 32 अक्षर से लंबा नहीं हो सकता।" };
+  if (/[\t\r\n]/.test(ssid + pass)) return { err: "नाम या password में tab या नई लाइन नहीं हो सकती।" };
+  if (pass.length > 0 && pass.length < 8) return { err: "Wi-Fi password कम से कम 8 अक्षर का होता है (अभी " + pass.length + ")।" };
+  if (enc.encode(pass).length > 63) return { err: "Wi-Fi password 63 अक्षर से लंबा नहीं हो सकता।" };
+  const b = parseBridge($("url").value);
+  if (b.err) return b;
+  const line = "CFG\t" + ssid + "\t" + pass + "\t" + b.url;
+  if (enc.encode(line).length > 290) return { err: "नाम, password और पता मिलाकर बहुत लंबे हैं। छोटा पता रखिए।" };
+  return { ssid, pass, url: b.url, note: b.note, open: pass.length === 0 };
+}
+async function serverCheck(url, ms) {
+  const c = new AbortController();
+  const t = setTimeout(() => c.abort(), ms);
+  try { await fetch(url + "/", { mode: "no-cors", cache: "no-store", signal: c.signal }); return true; }
+  catch (e) { log("server check failed: " + e.message); return false; }
+  finally { clearTimeout(t); }
+}
+
+// ------------------------------------------------------------------ step 0: reset
+$("btnReset").onclick = () => busy(async () => {
+  clearErr();
+  if (!confirm("device का पुराना software और Wi-Fi मिट जाएगा। आगे बढ़ें?")) return;
   let transport = null;
-  btn.disabled = true;
   try {
+    await needPort();
+    setMsg("m0", "मिटा रहा है... केबल मत निकालिए");
     const { ESPLoader, Transport } = await loadEsptool();
-    setMsg(msg, "Device चुनिए...");
-    const port = await navigator.serial.requestPort();
-    transport = new Transport(port, false);
-    const terminal = { clean() {}, writeLine: log, write: (d) => log(d) };
-    const loader = new ESPLoader({ transport, baudrate: 921600, terminal });
-    setMsg(msg, "Device से जुड़ रहा है...");
+    transport = new Transport(st.port, false);
+    const loader = new ESPLoader({ transport, baudrate: 921600, terminal: { clean() {}, writeLine: log, write: log } });
+    const chip = await loader.main();
+    log("Chip: " + chip);
+    await loader.eraseFlash();
+    await loader.after();
+    st.installed = false; st.saved = false; st.wifi = "unknown"; st.server = "unknown"; st.serverNote = "";
+    $("pass").value = ""; setMsg("m2", ""); setMsg("m3", ""); setMsg("m4", "");
+    setMsg("m0", "साफ़ हो गया ✔ अब step 2 में Install कीजिए।", "ok");
+  } catch (e) { fail("Reset", e, "m0"); }
+  finally { try { if (transport) await transport.disconnect(); } catch (_) {} await sleep(2500); await refreshUsb(); }
+});
+
+// ------------------------------------------------------------------ step 1: connect
+$("btnConnect").onclick = () => busy(async () => {
+  clearErr();
+  try { await pickPort(); setMsg("m1", st.usb ? "Device जुड़ गया ✔" : "Device नहीं मिला", st.usb ? "ok" : "bad"); }
+  catch (e) { fail("Device चुनना", e, "m1"); }
+});
+
+// ------------------------------------------------------------------ step 2: install
+$("btnFlash").onclick = () => busy(async () => {
+  clearErr();
+  const bar = $("bar"), fill = bar.firstElementChild;
+  let transport = null;
+  try {
+    await needPort();
+    const { ESPLoader, Transport } = await loadEsptool();
+    transport = new Transport(st.port, false);
+    const loader = new ESPLoader({ transport, baudrate: 921600, terminal: { clean() {}, writeLine: log, write: log } });
+    setMsg("m2", "Device से जुड़ रहा है...");
     const chip = await loader.main();
     log("Chip: " + chip);
     if (!/ESP32-S3/i.test(chip)) throw new Error("यह आचार्य keychain (ESP32-S3) नहीं लगता: " + chip);
-
     const fileArray = FILES.map((f) => ({ address: f.address, data: b64ToBytes(f.b64) }));
-    const totals = fileArray.map((f) => f.data.length);
-    const grand = totals.reduce((a, b) => a + b, 0);
+    const totals = fileArray.map((f) => f.data.length), grand = totals.reduce((a, b) => a + b, 0);
     bar.style.display = "block";
-    setMsg(msg, "Software डाल रहा है... cable मत निकालिए");
+    setMsg("m2", "Software डाल रहा है... केबल मत निकालिए");
     await loader.writeFlash({
-      fileArray, flashMode: "keep", flashFreq: "keep", flashSize: "keep",
-      eraseAll: false, compress: true,
+      fileArray, flashMode: "keep", flashFreq: "keep", flashSize: "keep", eraseAll: false, compress: true,
       reportProgress: (i, written, total) => {
         const done = totals.slice(0, i).reduce((a, b) => a + b, 0) + (written / total) * totals[i];
         fill.style.width = Math.min(100, (done / grand) * 100).toFixed(1) + "%";
@@ -135,99 +422,124 @@ $("btnFlash").onclick = async () => {
     });
     fill.style.width = "100%";
     await loader.after();
-    setMsg(msg, "हो गया! Device restart हो रहा है। अब नीचे Wi-Fi सेट कीजिए।", "ok");
-  } catch (e) {
-    log("ERROR: " + (e && e.message ? e.message : e));
-    if (e && e.name === "NotFoundError") setMsg(msg, "कोई device नहीं चुना गया।", "bad");
-    else setMsg(msg, "Install नहीं हो पाया। BOOT बटन वाला तरीका आज़माइए, फिर दोबारा दबाइए।", "bad");
-  } finally {
-    try { if (transport) await transport.disconnect(); } catch (_) {}
-    btn.disabled = false;
-  }
-};
+    st.installed = true; st.saved = false;
+    setMsg("m2", "Install हो गया ✔ Device restart हो रहा है। अब Wi-Fi सेट कीजिए।", "ok");
+  } catch (e) { fail("Install", e, "m2"); }
+  finally { try { if (transport) await transport.disconnect(); } catch (_) {} await sleep(3500); await refreshUsb(); }
+});
+$("btnSkip").onclick = () => busy(async () => {
+  clearErr();
+  try {
+    const m = await withIo(ping);
+    if (!m) throw new Error("device ने जवाब नहीं दिया: इसमें आचार्य software नहीं दिखता, Install कीजिए");
+    st.installed = true; log("Device already runs Aacharya " + m[1]);
+    setMsg("m2", "पहले से installed ✔ (version " + m[1] + ")", "ok");
+  } catch (e) { fail("Device जाँच", e, "m2"); }
+});
 
-// ---- talk to the running firmware over USB serial ----
-async function withDevice(fn) {
-  const port = await navigator.serial.requestPort();
-  await port.open({ baudRate: 115200 });
-  const writer = port.writable.getWriter();
-  const reader = port.readable.getReader();
-  const dec = new TextDecoder();
-  let buffer = "";
-  const send = (t) => writer.write(new TextEncoder().encode(t));
-  let pending = null;
-  const waitFor = async (re, ms) => {
-    const end = Date.now() + ms;
-    while (Date.now() < end) {
-      const m = buffer.match(re);
-      if (m) return m;
-      if (!pending) pending = reader.read();
-      const r = await Promise.race([pending, sleep(300).then(() => "wait")]);
-      if (r === "wait") continue;
-      pending = null;
-      if (r.done) break;
-      if (r.value) { buffer += dec.decode(r.value, { stream: true }); log(buffer.split("\n").slice(-2).join("\n")); }
+// ------------------------------------------------------------------ step 3: save wi-fi
+$("btnSave").onclick = () => busy(async () => {
+  clearErr();
+  const v = validate();
+  if (v.err) return problem("Wi-Fi भरना", v.err, "m3");
+  if (v.note) { $("url").value = v.url; log(v.note); }
+  if (v.open && !confirm("Password खाली है। क्या यह बिना password वाला खुला Wi-Fi है?")) return;
+  try {
+    setMsg("m3", "Server जाँच रहा है (Render सोया हो तो 1 मिनट लग सकता है)...");
+    if (!(await serverCheck(v.url, 60000))) {
+      st.server = "no"; st.serverNote = "laptop से नहीं पहुँचा"; render();
+      return problem("Server जाँच", "Server " + v.url + " तक नहीं पहुँचा। पता और इंटरनेट जाँचिए (failed to fetch)", "m3");
     }
-    return buffer.match(re);
-  };
-  try {
-    await sleep(1200);
-    return await fn({ send, waitFor });
-  } finally {
-    try { await reader.cancel(); } catch (_) {}
-    try { reader.releaseLock(); } catch (_) {}
-    try { writer.releaseLock(); } catch (_) {}
-    try { await port.close(); } catch (_) {}
-  }
-}
-
-async function ping({ send, waitFor }) {
-  for (let i = 0; i < 6; i++) {
-    await send("PING\n");
-    const m = await waitFor(/AACHARYA (\S+) ssid=(.*?) url=(\S*) wifi=(\w+)/, 1000);
-    if (m) return m;
-  }
-  return null;
-}
-
-$("btnSave").onclick = async () => {
-  const msg = $("saveMsg");
-  const ssid = $("ssid").value.trim(), pass = $("pass").value, url = $("url").value.trim().replace(/\/+$/, "");
-  if (!ssid) return setMsg(msg, "Wi-Fi का नाम भरिए।", "bad");
-  if (!/^https?:\/\/\S+$/.test(url)) return setMsg(msg, "Bridge का पता http:// या https:// से शुरू होना चाहिए।", "bad");
-  if ([ssid, pass, url].some((v) => v.includes("\t") || v.includes("\n"))) return setMsg(msg, "नाम या password में tab/नई लाइन नहीं हो सकती।", "bad");
-  $("btnSave").disabled = true;
-  try {
-    setMsg(msg, "Device चुनिए...");
-    const ok = await withDevice(async (io) => {
-      if (!(await ping(io))) throw new Error("no-reply");
-      await io.send(`CFG\t${ssid}\t${pass}\t${url}\n`);
-      return await io.waitFor(/OK saved/, 4000);
+    st.server = "ok"; st.serverNote = "laptop से पहुँचा"; render();
+    setMsg("m3", "Device में लिख रहा है...");
+    const ok = await withIo(async (io) => {
+      if (!(await ping(io))) throw new Error("device ने जवाब नहीं दिया (PING)");
+      await io.send("CFG\t" + v.ssid + "\t" + v.pass + "\t" + v.url + "\n");
+      return await io.waitFor(/OK saved|ERR \w+/, 5000);
     });
-    if (ok) setMsg(msg, "Save हो गया! Device restart होकर Wi-Fi से जुड़ेगा।", "ok");
-    else setMsg(msg, "Device ने जवाब नहीं दिया। फिर से कोशिश कीजिए।", "bad");
-  } catch (e) {
-    log("ERROR: " + (e && e.message ? e.message : e));
-    setMsg(msg, e && e.message === "no-reply"
-      ? "Device से बात नहीं हो पाई। पहले Install कीजिए, फिर 5 सेकंड रुककर Save दबाइए।"
-      : "Save नहीं हो पाया। cable जाँचकर दोबारा कोशिश कीजिए।", "bad");
-  } finally { $("btnSave").disabled = false; }
-};
+    if (!ok || !/OK saved/.test(ok[0])) throw new Error("device ने save नहीं किया: " + (ok ? ok[0] : "कोई जवाब नहीं"));
+    st.saved = true; st.ssid = v.ssid; st.wifi = "unknown"; render();
+    setMsg("m3", "Save हो गया ✔ Device restart होकर Wi-Fi से जुड़ रहा है (45 सेकंड तक)...", "ok");
+    await sleep(6000);
+    const end = Date.now() + 45000;
+    let restarts = 0, last = null;
+    while (Date.now() < end) {
+      try {
+        await refreshUsb();
+        if (st.usb) {
+          const m = await withIo(ping);
+          if (m) {
+            last = m;
+            if (m[4] === "ok") { st.wifi = "ok"; st.ssid = m[2]; render(); break; }
+            st.wifi = "no"; render();
+          } else restarts++;
+        }
+      } catch (e) { restarts++; log("retry: " + e.message); }
+      await sleep(2500);
+    }
+    if (st.wifi !== "ok") {
+      const why = restarts >= 3 ? "device बार-बार बंद/चालू हो रहा है (power की कमी?)" : "Wi-Fi नहीं जुड़ा";
+      return problem("Wi-Fi जुड़ना", "Wi-Fi " + why + ". नाम, password और 2.4 GHz जाँचिए।", "m3");
+    }
+    if (last && last[3] !== v.url) log("WARNING: device has a different address: " + last[3]);
+    setMsg("m3", "Wi-Fi जुड़ गया ✔ अब step 4 में Touch टेस्ट कीजिए।", "ok");
+  } catch (e) { fail("Save", e, "m3"); }
+});
 
-$("btnCheck").onclick = async () => {
-  const msg = $("checkMsg");
-  $("btnCheck").disabled = true;
+// ------------------------------------------------------------------ step 4: check and touch test
+$("btnCheck").onclick = () => busy(async () => {
+  clearErr();
   try {
-    setMsg(msg, "Device चुनिए...");
-    const m = await withDevice(ping);
-    if (!m) setMsg(msg, "Device से जवाब नहीं आया।", "bad");
-    else if (!m[2]) setMsg(msg, "Software ठीक है (" + m[1] + "), पर Wi-Fi अभी सेट नहीं है।", "bad");
-    else setMsg(msg, "Wi-Fi: " + m[2] + " · " + (m[4] === "ok" ? "जुड़ा हुआ ✔" : "नहीं जुड़ा ✘") + " · Bridge: " + m[3], m[4] === "ok" ? "ok" : "bad");
-  } catch (e) {
-    log("ERROR: " + (e && e.message ? e.message : e));
-    setMsg(msg, "Device से बात नहीं हो पाई।", "bad");
-  } finally { $("btnCheck").disabled = false; }
+    const m = await withIo(ping);
+    if (!m) { st.wifi = "unknown"; throw new Error("device से जवाब नहीं आया"); }
+    st.ssid = m[2];
+    if (!m[2]) { st.wifi = "no"; render(); return setMsg("m4", "Software ठीक है (" + m[1] + "), पर Wi-Fi सेट नहीं है।", "bad"); }
+    st.wifi = m[4] === "ok" ? "ok" : "no"; render();
+    setMsg("m4", "Wi-Fi: " + m[2] + " · " + (st.wifi === "ok" ? "जुड़ा हुआ ✔" : "नहीं जुड़ा ✘") + " · Server: " + m[3] + " · ID: " + m[5], st.wifi === "ok" ? "ok" : "bad");
+    if (st.wifi !== "ok") problem("Wi-Fi", "Wi-Fi नहीं जुड़ा (" + m[2] + ")। 2.4 GHz और password जाँचिए।", null);
+  } catch (e) { fail("Device जाँच", e, "m4"); }
+});
+
+const HTTP_HELP = {
+  200: ["ok", "Server ने जवाब दिया ✔ आवाज़ आनी चाहिए।"],
+  404: ["bad", "HTTP 404: पता या टोकन गलत है। Render का AACHARYA_TOKEN और पता मिलाइए।"],
+  413: ["bad", "HTTP 413: रिकॉर्डिंग बहुत बड़ी थी।"],
+  429: ["bad", "HTTP 429: बहुत जल्दी-जल्दी request। 1 मिनट रुकिए।"],
+  502: ["bad", "HTTP 502: server ने आवाज़ नहीं बनाई। Sarvam का क्रेडिट/key देखिए (Render Logs में 402 होगा)।"],
+  503: ["bad", "HTTP 503: Render पर SARVAM_API_KEY नहीं है या server जाग रहा है।"],
+  "-1": ["bad", "HTTP -1: server से connection ही नहीं बना। Wi-Fi/इंटरनेट या पता जाँचिए।"],
+  "-11": ["bad", "HTTP -11: जवाब बहुत देर से आया (timeout)। Render सोया हो तो दोबारा कोशिश कीजिए।"],
 };
+$("btnMon").onclick = () => busy(async () => {
+  clearErr();
+  try {
+    setMsg("m4", "60 सेकंड सुन रहा हूँ: अब keychain का पैड छूकर बोलिए...");
+    const res = await withIo(async (io) => {
+      await ping(io);
+      const start = io.buf.length;
+      const end = Date.now() + 60000;
+      let code = null;
+      while (Date.now() < end && code === null) {
+        const m = io.buf.slice(start).match(/HTTP (-?\d+)/);
+        if (m) { await sleep(800); code = m[1]; break; }
+        await sleep(300);
+      }
+      const seen = io.buf.slice(start);
+      return { code, wifiOks: (seen.match(/WiFi OK/g) || []).length };
+    });
+    if (res.code === null) {
+      st.server = "unknown"; render();
+      return problem("Touch टेस्ट", "60 सेकंड में device ने server को कोई request नहीं भेजी। पैड छूने पर स्क्रीन पर 'Boliye' आता है? Wi-Fi जुड़ा है? (device बार-बार restart हुआ: " + res.wifiOks + " बार)", "m4");
+    }
+    const [kind, text] = HTTP_HELP[res.code] || ["bad", "HTTP " + res.code + ": अनजान जवाब।"];
+    st.server = kind === "ok" ? "ok" : "no"; st.serverNote = "device से HTTP " + res.code; render();
+    setMsg("m4", text, kind);
+    if (kind !== "ok") problem("Touch टेस्ट", text, null);
+  } catch (e) { fail("Touch टेस्ट", e, "m4"); }
+});
+
+render();
+log("Installer ready, firmware " + FW_VERSION);
 </script>
 <!-- Flashing uses esptool-js by Espressif (Apache-2.0), embedded above. -->
 </body>
