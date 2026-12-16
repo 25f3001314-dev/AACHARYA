@@ -24,6 +24,8 @@
 #include <Preferences.h>
 #include <esp_sleep.h>
 #include <driver/rtc_io.h>
+#include "soc/soc.h"
+#include "soc/rtc_cntl_reg.h"
 #include "pins.h"
 
 // Wi-Fi name, password and bridge URL are saved on the device itself
@@ -373,17 +375,28 @@ void connectWiFi() {
     return;
   }
   screen("Namaste", "WiFi jod raha hoon");
+  Serial.printf("WIFI connecting to ssid=%s\n", cfgSsid.c_str());
   WiFi.mode(WIFI_STA);
   WiFi.begin(cfgSsid.c_str(), cfgPass.c_str());
   unsigned long start = millis();
+  wl_status_t lastStatus = (wl_status_t)255;
   while (WiFi.status() != WL_CONNECTED && millis() - start < 20000) {
     handleSerial();
+    wl_status_t st = WiFi.status();
+    if (st != lastStatus) {                       // log every status change, not just the final result
+      Serial.printf("WIFI status=%d t=%lums\n", (int)st, millis() - start);
+      lastStatus = st;
+    }
     delay(300);
   }
   if (WiFi.status() == WL_CONNECTED) {
     Serial.print("WiFi OK, IP: ");
     Serial.println(WiFi.localIP());
+    Serial.printf("WIFI rssi=%d gw=%s dns=%s\n", WiFi.RSSI(), WiFi.gatewayIP().toString().c_str(),
+                  WiFi.dnsIP().toString().c_str());
   } else {
+    Serial.printf("WIFI FAILED final_status=%d\n", (int)WiFi.status());
+    // status meanings: 1=NO_SSID_AVAIL 4=CONNECT_FAILED 5=CONNECTION_LOST 6=DISCONNECTED 7=IDLE
     screen("WiFi nahi", "setup dekhiye", RGB565_RED);
     delay(3000);
   }
@@ -402,9 +415,11 @@ bool requestAndPlay(const char *path, uint8_t *body, size_t bodyLen) {
     int cut = host.indexOf('/'); if (cut >= 0) host = host.substring(0, cut);
     cut = host.indexOf(':'); if (cut >= 0) host = host.substring(0, cut);
     IPAddress ip;
+    unsigned long dnsT0 = millis();
     int dns = WiFi.hostByName(host.c_str(), ip);
-    Serial.printf("NET host=%s dns=%s ip=%s rssi=%d heap=%u maxblock=%u\n", host.c_str(), dns == 1 ? "ok" : "FAIL",
-                  ip.toString().c_str(), WiFi.RSSI(), (unsigned)ESP.getFreeHeap(), (unsigned)ESP.getMaxAllocHeap());
+    Serial.printf("NET host=%s dns=%s ip=%s dns_ms=%lu rssi=%d heap=%u maxblock=%u\n", host.c_str(),
+                  dns == 1 ? "ok" : "FAIL", ip.toString().c_str(), millis() - dnsT0, WiFi.RSSI(),
+                  (unsigned)ESP.getFreeHeap(), (unsigned)ESP.getMaxAllocHeap());
   }
   HTTPClient http;
   WiFiClient plain;
@@ -416,10 +431,12 @@ bool requestAndPlay(const char *path, uint8_t *body, size_t bodyLen) {
     http.begin(plain, url);
   }
   http.setTimeout(HTTP_TIMEOUT_MS);
+  http.setConnectTimeout(15000);                  // separate, shorter timeout just for the TCP/TLS handshake
   http.addHeader("X-Device-Id", deviceId);        // the brain keeps one profile and one conversation per device
   const char *wanted[] = {"X-Aacharya-Next"};
   http.collectHeaders(wanted, 1);
 
+  unsigned long reqT0 = millis();
   int code;
   if (body) {
     http.addHeader("Content-Type", "audio/wav");
@@ -427,11 +444,16 @@ bool requestAndPlay(const char *path, uint8_t *body, size_t bodyLen) {
   } else {
     code = http.GET();
   }
-  Serial.printf("HTTP %d\n", code);
+  Serial.printf("HTTP %d req_ms=%lu\n", code, millis() - reqT0);
   if (code < 0) {
     char tls[100] = "";
     secure.lastError(tls, sizeof(tls));
     Serial.printf("NETERR %s | tls: %s | heap=%u\n", HTTPClient::errorToString(code).c_str(), tls, (unsigned)ESP.getFreeHeap());
+    // negative codes are client/connection-side (e.g. -1 connection refused, -11 timed out):
+    // these point at the server not answering / being asleep / TLS failing, not at Wi-Fi.
+  } else if (code != 200) {
+    Serial.printf("HTTP non-200 from server: %d\n", code);
+    // positive non-200 codes (4xx/5xx) mean Wi-Fi + DNS + TLS all worked and the server itself replied with an error.
   }
   if (code != 200) {
     http.end();
@@ -566,6 +588,7 @@ void repeatAnswer() {
 }
 
 void setup() {
+  WRITE_PERI_REG(RTC_CNTL_BROWN_OUT_REG, 0);   // TEMP: disable brownout detector for power debug - remove once confirmed stable
   Serial.begin(115200);
   pinMode(TOUCH_PIN, INPUT);
 
