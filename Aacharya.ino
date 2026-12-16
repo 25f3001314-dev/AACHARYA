@@ -397,6 +397,15 @@ bool requestAndPlay(const char *path, uint8_t *body, size_t bodyLen) {
   if (WiFi.status() != WL_CONNECTED) return false;
 
   String url = cfgUrl + path;
+  {  // one-line network diagnosis, so a failed request can be understood from the log alone
+    String host = url.substring(url.indexOf("://") + 3);
+    int cut = host.indexOf('/'); if (cut >= 0) host = host.substring(0, cut);
+    cut = host.indexOf(':'); if (cut >= 0) host = host.substring(0, cut);
+    IPAddress ip;
+    int dns = WiFi.hostByName(host.c_str(), ip);
+    Serial.printf("NET host=%s dns=%s ip=%s rssi=%d heap=%u maxblock=%u\n", host.c_str(), dns == 1 ? "ok" : "FAIL",
+                  ip.toString().c_str(), WiFi.RSSI(), (unsigned)ESP.getFreeHeap(), (unsigned)ESP.getMaxAllocHeap());
+  }
   HTTPClient http;
   WiFiClient plain;
   WiFiClientSecure secure;
@@ -419,6 +428,11 @@ bool requestAndPlay(const char *path, uint8_t *body, size_t bodyLen) {
     code = http.GET();
   }
   Serial.printf("HTTP %d\n", code);
+  if (code < 0) {
+    char tls[100] = "";
+    secure.lastError(tls, sizeof(tls));
+    Serial.printf("NETERR %s | tls: %s | heap=%u\n", HTTPClient::errorToString(code).c_str(), tls, (unsigned)ESP.getFreeHeap());
+  }
   if (code != 200) {
     http.end();
     return false;
