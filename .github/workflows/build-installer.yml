@@ -1,0 +1,49 @@
+name: Build installers
+
+on:
+  workflow_dispatch:
+    inputs:
+      bridge_url:
+        description: Default bridge URL shown in the installer
+        default: https://aacharya-p9ma.onrender.com
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - name: esp32
+            fqbn: esp32:esp32:esp32:PartitionScheme=huge_app
+          - name: esp32s3
+            fqbn: esp32:esp32:esp32s3:CDCOnBoot=cdc,PSRAM=enabled,FlashSize=4M,PartitionScheme=huge_app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install core and libraries
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32
+          arduino-cli lib install "GFX Library for Arduino"
+      - name: Prepare sketch
+        run: |
+          [ -f config.h ] || cp config.example.h config.h
+          mkdir -p sketch/Aacharya
+          cp Aacharya.ino pins.h config.h sketch/Aacharya/
+      - name: Compile
+        run: arduino-cli compile -b "${{ matrix.fqbn }}" --export-binaries sketch/Aacharya
+      - name: Make installer
+        run: |
+          npm install esptool-js
+          B=$(ls -d sketch/Aacharya/build/*)
+          python3 tools/make_installer.py "$B" node_modules/esptool-js/bundle.js "${{ github.event.inputs.bridge_url }}" ${{ matrix.name }}
+          mv dist/Aacharya_Installer.html "Aacharya_Installer_${{ matrix.name }}.html"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-${{ matrix.name }}
+          path: |
+            Aacharya_Installer_${{ matrix.name }}.html
+            sketch/Aacharya/build/**/*.bin
